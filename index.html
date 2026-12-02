@@ -429,7 +429,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-02i';
+var APP_VER = '2026-12-02j';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -1809,11 +1809,11 @@ function buildStaff(name) {
     // Создание сотрудника — только здесь (раздел «Ставки и условия»).
     fields.push({ id: 'name', label: 'ФИО', type: 'text', value: '', placeholder: 'Иванов Иван' }, { id: 'role', label: 'Должность', type: 'dd', options: roleOpts, value: r.roles[0] || '__new' },
       { id: 'role2', label: 'Название должности', type: 'text', value: '', placeholder: 'Например, управляющий', showIf: function (m) { var f = m.fields.filter(function (y) { return y.id === 'role'; })[0]; return f && f.value === '__new'; } },
-      { id: 'tg', label: 'Telegram (ник)', type: 'text', value: '', placeholder: '@ivan' });
+      { id: 'tg', label: 'Telegram (ник)', type: 'text', value: '', placeholder: '@ivan', showIf: function () { return isOwner(); } }); // ник в Telegram даёт вход — меняет только владелец
     fields = fields.concat((r.canRights ? [{ id: 'probation', label: 'На испытательном сроке (оклад вместо ставки и премий)', type: 'check', rerender: true, value: false }, { id: 'probSalary', label: 'Оклад на испытательном, ₽ в месяц (пусто — как в оффере)', type: 'number', value: '', showIf: function (m) { var f = m.fields.filter(function (y) { return y.id === 'probation'; })[0]; return !!(f && f.value); } }] : []));
   } else {
     // Карточка: редактируем только контакты; должность — в «Ставках и условиях», доступ — в отдельном окне.
-    fields.push({ id: 'tg', label: 'Telegram (ник)', type: 'text', value: p.tg, placeholder: '@ivan' });
+    fields.push({ id: 'tg', label: 'Telegram (ник)', type: 'text', value: p.tg, placeholder: '@ivan', showIf: function () { return isOwner(); } });
     fields = fields.concat((r.canRights ? [{ id: 'probation', label: 'На испытательном сроке (оклад вместо ставки и премий)', type: 'check', rerender: true, value: !!p.probation }, { id: 'probSalary', label: 'Оклад на испытательном, ₽ в месяц (пусто — как в оффере)', type: 'number', value: p.probSalary || '', showIf: function (m) { var f = m.fields.filter(function (y) { return y.id === 'probation'; })[0]; return !!(f && f.value); } }] : []));
   }
   var noteBits = [];
