@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer}
 .tabs button{flex:1;border:0;background:none;color:var(--mut);padding:6px 2px;font-size:10px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:500}
 .tabs button i{font-style:normal;font-size:22px}
 .tabs button.on{color:var(--ind);font-weight:600}
-.grid{display:grid;gap:12px}.ofdt{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ind) 18%,transparent);color:var(--ind);vertical-align:middle}.ofdt.old{background:color-mix(in srgb,var(--mut) 18%,transparent);color:var(--mut)}.card.offv{border:1px dashed var(--ind)}.grid.cards>div{display:flex;min-width:0}.grid.cards>div>.card{flex:1;height:auto;margin:0;box-sizing:border-box}
+.grid{display:grid;gap:12px}.ofdt{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ind) 18%,transparent);color:var(--ind);vertical-align:middle}.ofdt.old{background:color-mix(in srgb,var(--mut) 18%,transparent);color:var(--mut)}.card.offv{border:1px dashed var(--ind)}.grid.cards>div{display:flex;min-width:0}.grid.cards .card.k .l{min-height:2.6em;line-height:1.3}.grid.cards>div>.card{flex:1;height:auto;margin:0;box-sizing:border-box}
 .cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .cards>div[data-rd],.cards>div[data-fr]{display:flex;min-width:0}.cards>div[data-rd]>.card,.cards>div[data-fr]>.card{flex:1;min-width:0}
 .card{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);position:relative;overflow:hidden}
@@ -163,7 +163,7 @@ details.cb>summary::before{content:'📈 '}
 @media(min-width:700px){.wkcols{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1050px){.wkcols{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .wkc .list{grid-template-columns:1fr!important;gap:6px!important}
 .wkh{padding:4px 6px 8px}.wkh .wkf{font-size:18px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}.wkh .wkf span{font-size:13px}.wkh .wks{font-size:12.5px}
-.row.wkd{display:block;padding:9px 12px}.row.wkd.red{box-shadow:inset 3px 0 0 var(--red)}.row.wkd.done,.row.wkd.red.done{box-shadow:inset 3px 0 0 var(--ok)}.row.wkd.red .wl b{color:var(--red)}
+.row.wkd{display:block;padding:9px 12px}.row.wkd.red{box-shadow:none}.row.wkd.done,.row.wkd.red.done{box-shadow:inset 3px 0 0 var(--ok)}.row.wkd.red .wl b{color:var(--red)}
 .wl{display:flex;align-items:baseline;gap:6px}.wl .r{margin-left:auto}.wkn{font-style:normal;color:var(--red);margin-left:-2px}.wl2{display:flex;justify-content:space-between;font-size:12.5px}
 /* окно плана */
 .sheet.wide>div{max-width:1180px}
@@ -429,7 +429,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-02m';
+var APP_VER = '2026-12-02n';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -1248,6 +1248,7 @@ function viewRev(d) {
       return '<button class="row wkd' + (rd ? ' red' : '') + (d.fact[i] && d.plan[i] && p >= 1 ? ' done' : '') + '" data-plan="' + dd + '"' + (hn ? ' title="' + esc(hn) + '"' : '') + '><div class="wl"><b>' + dd + ' ' + dow(d.year, d.month, dd) + '</b>' + (hn ? '<i class="wkn">•</i>' : '') + '<span class="r">' + (d.fact[i] ? rub(d.fact[i]) : '—') + '</span></div>' +
         '<div class="mut wl2"><span>план ' + (d.plan[i] ? rub(d.plan[i]) : '—') + '</span><span>' + (d.fact[i] && d.plan[i] ? pc(p) : '') + '</span></div>' +
         '<div class="mut wl2"><span>' + (d.guests[i] ? num(d.guests[i]) + ' гост.' : '&nbsp;') + '</span><span>' + (d.guests[i] ? 'чек ' + num(d.check[i]) : '') + '</span></div>' +
+        '<div class="mut wl2"><span>' + (d.fact[i] && d.bar && d.bar[i] ? 'нал <b style="color:' + okc(d.bar[i] / d.fact[i], 0.3, 0.2) + '">' + pc(d.bar[i] / d.fact[i]) + '</b>' : '&nbsp;') + '</span><span></span></div>' +
         '<div class="bar2"' + (d.fact[i] && d.plan[i] ? '' : ' style="visibility:hidden"') + '><i class="' + (p < 1 ? 'low' : '') + '" style="width:' + w + '%"></i></div></button>';
     }).join('') + '</div></div>';
   }).join('') + '</div>';
