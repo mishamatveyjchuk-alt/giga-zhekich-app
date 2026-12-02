@@ -26,7 +26,7 @@ button{font:inherit;cursor:pointer}
 .top h1{font-size:28px;margin:0;flex:1;min-width:140px;letter-spacing:-.02em}
 .top .mut{font-size:13px}
 .iikobtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 14px 7px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.iikobtn svg{width:16px;height:16px;flex:none;color:var(--ind)}.iikobtn .w{font-weight:400;color:var(--mut)}.iikobtn:hover{border-color:var(--ind)}.iikobtn.bad .w{color:var(--bad)}
-.verb{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:10px}.verb i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}.verb.bad{color:var(--bad);border-color:var(--bad)}.updb{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:0 0 10px 6px;background:var(--card);color:var(--fg);cursor:pointer;vertical-align:top}.updb b{font-weight:600}.verb.bad i{background:var(--bad)}
+.verb{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:10px}.verb i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}.verb.bad{color:var(--bad);border-color:var(--bad)}.updb{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:0 0 10px 6px;background:var(--card);color:var(--fg);cursor:pointer;vertical-align:top}.updb b{font-weight:600}.verb.bad i{background:var(--bad)}.verb{padding:6px;gap:0}.ibx{gap:0}.ibx .ibl{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;vertical-align:bottom;transition:max-width .25s,margin .25s}@media (hover:hover){.ibx:hover .ibl,.ibx:focus-visible .ibl{max-width:220px;margin-left:6px}}@media (hover:none){.ibx .ibl{max-width:none;margin-left:6px}}
 .tb th.dred{cursor:pointer}.tb th.dred:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
 .salc{font-size:10px;color:var(--mut);font-weight:600}
 .seg2{display:inline-flex;gap:4px;background:var(--pill,#F2F2F7);border-radius:12px;padding:4px;margin:0 0 12px}.seg2 button{border:0;background:none;color:var(--fg);font:inherit;font-size:14px;font-weight:600;padding:7px 16px;border-radius:9px;cursor:pointer}.seg2 button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer}
 .tabs button{flex:1;border:0;background:none;color:var(--mut);padding:6px 2px;font-size:10px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:500}
 .tabs button i{font-style:normal;font-size:22px}
 .tabs button.on{color:var(--ind);font-weight:600}
-.grid{display:grid;gap:12px}
+.grid{display:grid;gap:12px}.ofdt{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ind) 18%,transparent);color:var(--ind);vertical-align:middle}.ofdt.old{background:color-mix(in srgb,var(--mut) 18%,transparent);color:var(--mut)}.card.offv{border:1px dashed var(--ind)}.grid.cards>div{display:flex;min-width:0}.grid.cards>div>.card{flex:1;height:auto;margin:0;box-sizing:border-box}
 .cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .cards>div[data-rd],.cards>div[data-fr]{display:flex;min-width:0}.cards>div[data-rd]>.card,.cards>div[data-fr]>.card{flex:1;min-width:0}
 .card{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);position:relative;overflow:hidden}
@@ -92,7 +92,7 @@ table.tb{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%
 .tb td.d button{background:var(--day);color:#1C1C1E!important}.tb td.n button{background:var(--night);color:#1C1C1E!important}.tb td.u button{background:var(--boost);color:#1C1C1E!important}.tb td.d button *,.tb td.n button *,.tb td.u button *{color:#1C1C1E!important}
 .tb td button small{display:block;color:rgba(27,36,55,.65);font-size:10px}
 .tb td.nomark button{background:none}
-.tb td.d,.tb td.n,.tb td.u{padding:3px;background:none}.tb td.d>div,.tb td.n>div,.tb td.u>div{border-radius:6px;height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.tb td.d>div{background:var(--day);color:#1C1C1E}.tb td.n>div{background:var(--night);color:#1C1C1E}.tb td.u>div{background:var(--boost);color:#1C1C1E}.tb td.d button,.tb td.n button,.tb td.u button{border-radius:6px}
+.tb td.d,.tb td.n,.tb td.u{padding:3px;background:none}.tb td.d>div,.tb td.n>div,.tb td.u>div{border-radius:6px;height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.tb td.d>div{background:var(--day);color:#1C1C1E}.tb td.n>div{background:var(--night);color:#1C1C1E}.tb td.u>div{background:var(--boost);color:#1C1C1E}.tb td.o{padding:3px;background:none}.tb td.o button,.tb td.o>div{border-radius:6px;border:1.5px dashed var(--bad);color:var(--bad)!important;font-weight:700;background:color-mix(in srgb,var(--bad) 10%,transparent)}.tb td.o>div{height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.tb td.d button,.tb td.n button,.tb td.u button{border-radius:6px}
 .sheet{position:fixed;inset:0;background:rgba(20,28,48,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
 .sheet>div{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom))}
 .sheet>div:before{content:'';display:block;width:36px;height:5px;border-radius:3px;background:#D1D1D6;margin:0 auto 12px}
@@ -142,7 +142,7 @@ pre.rep{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:14px 16p
 details.cb{margin:12px 0}details.cb>summary{cursor:pointer;color:var(--mut);font-size:13px;padding:8px 2px;list-style:none}
 details.cb>summary::before{content:'📈 '}
 .tb tr.bh td{background:var(--indbg);font-weight:700;text-align:left;padding:0 10px;height:34px;color:var(--ind);border-bottom:1px solid var(--line)}
-.tb tr.bh td.nm{background:var(--indbg)}
+.tb tr.bh td.nm{background:var(--indbg)}tr.sbh td{background:var(--card);font-size:12px;font-weight:600;text-align:left;padding:0 10px 0 18px;height:24px;color:var(--mut);text-transform:capitalize;border-bottom:1px solid var(--line)}tr.sbh td.nm{background:var(--card)}
 .tb tr.ft td{background:#F9F9FB;font-size:11px;height:30px;color:var(--mut)}
 .tb tr.ft td.nm{background:#F9F9FB}
 .tb tr.nd td{background:#FFF4F4;color:var(--red);font-weight:700;font-size:11px;height:26px}
@@ -235,7 +235,7 @@ details.fd[open]>summary::after{transform:rotate(90deg)}details.fd>.fdb{padding:
 .cal .ft{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cal .ft button{padding:9px 13px;border-radius:12px;border:0;background:#F2F2F7;color:var(--fg);font-size:14px}
 .cal .hint{font-size:13px;color:var(--mut);text-align:center;margin-top:8px;min-height:18px}
 .srch{position:relative;margin:12px 0 6px}.srch input{padding-left:40px}.srch::before{content:"🔍";position:absolute;left:13px;top:12px;font-size:16px}
-.clr{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.clr label{font-size:12px;color:var(--mut)}.clr input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:3px;background:#fff}
+.clr{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.clr label{font-size:12px;color:var(--mut)}.clr{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.clr>div{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;min-width:0}.clr>div label{order:2;font-size:14px;color:var(--fg);line-height:1.25}.clr input[type=color]{order:1;flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}.clr input[type=color]::-webkit-color-swatch-wrapper{padding:0}.clr input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
 .sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{border:3px solid transparent;border-radius:14px;padding:0;width:74px;height:48px;color:#fff;font-size:11px;font-weight:700;background:linear-gradient(135deg,var(--a),var(--b))}.sw button.on{border-color:var(--fg)}
 .nmg{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 
@@ -349,7 +349,7 @@ html.gdark a{color:#5EA8FF}
 .ofv.no{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mut);font-weight:600}.ofx{font-size:12.5px;margin:2px 0 6px}
 .ofmore{margin-top:8px}.ofmore summary{cursor:pointer;color:var(--mut);font-size:13px;padding:6px 0}
 .offg{display:grid;gap:12px;margin-bottom:12px}
-.offh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.offh b{flex:1;font-size:17px;min-width:140px}
+.offh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.offh b{flex:1;font-size:17px;min-width:140px}.offh .btn[data-of^=ver],.offh .btn[data-of^=rdel]{padding:7px 9px;margin:0;width:auto}.offh b{min-width:0;flex:1 1 100%}.offh .btn[data-of^=sch]{margin:0;width:auto;flex:1 1 auto;text-align:left}
 @media (min-width:1100px){.offg{grid-template-columns:repeat(auto-fill,minmax(460px,1fr))}
  .tb th,.tb td{min-width:27px}.tb th.nm,.tb td.nm{min-width:150px;max-width:150px}.tb td.tt{min-width:60px}}
 @media (max-width:700px){.tb th,.tb td{min-width:36px;height:42px}.tb thead th{height:40px}
@@ -384,8 +384,9 @@ var MGEN = ['января','февраля','марта','апреля','мая'
 var DOW = ['вс','пн','вт','ср','чт','пт','сб'];
 var MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 var DOWMON = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-var SHL = {'День':'Д','Ночь':'Н','Усиление':'У'};
-var SHIFTCLS = {'День':'d','Ночь':'n','Усиление':'u'};
+var SHL = {'День':'Д','Ночь':'Н','Усиление':'У','Выходной':'В'};
+var SHIFTCLS = {'День':'d','Ночь':'n','Усиление':'u','Выходной':'o'};
+function isWork(c) { return !!c && c !== 'Выходной'; } // в графике «Выходной» — отметка, не смена
 var st = { me: null, tab: 'dash', sub: '', year: 0, month: 0, venue: '', venues: [], data: null, err: '', loading: false, m: null };
 var app = document.getElementById('app');
 
@@ -426,7 +427,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-02g';
+var APP_VER = '2026-12-02h';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -525,6 +526,13 @@ function deptCols(parts) {
   return '<div class="dcols">' + cols.map(function (k) { return '<div class="dcol"><div class="sec">' + (parts[k].head || esc(k)) + '</div><div class="list">' + parts[k].html + '</div></div>'; }).join('') + '</div>';
 }
 // Строки по подразделениям; внутри — по порядку должностей из «Дизайна», потом как пришли.
+// Подзаголовок должности внутри подразделения (Зал → Менеджер, Официант, Клининг), если должностей больше одной.
+function roleSubs(rows, idx, cols) {
+  var cnt = {}, roles = []; idx.forEach(function (ri) { var r = rows[ri].role; if (!cnt[r]) { cnt[r] = 0; roles.push(r); } cnt[r]++; });
+  if (roles.length < 2) return function () { return ''; };
+  var last = null;
+  return function (ri) { var r = rows[ri].role; if (r === last) return ''; last = r; return '<tr class="sbh"><td class="nm">' + esc(rn(r)) + ' · ' + cnt[r] + '</td><td colspan="' + cols + '"></td></tr>'; };
+}
 function deptGroups(rows, ui) {
   var ro = (ui && ui.roleOrder) || [], hid = (ui && ui.roleHidden) || [];
   return DEPTS.map(function (dn) {
@@ -757,7 +765,9 @@ function viewTabel(d) {
     var idx = g.idx.filter(function (ri) { if (d.rows[ri].salary) return false; /* окладные (БМ, ШП) в табеле не показываются — их сумма только в окне дня */ var h0 = hid.indexOf(nnm(d.rows[ri].name)) >= 0; if (h0) nHid++; return !h0 || showH; }), roleN = 0;
     if (!idx.length) return;
     body += '<tr class="bh"><td class="nm">' + esc(g.name) + ' · ' + idx.length + '</td><td colspan="' + (d.days + 1) + '"></td></tr>';
+    var sub = roleSubs(d.rows, idx, d.days + 1);
     idx.forEach(function (ri) {
+      body += sub(ri);
       var r = d.rows[ri], shifts = 0, isH = hid.indexOf(nnm(r.name)) >= 0, ia = att && att.people ? att.people[r.name] : null;
       var cells = r.cells.map(function (c0, di) {
         var c = tCell(r, di);
@@ -793,17 +803,19 @@ function viewSched(d) {
   deptGroups(d.rows, ui).forEach(function (g) {
     var idx = g.idx, cntR = {};
     body += '<tr class="bh"><td class="nm">' + esc(g.name) + ' · ' + idx.length + '</td><td colspan="' + d.days + '"></td></tr>';
+    var sub = roleSubs(d.rows, idx, d.days);
     idx.forEach(function (ri) {
+      body += sub(ri);
       var r = d.rows[ri], cnt = cntR[r.role] = cntR[r.role] || d.rows[0].cells.map(function () { return 0; });
       body += '<tr><td class="nm" data-ctx="semp|' + ri + '" title="' + esc(r.name + ' · ' + rn(r.role)) + '"><b>' + esc(tnm(r.name)) + '</b></td>' + r.cells.map(function (c0, di) {
         var c = sCell(r, di);
-        if (c) cnt[di]++;
+        if (isWork(c)) cnt[di]++;
         var inner = c ? SHL[c] : '';
         return '<td class="' + (c ? (SHIFTCLS[c] || '') : 'nomark') + (sDirty(r, di) ? ' drf' : '') + '"' + (cn.edit ? ' data-ctx="sc|' + ri + '|' + (di + 1) + '"' : '') + '>' + (cn.edit ? '<button data-sc="' + ri + '|' + (di + 1) + '">' + inner + '</button>' : '<div style="padding:2px">' + inner + '</div>') + '</td>';
       }).join('') + '</tr>';
     });
     Object.keys(cntR).forEach(function (role) {
-      var need = ui.needs[role], cnt = cntR[role];
+      var need = needOf(ui.needs, role), cnt = cntR[role];
       if (need) body += '<tr class="nd"><td class="nm">Не хватает: ' + esc(rn(role).toLowerCase()) + '</td>' + cnt.map(function (c, di) {
         var k = need[new Date(d.year, d.month - 1, di + 1).getDay()] || 0, lack = k - c;
         return '<td>' + (k && lack > 0 ? '−' + lack : '') + '</td>';
@@ -820,7 +832,8 @@ function openSched(ri, day, x, y) {
   openCtx(x || 100, y || 100, [
     { l: (cur === 'День' ? '✓ ' : '') + '☀️ День', fn: function () { schedSet(ri, day, 'День'); } },
     { l: (cur === 'Ночь' ? '✓ ' : '') + '🌙 Ночь', fn: function () { schedSet(ri, day, 'Ночь'); } },
-    { l: (!cur ? '✓ ' : '') + '— Выходной', fn: function () { schedSet(ri, day, ''); } }
+    { l: (cur === 'Выходной' ? '✓ ' : '') + '🚫 Выходной', fn: function () { schedSet(ri, day, 'Выходной'); } },
+    { l: '🧽 Стереть', fn: function () { schedSet(ri, day, ''); } }
   ]);
 }
 function ctxFor(t, x, y) {
@@ -832,7 +845,7 @@ function ctxFor(t, x, y) {
     if (tDirty(row, day - 1)) items.push({ l: '↩️ Вернуть как было', fn: function () { delete dr('tabel').ops[row.name + '|' + day]; render(); } });
   } else if (p[0] === 'sc' && d && d.can && d.can.edit) {
     var sr = +p[1], sd = +p[2];
-    items.push({ l: '☀️ День', fn: function () { schedSet(sr, sd, 'День'); } }, { l: '🌙 Ночь', fn: function () { schedSet(sr, sd, 'Ночь'); } }, { l: '— Выходной (без смены)', fn: function () { schedSet(sr, sd, ''); } });
+    items.push({ l: '☀️ День', fn: function () { schedSet(sr, sd, 'День'); } }, { l: '🌙 Ночь', fn: function () { schedSet(sr, sd, 'Ночь'); } }, { l: '🚫 Выходной', fn: function () { schedSet(sr, sd, 'Выходной'); } }, { l: '🧽 Стереть', fn: function () { schedSet(sr, sd, ''); } });
   } else if (p[0] === 'semp' && d && d.can && d.can.edit) {
     var se = d.rows[+p[1]];
     items.push({ l: '🧹 Очистить график на месяц', danger: true, fn: function () { se.cells.forEach(function (c, di) { if (sCell(se, di)) drPut('sched', se.name, di + 1, { shift: '' }); }); } });
@@ -1081,6 +1094,8 @@ function drAsk(go) {
     actions: [{ label: '💾 Сохранить и перейти', run: function () { drSave('tabel'); drSave('sched'); setTimeout(go, 0); } },
       { label: 'Не сохранять', sec: true, danger: true, run: function () { drClear(); setTimeout(go, 0); } }, { label: 'Остаться', sec: true }] });
 }
+// Нужно людей в смену: ключ — должность из «Офферов», в графике должность бывает маленькими буквами.
+function needOf(needs, role) { var k = String(role || '').toLowerCase(), r = null; Object.keys(needs || {}).forEach(function (x) { var xl = x.toLowerCase(); if (xl === k || (k === 'официант' && xl.indexOf('официант') === 0)) r = needs[x]; }); return r; }
 function schedSet(ri, day, sh) { var row = st.data.rows[ri]; if (sh === (row.cells[day - 1] || '')) { delete dr('sched').ops[row.name + '|' + day]; render(); } else drPut('sched', row.name, day, { shift: sh }); }
 // График: нажали на число — кто выходит; владелец отмечает день выходным (в плане такие дни считаются с коэффициентом).
 function openSchedDay(day) {
@@ -1088,7 +1103,7 @@ function openSchedDay(day) {
   var h = '', all = 0;
   deptGroups(d.rows, ui).forEach(function (g) {
     var rows = [];
-    g.idx.forEach(function (ri) { var r = d.rows[ri], c = sCell(r, day - 1); if (c) rows.push(kvRow('<b>' + esc(r.name) + '</b><br><span class="mut" style="font-size:12px">' + esc(rn(r.role)) + '</span>', esc(String(c).toLowerCase()))); });
+    g.idx.forEach(function (ri) { var r = d.rows[ri], c = sCell(r, day - 1); if (isWork(c)) rows.push(kvRow('<b>' + esc(r.name) + '</b><br><span class="mut" style="font-size:12px">' + esc(rn(r.role)) + '</span>', esc(String(c).toLowerCase()))); });
     if (!rows.length) return; all += rows.length;
     h += '<div class="sec" style="margin-top:12px">' + esc(g.name) + ' · ' + rows.length + ' чел.</div>' + rows.join('');
   });
@@ -1119,8 +1134,8 @@ function openAttCfg() {
 function attTools(d) {
   var a = st.att && st.att.key === drKey() ? st.att : null;
   if (!(isOwner() || (d.can || {}).edit)) return '';
-  var cfgBtn = isOwner() ? '<button class="btn alt inline sm" data-a="attcfg">⚙️ Правила явок</button>' : '';
-  if (!a || !a.on) return '<div class="tools" style="margin:0 0 10px"><button class="btn alt inline sm" data-a="atton">🕒 Явки iiko</button>' + cfgBtn + '</div>';
+  var cfgBtn = isOwner() ? '<button class="btn alt inline sm ibx" data-a="attcfg" title="Правила явок">⚙️<span class="ibl">Правила явок</span></button>' : '';
+  if (!a || !a.on) return '<div class="tools" style="margin:0 0 10px"><button class="btn alt inline sm ibx" data-a="atton" title="Явки iiko">🕒<span class="ibl">Явки iiko</span></button>' + cfgBtn + '</div>';
   if (a.loading) return '<div class="tools" style="margin:0 0 10px"><span class="mut">Загружаю явки из iiko…</span></div>';
   if (a.err) return '<div class="msg" style="margin:0 0 10px">Явки из iiko не загрузились: ' + esc(a.err) + ' <button type="button" class="lnk" data-a="atton">повторить</button> · <button type="button" class="lnk" data-a="attoff">скрыть</button></div>';
   var x = a.data || {}, n = 0, miss = 0, ld = d.lastDay == null ? d.days : d.lastDay;
@@ -1504,7 +1519,7 @@ function viewMenu() {
     ['Подключения', [['ptypes', '💳', 'Типы оплат', 'Какие оплаты из iiko идут в выручку и что из них — наличные, безнал, бар'], ['look', '🎨', 'Дизайн', 'Цвета, названия разделов и должностей, порядок вкладок']]]
   ];
   var verOk = st.me.ver === APP_VER;
-  return '<div class="verb' + (verOk ? '' : ' bad') + '" title="Версия приложения ' + APP_VER + ' · сервера ' + esc(st.me.ver || 'старая') + '"><i></i>' + (verOk ? 'Версия ' + APP_VER : 'Сервер не обновлён: приложение ' + APP_VER + ', сервер ' + esc(st.me.ver || 'старый')) + '</div>' + ((isOwner() || can('update')) ? '<button class="updb" data-more="updfull" title="Заново выгрузить из iiko все дни открытого месяца. ' + esc(updSub()) + '"><span>📥</span><b>Весь месяц из iiko</b><span class="mut">' + esc(MONTHS[st.month - 1].toLowerCase() + ' ' + st.year) + '</span></button>' : '') + groups.map(function (g) {
+  return '<div class="verb' + (verOk ? '' : ' bad') + '" title="Версия приложения ' + APP_VER + ' · сервера ' + esc(st.me.ver || 'старая') + '"><i></i>' + '' + '</div>' + ((isOwner() || can('update')) ? '<button class="updb" data-more="updfull" title="Заново выгрузить из iiko все дни открытого месяца. ' + esc(updSub()) + '"><span>📥</span><b>Весь месяц из iiko</b><span class="mut">' + esc(MONTHS[st.month - 1].toLowerCase() + ' ' + st.year) + '</span></button>' : '') + groups.map(function (g) {
     return '<div class="sec">' + g[0] + '</div><div class="list">' + g[1].map(function (x) { return '<button class="row" data-more="' + x[0] + '"><span style="font-size:24px">' + x[1] + '</span><span><b>' + x[2] + '</b><br><span class="mut">' + x[3] + '</span></span></button>'; }).join('') + '</div>';
   }).join('') + '<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt inline" style="padding:7px 12px;font-size:13px" data-more="tour">📘 Обучение</button><button class="btn alt inline" style="padding:7px 12px;font-size:13px" data-a="logout">🚪 Выйти</button></div>'
 }
@@ -1657,12 +1672,17 @@ function viewArch(d) {
 }
 function openArch(i) {
   var x = st.data.fired[i];
-  if (!x.stats) { openModal({ title: x.name, note: 'Посчитаю, сколько отработал, по листам табеля и ЗП за последние 2 года. Это до минуты.', busyText: 'Считаю…', actions: [{ label: 'Посчитать', run: function () { return api('fired_calc', { name: x.name }).then(function (r) { st.data = r; cache = {}; st.m = null; render(); return 'stay'; }); } }, { label: '↩️ Вернуть на работу', sec: true, run: function () { unfireEmp(x.name); return 'stay'; } }, { label: 'Отмена', sec: true }] }); return; }
+  if (!x.stats) { openModal({ title: x.name, note: 'Посчитаю, сколько отработал, по листам табеля и ЗП за последние 2 года. Это до минуты.', busyText: 'Считаю…', actions: [{ label: 'Посчитать', run: function () { return api('fired_calc', { name: x.name }).then(function (r) { st.data = r; cache = {}; st.m = null; render(); return 'stay'; }); } }, { label: '↩️ Вернуть на работу', sec: true, run: function () { unfireEmp(x.name); return 'stay'; } }].concat(archDelAct(x)).concat([{ label: 'Отмена', sec: true }]) }); return; }
   var f = x.stats, rows = (f.months || []).map(function (m) { var p = m.ym.split('-'); return kvRow(MONTHS[+p[1] - 1] + ' ' + p[0] + '<br><span class="mut" style="font-size:12px">' + m.shifts + ' смен · ' + num(m.hours) + ' ч</span>', rub(m.pay)); });
   rows.push(kvRow('<b>Итого</b>', f.shifts + ' смен · ' + num(f.hours) + ' ч · <b>' + rub(f.pay) + '</b>'));
   openModal({ title: x.name, note: rn(x.role) + ' · ' + dept(x.role) + (f.from ? '\nРаботал: ' + ruDate(f.from) + ' – ' + ruDate(f.last || f.from) : '') + (x.date ? '\nУволен (последний день): ' + ruDate(x.date) : ''),
     html: '<div style="margin-bottom:6px">' + rows.join('') + '</div>',
-    actions: [{ label: '↩️ Вернуть на работу', run: function () { unfireEmp(x.name); return 'stay'; } }, { label: 'Закрыть', sec: true }] });
+    actions: [{ label: '↩️ Вернуть на работу', run: function () { unfireEmp(x.name); return 'stay'; } }].concat(archDelAct(x)).concat([{ label: 'Закрыть', sec: true }]) });
+}
+// Убрать человека из архива совсем (владелец): карточка, логины, строки с текущего месяца. Прошлые месяцы табеля и ЗП остаются.
+function archDelAct(x) {
+  if (!isOwner()) return [];
+  return [{ label: '🗑 Удалить из архива', danger: true, sec: true, run: function () { confirmDo('Удалить «' + x.name + '» из архива?', 'Человек пропадёт из архива и списков, логин удалится. Прошлые месяцы табеля и ЗП останутся как история.', 'Удалить', function () { return api('fired_del', { name: x.name }).then(function (r) { st.data = r; cache = {}; st.m = null; render(); toast('✓ Удалён из архива'); return 'stay'; }); }); return 'stay'; } }];
 }
 // Карточки и логины подгружаются к списку сотрудников (одна вкладка вместо трёх).
 function pplAux() {
@@ -1730,7 +1750,7 @@ function openAttPeople() {
   openModal({ title: 'Загружаю явки iiko…', busy: true });
   api('att_people', { year: y, month: mo }).then(function (r) {
     var mname = MONTHS[mo - 1].toLowerCase();
-    if (!r.people.length) { st.m = null; info('Новых нет', 'Все, кто отмечался в iiko за ' + mname + ', уже есть среди сотрудников (' + r.known + ' чел.).' + (r.fields && r.fields.length ? '\n\nПоля iiko: ' + r.fields.join(', ') : '')); return; }
+    if (!r.people.length) { st.m = null; info('Новых нет', 'Все, кто отмечался в iiko за ' + mname + ', уже есть среди сотрудников (' + r.known + ' чел.).' ); return; }
     var opts = [{ v: '', l: '— не добавлять' }].concat(r.roles.map(function (x) { return { v: x, l: x }; }));
     openModal({ title: 'Из явок iiko · ' + mname, wide: true,
       note: 'Отмечались на кассе, но их нет среди сотрудников: ' + r.people.length + ' чел. Должность подобрана по iiko — проверьте. Добавятся только фамилия и имя, строка в табеле — в блоке должности. Лишних потом уволите или скроете.' + (r.roleErr ? '\nДолжности iiko не прочитались: ' + r.roleErr : ''),
@@ -1846,8 +1866,9 @@ function viewOffers(d) {
   if (!d.roles.length) return h + '<div class="empty">У этого заведения пока нет офферов.<br>Нажмите «＋ Должность» — выберите должность, затем добавьте её условия.</div>' + offParams();
   return h + '<div class="offg">' + d.roles.map(function (ro, i) {
     var sch = offSchemeHtml(ro, i), more = ro.rows.filter(function (p) { return !Object.keys(sch.used).some(function (k) { return offSlotRow(ro, k) === ro.rows.indexOf(p); }); });
-    return '<div class="card"><div class="offh"><b>' + esc(ro.name) + '</b>' +
-      '<button class="btn alt inline" data-of="sch|' + i + '">' + esc(OFF_SCH[offScheme(ro)][0]) + ' ▾</button><button class="btn alt inline" data-of="rdel|' + i + '" title="Удалить должность">🗑</button></div>' +
+    var vr = offVer(ro.name), nxt = offNextVer(d, ro.name);
+    return '<div class="card' + (vr ? ' offv' : '') + '"><div class="offh"><b>' + esc(vr ? vr.base : ro.name) + (vr ? '<span class="ofdt">с ' + esc(ruDate(vr.from)) + '</span>' : nxt ? '<span class="ofdt old">до ' + esc(ruDate(nxt)) + '</span>' : '') + '</b>' +
+      '<button class="btn alt inline" data-of="sch|' + i + '">' + esc(OFF_SCH[offScheme(ro)][0]) + ' ▾</button><button class="btn alt inline" data-of="ver|' + i + '" title="Новые условия с определённой даты: до неё зарплата считается по старым">📅</button><button class="btn alt inline" data-of="rdel|' + i + '" title="' + (vr ? 'Удалить условия с этой даты' : 'Удалить должность') + '">🗑</button></div>' +
       sch.html +
       (d.payTypes && offHasSales(ro) ? '<div class="kv" data-of="pt|' + i + '" style="cursor:pointer"><span>💳 Что считать в товарооборот<br><span class="mut" style="font-size:12px">' + esc(offPaySum(d, ro.name)) + '</span></span><b>›</b></div>' : '') +
       '<details class="ofmore"' + (more.length && offScheme(ro) === 'salary' ? ' open' : '') + '><summary>Ещё условия' + (more.length ? ' · ' + more.length : '') + '</summary>' +
@@ -1954,7 +1975,10 @@ var OFS = {
   kit: [/кухн/, '% от личных продаж склада Кухня 12–18', '%', 'Личные продажи склада Кухня с 12 до 18 — сверху потолка', /\(руб|дневн/],
   svc: [/сервисный сбор/, 'Сервисный сбор (доля)', '%', 'Доля сервисного сбора смены на людей этой должности'],
   r49: [/рейтинг выше 4[,.]9/, 'Премия рейтинг выше 4,9 (руб)', 'руб', 'Раз в месяц'],
-  r47: [/рейтинг от 4[,.]7/, 'Премия рейтинг от 4,7 до 4,9 (руб)', 'руб', 'Раз в месяц']
+  r47: [/рейтинг от 4[,.]7/, 'Премия рейтинг от 4,7 до 4,9 (руб)', 'руб', 'Раз в месяц'],
+  a95: [/аудит.*95/, 'Аудит от 95% (руб за смену)', 'руб', 'Среднее аудитов месяца (Фин., ОС, Видео) от 95% — за каждую смену. Проценты аудитов — в «Зарплате» → менеджер → «Аудиты месяца»', /ниже|менее|меньше/],
+  a90: [/аудит.*90/, 'Аудит от 90% (руб за смену)', 'руб', 'Среднее аудитов от 90% до 95% — за каждую смену', /ниже|менее|меньше|95/],
+  aLow: [/аудит.*(ниже|менее|меньше)/, 'Аудит ниже 80% (руб за смену)', 'руб', 'Вычет за каждую смену, если среднее аудитов ниже 80%. Впишите со знаком минус, например -300']
 };
 var OFF_SCH = {
   bar: ['🍸 Бармен: % от бара + минимум', [
@@ -1969,7 +1993,7 @@ var OFF_SCH = {
   shift: ['📅 Ставка за смену', [
     ['{shift} за смену 12 ч (меньше — по часам)'], ['+ {toWd} от выручки в будни, {toWe} в пт и сб'], ['+ за план дня: {p90} при 90%, {p100} при 100%'],
     ['+ премия за нал {c30} или {c20}'], ['+ {svc} сервисного сбора смены'], ['Не меньше {min}, не больше {max} за 12 ч'],
-    ['Раз в месяц за рейтинг: {r49} выше 4,9, {r47} от 4,7'], ['Испытательный: оклад {prob} на {probN} смен']]],
+    ['Раз в месяц за рейтинг: {r49} выше 4,9, {r47} от 4,7'], ['За аудиты, за каждую смену: {a95} от 95%, {a90} от 90%, {aLow} ниже 80%'], ['Испытательный: оклад {prob} на {probN} смен']]],
   fix: ['🧹 Фикс за смену', [['{dayS} за дневную смену, {nightS} за ночную — сколько бы часов ни было']]],
   salary: ['💼 Оклад', [['Оклад {salary} в месяц — поровну на дни месяца'], ['Испытательный: {prob} в месяц']]]
 };
@@ -1985,7 +2009,7 @@ function offSchemeAuto(ro) {
   if (/шеф|бар-менеджер|бар менеджер/i.test(ro.name)) return 'salary';
   return 'hourly';
 }
-function offScheme(ro) { var m = {}; try { m = JSON.parse(localStorage.getItem('gj_offsch') || '{}'); } catch (e) {} return OFF_SCH[m[ro.name]] ? m[ro.name] : offSchemeAuto(ro); }
+function offScheme(ro) { var m = {}; try { m = JSON.parse(localStorage.getItem('gj_offsch') || '{}'); } catch (e) {} var b = (offVer(ro.name) || {}).base; return OFF_SCH[m[ro.name]] ? m[ro.name] : b && OFF_SCH[m[b]] ? m[b] : offSchemeAuto(ro); }
 function offSetScheme(name, sc) { var m = {}; try { m = JSON.parse(localStorage.getItem('gj_offsch') || '{}'); } catch (e) {} m[name] = sc; try { localStorage.setItem('gj_offsch', JSON.stringify(m)); } catch (e) {} }
 function offSchemeHtml(ro, i) {
   var sc = offScheme(ro), used = {};
@@ -2079,8 +2103,26 @@ function openOffBulk(i) {
       return api('offers_save', { op: 'params_edit', role: ro.name, items: items, del: dels }).then(function (r) { st.data = r; cache = {}; });
     } }, { label: 'Отмена', sec: true }] });
 }
+// Условия с даты: заголовок «Должность с дд.мм.гггг» на листе «Офферы».
+function offVer(name) { var m = /^(.+?)\s+с\s+(\d{1,2})\.(\d{1,2})\.(\d{4})$/i.exec(String(name || '').trim()); return m ? { base: m[1].trim(), from: m[4] + '-' + ('0' + m[3]).slice(-2) + '-' + ('0' + m[2]).slice(-2) } : null; }
+// Дата, до которой действуют эти условия (последний день перед следующей версией), или ''.
+function offNextVer(d, name) {
+  var v = offVer(name), base = v ? v.base : name, from = v ? v.from : '', nx = '';
+  d.roles.forEach(function (r) { var x = offVer(r.name); if (x && x.base === base && x.from > from && (!nx || x.from < nx)) nx = x.from; });
+  if (!nx) return '';
+  var t = new Date(+nx.substr(0, 4), +nx.substr(5, 2) - 1, +nx.substr(8, 2) - 1);
+  return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+}
+function openOffVer(i) {
+  var ro = st.data.roles[i], v = offVer(ro.name), base = v ? v.base : ro.name;
+  openModal({ title: 'Новые условия с даты', sub: base,
+    note: 'Скопирую текущие условия в новую карточку «' + base + ' с …». Поменяйте в ней то, что изменилось.\nДо выбранной даты зарплата считается по старым условиям, с этой даты — по новым. Месяц пересчитается сам.',
+    fields: [{ id: 'from', label: 'Действуют с даты', type: 'date', value: (st.me && st.me.today) || '' }],
+    actions: [{ label: 'Создать', run: function (x) { if (!x.from) throw new Error('Выберите дату.'); return api('offers_save', { op: 'role_ver', role: ro.name, from: x.from }).then(function (r) { st.data = r; toast('✓ Условия с ' + ruDate(x.from) + ' — новая карточка'); }); } }, { label: 'Отмена', sec: true }] });
+}
 function offAct(s) {
   var p = s.split('|'), d = st.data, i = +p[1];
+  if (p[0] === 'ver') { openOffVer(i); return; }
   if (p[0] === 'pt') { openOffPay(i); return; }
   if (p[0] === 'bulk') { openOffBulk(i); return; }
   if (p[0] === 'sch') { openOffScheme(i); return; }
@@ -2088,7 +2130,7 @@ function offAct(s) {
   if (p[0] === 'add') openOffParam(i);
   else if (p[0] === 'edit') openOffParam(i, +p[2]);
   else if (p[0] === 'grp') openOffGroup(i, p[2]);
-  else if (p[0] === 'rdel') confirmDo('Удалить должность «' + d.roles[i].name + '»?', 'Все её условия удалятся из офферов. Сотрудники с этой должностью перестанут получать начисления, пока не назначите другую.', 'Удалить', function () { return api('offers_save', { op: 'role_del', role: d.roles[i].name }).then(function (r) { st.data = r; }); });
+  else if (p[0] === 'rdel') confirmDo(offVer(d.roles[i].name) ? 'Удалить условия «' + d.roles[i].name + '»?' : 'Удалить должность «' + d.roles[i].name + '»?', offVer(d.roles[i].name) ? 'Зарплата с этой даты снова будет считаться по прежним условиям.' : 'Все её условия (и условия с дат) удалятся из офферов. Сотрудники с этой должностью перестанут получать начисления, пока не назначите другую.', 'Удалить', function () { return api('offers_save', { op: 'role_del', role: d.roles[i].name }).then(function (r) { st.data = r; }); });
 }
 
 // ───── заведения ─────
@@ -2323,7 +2365,7 @@ function viewLook(d) {
     '<div class="sec">Цвета</div><div class="clr">' + [['ind', 'Кнопки и акцент', cur.ind], ['ok', 'Хорошо (план выполнен)', '#34C759'], ['bad', 'Плохо (план не выполнен)', '#FF3B30'], ['day', 'Смена «День»', '#FBE6A2'], ['night', 'Смена «Ночь»', '#C9BDEE']].map(function (c) {
       return '<div><label>' + c[1] + '</label><input type="color" data-th="' + c[0] + '" value="' + (th[c[0]] || c[2]) + '"></div>'; }).join('') + '</div><div class="tools" style="margin-top:12px"><button class="btn alt inline" data-lx="threset|0">Сбросить цвета</button></div>', true);
   // названия вкладок
-  var keys = ['tabel', 'sched', 'rev', 'pay', 'dash', 'my', 'people', 'set'];
+  var keys = ['tabel', 'sched', 'rev', 'pay', 'dash', 'my', 'people', 'set'].filter(navAvail);
   h += fold('✏️ Названия разделов', '<div class="sub2">Впишите своё название — оно появится в меню и заголовках. Пусто — стандартное.</div><div class="nmg">' + keys.map(function (x) {
     return '<div><label class="f" style="margin-top:0">' + NAVLAB[x][0] + ' ' + NAVLAB[x][1] + '</label><input type="text" maxlength="24" data-lb="' + x + '" value="' + esc(k.labels[x] || '') + '" placeholder="' + esc(NAVLAB[x][1]) + '"></div>'; }).join('') + '</div>');
   h += fold('🏷 Названия должностей', '<div class="sub2">Название и цвет должности в приложении. Таблица не меняется.</div>' + (d.roles.length ? '<div class="nmg">' + d.roles.map(function (r) {
@@ -2338,6 +2380,7 @@ function viewLook(d) {
     return '<div class="ord' + (off ? ' off' : '') + '"><b style="text-transform:capitalize">' + esc(rn(r)) + ' <span class="mut" style="font-weight:400;text-transform:none">· ' + dept(r) + '</span></b><button data-lx="rup|' + i + '">↑</button><button data-lx="rdn|' + i + '">↓</button><button data-lx="rhide|' + esc(r) + '">' + (off ? '🙈' : '👁') + '</button></div>';
   }).join('') || '<div class="empty">Должностей пока нет</div>');
   h += fold('🧭 Порядок и видимость вкладок', '<div class="sub2">Что именно доступно человеку, зависит ещё и от его прав.</div>' + k.navOrder.map(function (n, i) {
+    if (!navAvail(n)) return '';
     var off = k.navHidden.indexOf(n) >= 0;
     return '<div class="ord' + (off ? ' off' : '') + '"><span style="font-size:20px">' + NAVLAB[n][0] + '</span><b>' + esc(k.labels[n] || NAVLAB[n][1]) + '</b><button data-lx="nup|' + i + '">↑</button><button data-lx="ndn|' + i + '">↓</button><button data-lx="nhide|' + n + '">' + (off ? '🙈' : '👁') + '</button></div>';
   }).join(''));
@@ -2363,6 +2406,8 @@ function lookAct(a, x) {
 
 // ───── каркас ─────// ───── каркас ─────
 var NAVBASE = ['tabel', 'sched', 'rev', 'pay', 'dash'];
+// Раздел есть в приложении сейчас? «Сводка» — только у владельца нескольких заведений.
+function navAvail(k) { return k !== 'dash' || (isOwner() && st.venues.length > 1); }
 var NAVLAB = { tabel: ['🗓', 'Табель'], sched: ['📋', 'График'], rev: ['📈', 'План'], pay: ['💰', 'Зарплата'], dash: ['📊', 'Сводка'], my: ['🕒', 'Мои смены'], people: ['👥', 'Сотрудники'], set: ['⚙️', 'Настройки'], more: ['⋯', 'Ещё'] };
 var NAVPERM = { tabel: 'tabel', sched: 'sched', rev: 'rev', pay: 'pay' };
 function navItems() {
