@@ -33,7 +33,7 @@ p.sub{margin:0 0 26px;font-size:clamp(15px,1.5vw,18px);line-height:1.5;color:var
 .rag{transform-box:fill-box;transform-origin:50% 50%;animation:rag 2.2s infinite ease-in-out}
 @keyframes rag{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(10px,-4px) rotate(14deg)}50%{transform:translate(0,-2px) rotate(0)}75%{transform:translate(-10px,-4px) rotate(-14deg)}}
 .dust{animation:dust 9s infinite linear}@keyframes dust{from{transform:translateY(0);opacity:0}15%{opacity:.7}to{transform:translateY(-220px);opacity:0}}
-.blink{transform-box:fill-box;transform-origin:center;animation:bl 5s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.blink,.evg-blink{transform-box:fill-box;transform-origin:center;animation:bl 5s infinite}.evg-rag{transform-box:fill-box;transform-origin:50% 50%;animation:rag 2.2s infinite ease-in-out}@keyframes bl{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @media (max-width:700px){.mast .out span{display:none}main{right:18px}.brand span{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -58,13 +58,13 @@ p.sub{margin:0 0 26px;font-size:clamp(15px,1.5vw,18px);line-height:1.5;color:var
         <rect width="1600" height="900" fill="#0c0705" opacity=".45"/>
         <path d="M0 70 Q200 120 400 70 T800 70 T1200 70 T1600 70" stroke="#1a0f0a" stroke-width="3" fill="none"/>
         <g id="garland"></g>
-        <ellipse cx="1060" cy="250" rx="360" ry="170" fill="url(#glowN)"/>
-        <g class="neon" filter="url(#ng)" fill="none" stroke="#ff6a48" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="1060" cy="190" rx="360" ry="170" fill="url(#glowN)"/>
+        <g class="neon" transform="translate(0 -60)" filter="url(#ng)" fill="none" stroke="#ff6a48" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
           <path d="M880 170 L840 290 H930 M910 230 V330"/>
           <path d="M1060 170 c-50 0 -60 40 -60 80 s10 80 60 80 s60 -40 60 -80 s-10 -80 -60 -80z"/>
           <path d="M1230 170 L1190 290 H1280 M1260 230 V330"/>
         </g>
-        <g class="neon2" filter="url(#ng)" font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle" fill="#fff4ea" font-size="30" letter-spacing="2">
+        <g class="neon2" transform="translate(0 -66)" filter="url(#ng)" font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle" fill="#fff4ea" font-size="30" letter-spacing="2">
           <text x="1060" y="392">ТАКОЙ НЕ НАЛИВАЮТ</text>
         </g>
         <rect x="200" y="300" width="380" height="10" fill="#1f130c"/><rect x="200" y="420" width="380" height="10" fill="#1f130c"/>
@@ -74,19 +74,7 @@ p.sub{margin:0 0 26px;font-size:clamp(15px,1.5vw,18px);line-height:1.5;color:var
         <g id="dust"></g>
       </g>
       <g id="front">
-        <g transform="translate(1060 418)">
-          <path d="M-70 270 v-120 q0 -60 70 -60 q70 0 70 60 v120z" fill="#141414"/>
-          <path d="M-28 92 l28 30 l28 -30" fill="#f2f2f2"/><path d="M-12 110 h24 l-12 14z" fill="#b8432f"/><path d="M-10 108 l-16 -9 v18z M10 108 l16 -9 v18z" fill="#b8432f"/>
-          <circle cx="0" cy="40" r="46" fill="#f1c7a3"/>
-          <path d="M-46 28 q46 -64 92 0 q-8 -40 -46 -40 q-38 0 -46 40z" fill="#2b1d16"/>
-          <g id="eyes"><ellipse class="blink" cx="-16" cy="42" rx="6" ry="7" fill="#fff"/><ellipse class="blink" cx="16" cy="42" rx="6" ry="7" fill="#fff"/><circle id="pl" cx="-16" cy="43" r="3.4" fill="#2b1d16"/><circle id="pr" cx="16" cy="43" r="3.4" fill="#2b1d16"/></g>
-          <path d="M-26 26 q8 -6 16 0 M10 26 q8 -6 16 0" stroke="#2b1d16" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M-10 66 q10 -6 20 0" stroke="#7a3a24" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-          <circle cx="-30" cy="58" r="6" fill="#ff9a8a" opacity=".35"/><circle cx="30" cy="58" r="6" fill="#ff9a8a" opacity=".35"/>
-          <path d="M-60 140 q-30 40 -6 86" stroke="#141414" stroke-width="22" fill="none" stroke-linecap="round"/>
-          <g transform="translate(-60 214)"><path d="M-22 -30 h44 l-6 40 h-32z" fill="#ffffff" opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><rect x="-3" y="10" width="6" height="16" fill="#fff" opacity=".6"/><rect x="-14" y="26" width="28" height="5" rx="2.5" fill="#fff" opacity=".6"/></g>
-          <g class="rag"><path d="M60 140 q10 50 -96 66" stroke="#141414" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M-60 186 q20 -10 34 6 q-10 16 -34 10z" fill="#e9e2d6"/></g>
-        </g>
+        <g id="evg" transform="translate(910 292) scale(1.5)"></g>
         <rect x="-20" y="640" width="1640" height="22" fill="url(#wood)"/>
         <rect x="-20" y="660" width="1640" height="260" fill="#0f312c"/>
         <g id="blocks"></g>
@@ -103,7 +91,7 @@ p.sub{margin:0 0 26px;font-size:clamp(15px,1.5vw,18px);line-height:1.5;color:var
 
   <main>
     <h1>Такой страницы нет</h1>
-    <p class="sub">Бармен проверил под стойкой, в подсобке и даже в морозилке — пусто. Похоже, в ссылке ошибка или страницу убрали.</p>
+    <p class="sub">Евгенич проверил под стойкой, в подсобке и даже в морозилке — пусто. Похоже, в ссылке ошибка или страницу убрали.</p>
     <a class="out cta" id="home3" href="./"><i>←</i> Вернуться к стойке</a>
   </main>
 </div>
@@ -112,6 +100,39 @@ p.sub{margin:0 0 26px;font-size:clamp(15px,1.5vw,18px);line-height:1.5;color:var
   // ссылки «домой» — в корень приложения (страница 404 открывается на любом неверном адресе)
   var seg = location.pathname.split('/').filter(Boolean)[0], home = location.hostname.indexOf('github.io') >= 0 && seg ? '/' + seg + '/' : '/';
   ['home1', 'home2', 'home3'].forEach(function (id) { document.getElementById(id).setAttribute('href', home); });
+  // Евгенич — общий персонаж (по фото): чёрная кепка-тракер, тёмные волосы до плеч, борода, светлый кардиган с чёрным узором.
+  // pose: 'lean' — облокотился на стойку, 'point' — показывает рукой, 'polish' — протирает бокал. uid — уникальный префикс id.
+  function evgSvg(pose, uid) {
+    var u = uid || 'e', skin = '#e8b089', hair = '#3a281d', card = '#eee6d6', ink = '#1b1b1b';
+    var pat = '<pattern id="' + u + 'p" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="' + card + '"/><rect x="5" y="5" width="3.2" height="3.2" fill="' + ink + '"/></pattern>' +
+      '<pattern id="' + u + 'z" width="24" height="14" patternUnits="userSpaceOnUse"><rect width="24" height="14" fill="' + card + '"/><path d="M0 11 L6 3 L12 11 L18 3 L24 11" stroke="' + ink + '" stroke-width="2.4" fill="none"/></pattern>' +
+      '<clipPath id="' + u + 'c"><path d="M22 232 V178 Q22 132 100 126 Q178 132 178 178 V232Z"/></clipPath>';
+    var body = '<g clip-path="url(#' + u + 'c)"><rect x="0" y="120" width="200" height="120" fill="url(#' + u + 'p)"/><rect x="0" y="168" width="200" height="14" fill="url(#' + u + 'z)"/><rect x="0" y="196" width="200" height="8" fill="' + ink + '"/><rect x="0" y="206" width="200" height="6" fill="#c98a3a"/><rect x="0" y="212" width="200" height="6" fill="#2f8f86"/></g>' +
+      '<path d="M80 128 L100 186 L120 128Z" fill="#fbfbfb"/><path d="M80 128 L100 186 M120 128 L100 186" stroke="#d7cfbf" stroke-width="3"/>';
+    var hairBack = '<path d="M60 62 Q48 112 64 146 Q74 140 80 124 L120 124 Q126 140 136 146 Q152 112 140 62Z" fill="' + hair + '"/>';
+    var head = '<rect x="88" y="110" width="24" height="22" fill="' + skin + '"/><ellipse cx="100" cy="88" rx="32" ry="37" fill="' + skin + '"/>' +
+      '<path d="M68 92 Q70 128 100 131 Q130 128 132 92 Q127 113 100 117 Q73 113 68 92Z" fill="' + hair + '" opacity=".9"/>' +
+      '<path d="M85 105 Q100 98 115 105 Q108 109 100 107 Q92 109 85 105Z" fill="' + hair + '"/>' +
+      '<path d="M88 110 Q100 120 112 110 Q100 116 88 110Z" fill="#4a1e14"/>' +
+      '<path d="M80 78 Q87 72 95 76 M105 76 Q113 72 120 78" stroke="' + hair + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+      '<g class="evg-eyes"><ellipse class="evg-blink" cx="88" cy="88" rx="5.2" ry="3.8" fill="#fff"/><ellipse class="evg-blink" cx="112" cy="88" rx="5.2" ry="3.8" fill="#fff"/>' +
+      '<circle id="' + u + 'pl" cx="88" cy="88.4" r="2.6" fill="#2a1a12"/><circle id="' + u + 'pr" cx="112" cy="88.4" r="2.6" fill="#2a1a12"/>' +
+      '<path d="M82 86 Q88 82 94 86 M106 86 Q112 82 118 86" stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>' +
+      '<circle cx="78" cy="100" r="5" fill="#f08f7a" opacity=".25"/><circle cx="122" cy="100" r="5" fill="#f08f7a" opacity=".25"/>' +
+      '<path d="M68 70 Q60 92 66 108 Q70 92 74 80Z M132 70 Q140 92 134 108 Q130 92 126 80Z" fill="' + hair + '"/>';
+    var cap = '<path d="M64 68 Q64 30 100 28 Q136 30 136 68Z" fill="#151515"/><path d="M78 62 Q80 37 100 36 Q120 37 122 62Z" fill="#232323"/>' +
+      '<path d="M86 48 h28 l-4 8 h-20z M93 44 h14 l-2 4 h-10z" fill="#e9e6df"/><path d="M84 58 h32" stroke="#e9e6df" stroke-width="1.6" opacity=".7"/>' +
+      '<path d="M58 66 Q100 58 142 66 Q146 75 100 73 Q54 75 58 66Z" fill="#0c0c0c"/>';
+    var arms = '';
+    if (pose === 'point') arms = '<path d="M158 158 Q182 132 186 96" stroke="url(#' + u + 'p)" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M158 158 Q182 132 186 96" stroke="' + ink + '" stroke-opacity=".08" stroke-width="24" fill="none" stroke-linecap="round"/><circle cx="187" cy="88" r="10" fill="' + skin + '"/><path d="M188 80 V64" stroke="' + skin + '" stroke-width="6" stroke-linecap="round"/>';
+    else if (pose === 'polish') arms = '<path d="M40 178 Q34 210 72 214" stroke="url(#' + u + 'p)" stroke-width="24" fill="none" stroke-linecap="round"/><circle cx="78" cy="213" r="9" fill="' + skin + '"/>' +
+      '<g transform="translate(86 186)"><path d="M-14 -24 h28 l-4 30 h-20z" fill="#bfe9ff" opacity=".35" stroke="#fff" stroke-opacity=".85" stroke-width="2"/><path d="M-11 -6 h22 l-2 12 h-18z" fill="#e8a33a" opacity=".85"/><rect x="-2" y="6" width="4" height="12" fill="#fff" opacity=".8"/><rect x="-9" y="17" width="18" height="3" rx="1.5" fill="#fff" opacity=".8"/></g>' +
+      '<g class="evg-rag"><path d="M160 178 Q166 210 112 200" stroke="url(#' + u + 'p)" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M96 190 q16 -8 26 4 q-6 12 -26 6z" fill="#f4efe6"/><circle cx="110" cy="198" r="8" fill="' + skin + '"/></g>';
+    else arms = '<path d="M36 176 Q14 214 40 232 H86" stroke="url(#' + u + 'p)" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M164 176 Q186 214 160 232 H114" stroke="url(#' + u + 'p)" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="92" cy="232" rx="13" ry="8" fill="' + skin + '"/><ellipse cx="108" cy="232" rx="13" ry="8" fill="' + skin + '"/>';
+    return '<defs>' + pat + '</defs>' + hairBack + body + head + cap + arms;
+  }
+  
+  document.getElementById('evg').innerHTML = evgSvg('polish', 'f'); // Евгенич протирает бокал
   var NS = 'http://www.w3.org/2000/svg', mk = function (tag, a, p) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
   var g = document.getElementById('garland'), cols = ['#ffd86b', '#ff6b6b', '#6be3ff', '#b28bff', '#7dff9b'];
   for (var i = 0; i < 40; i++) { var x = 20 + i * 40; mk('circle', { cx: x, cy: 70 + Math.sin(x / 127) * 24 + 8, r: 6, fill: cols[i % 5], 'class': 'tw' }, g); }
@@ -129,10 +150,10 @@ p.sub{margin:0 0 26px;font-size:clamp(15px,1.5vw,18px);line-height:1.5;color:var
   fit(); window.addEventListener('resize', fit);
   // глаза бармена следят за курсором, сцена чуть смещается (как будто камера)
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var pl = document.getElementById('pl'), pr = document.getElementById('pr'), sc = document.getElementById('scene');
+  var pl = document.getElementById('fpl'), pr = document.getElementById('fpr'), sc = document.getElementById('scene');
   window.addEventListener('pointermove', function (ev) {
     var nx = ev.clientX / innerWidth - .5, ny = ev.clientY / innerHeight - .5;
-    pl.setAttribute('cx', -16 + nx * 6); pl.setAttribute('cy', 43 + ny * 5); pr.setAttribute('cx', 16 + nx * 6); pr.setAttribute('cy', 43 + ny * 5);
+    pl.setAttribute('cx', 88 + nx * 4); pl.setAttribute('cy', 88.4 + ny * 2.4); pr.setAttribute('cx', 112 + nx * 4); pr.setAttribute('cy', 88.4 + ny * 2.4);
     sc.style.transform = 'translate(' + (-nx * 18) + 'px,' + (-ny * 12) + 'px)';
   });
 })();

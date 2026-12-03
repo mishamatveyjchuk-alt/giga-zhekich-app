@@ -111,6 +111,21 @@ html.gbrand .tb th,html.gbrand .tb td.nm{background:rgba(40,25,17,.92)}
 @media (prefers-reduced-motion:reduce){.bl *{animation:none!important}}
 .inl{min-height:calc(100vh - 220px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--mut);font-size:15px}.inl i{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ind);animation:inlSp .8s linear infinite}@keyframes inlSp{to{transform:rotate(360deg)}}
 .blm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:900;display:flex;align-items:center;gap:12px;padding:14px 22px 14px 14px;border-radius:20px;background:var(--sheetbg,#fff);color:var(--fg);border:1px solid var(--line);box-shadow:0 16px 44px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);animation:blmIn .35s var(--e-pill,ease-out)}.blm b{font-size:15px}.blm .bld{display:flex;gap:5px;margin-top:6px}.blm .bld i{width:6px;height:6px;border-radius:50%;background:var(--ind,#2fb3a0);animation:bld 1.2s infinite ease-in-out}.blm .bld i:nth-child(2){animation-delay:.15s}.blm .bld i:nth-child(3){animation-delay:.3s}.blmi{width:52px;height:66px;flex:none}.blmi svg{width:100%;height:100%}@keyframes blmIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%)}}
+.bscene{position:fixed;inset:0;z-index:890;background:#120b07;overflow:hidden;transition:opacity .45s ease}.bscene.out{opacity:0}
+.bscene svg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.bs-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 65% 40%,transparent 35%,rgba(10,6,4,.5) 70%,rgba(10,6,4,.9) 100%),linear-gradient(180deg,rgba(10,6,4,.45),transparent 22%,transparent 55%,rgba(10,6,4,.88))}
+.bs-neon{animation:bsFl 6s infinite}@keyframes bsFl{0%,17%,19%,21%,58%,60%,100%{opacity:1}18%,20%,59%{opacity:.3}}
+.bs-tw{animation:blTw 2.4s infinite ease-in-out}.bs-tw:nth-child(3n){animation-delay:.8s}.bs-tw:nth-child(3n+1){animation-delay:1.6s}
+.bs-dust{animation:bsDust 9s infinite linear}@keyframes bsDust{from{transform:translateY(0);opacity:0}15%{opacity:.7}to{transform:translateY(-220px);opacity:0}}
+.evg-blink{transform-box:fill-box;transform-origin:center;animation:evgBl 5s infinite}@keyframes evgBl{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.evg-rag{transform-box:fill-box;transform-origin:50% 50%;animation:evgRag 2.2s infinite ease-in-out}@keyframes evgRag{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(6px,-3px) rotate(10deg)}50%{transform:translate(0,-1px)}75%{transform:translate(-6px,-3px) rotate(-10deg)}}
+.bsl{position:fixed;left:clamp(18px,4vw,44px);bottom:clamp(26px,6vh,64px);z-index:895;color:#F6E7D3;display:flex;flex-direction:column;gap:12px}.bsl b{font-size:clamp(22px,3vw,34px);font-weight:900;letter-spacing:-.01em}.bsl .bld{display:flex;gap:7px}.bsl .bld i{width:8px;height:8px;border-radius:50%;background:#43E0C8;animation:bld 1.2s infinite ease-in-out}.bsl .bld i:nth-child(2){animation-delay:.15s}.bsl .bld i:nth-child(3){animation-delay:.3s}
+.lgw2{position:fixed;left:clamp(18px,4vw,44px);bottom:clamp(20px,5vh,56px);z-index:895;width:min(400px,calc(100vw - 32px))}
+.lgw2 .lgc.lgd{max-width:none;width:100%}.lgw2 .lgin{animation:lgUp .6s var(--e-soft,cubic-bezier(.2,.8,.2,1)) both}@keyframes lgUp{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+.lgw2 .lgs{text-align:left;margin:0 0 12px}.lgt2{font-size:26px;font-weight:900;color:#FFF1E2;letter-spacing:-.01em;margin-bottom:2px}
+.lgw2 .lgc.lgd input[type=text],.lgw2 .lgc.lgd input[type=password],.lgw2 .lgc.lgd input:not([type]){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;-webkit-text-fill-color:#fff}
+@media(max-width:700px){.lgw2{left:12px;right:12px;width:auto;bottom:calc(14px + env(safe-area-inset-bottom))}.bsl{left:18px;right:18px}}
+@media (prefers-reduced-motion:reduce){.bscene *,.lgw2 *{animation:none!important;transition:none!important}}
 .bl.blg{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .blin{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:14px;width:min(420px,92vw);padding:12px 0}
 .blin svg{width:100%}
@@ -213,11 +228,11 @@ details.cb>summary::before{content:'📈 '}
 .ctxbg{position:fixed;inset:0;z-index:19}
 .ctx{position:fixed;z-index:20;background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(20,28,48,.28);padding:6px;min-width:220px}
 /* черновик табеля/графика */
-.tb td.drf{outline:2px dashed var(--ind);outline-offset:-3px}
+.tb td.drf{outline:none}td.drf>button,td.drf>div{outline:2px dashed var(--ind);outline-offset:-2px;border-radius:6px}
 .tb tr.hidr td{opacity:.45}
 .tb td button i.ia{display:block;font-style:normal;font-size:10px;font-weight:600;color:var(--mut);margin-top:1px}.tb td button i.ia.ok{color:#1E8E3E!important}
-.dbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:8;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;width:min(640px,calc(100% - 24px));box-sizing:border-box;padding:10px 12px 10px 16px;border-radius:18px;background:var(--sheetbg,#fff);box-shadow:0 10px 34px rgba(20,28,48,.25);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-.dbar>span{flex:1;min-width:150px;font-size:14px}.dbar .dnt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin-top:2px}.dbar .dnt input{width:auto;margin:0}
+.dbar{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:29;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;width:auto;max-width:min(560px,calc(100% - 24px));box-sizing:border-box;padding:10px 12px 10px 16px;border-radius:18px;background:var(--sheetbg,#fff);box-shadow:0 10px 34px rgba(20,28,48,.25);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.dbar>span{flex:1;min-width:150px;font-size:14px}.dbar .dsv{flex-basis:100%;font-size:13px;font-weight:600;color:var(--mut);text-align:right}@media(max-width:759px){.dbar{right:10px;left:10px;max-width:none;bottom:calc(72px + env(safe-area-inset-bottom))}.dpend{bottom:calc(72px + env(safe-area-inset-bottom))}}.dbar .dnt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin-top:2px}.dbar .dnt input{width:auto;margin:0}
 .atb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .wtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}.wtop .ftabs{margin:0}
 /* «Общая информация» по неделям: на телефоне — список, на компьютере — недели колонками */
@@ -406,7 +421,7 @@ html.gdark a{color:#5EA8FF}
 @media(max-width:759px){#tour{left:10px;right:10px;width:auto;bottom:calc(74px + env(safe-area-inset-bottom));padding:12px 14px}#tour .tt{font-size:13px}}
 /* обучение: ведёт бармен — облачко-реплика, прожектор на нужном месте, переезды на пружине */
 #tour.bt{background:none;border:0;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;align-items:flex-end;gap:6px;width:480px;transition:left var(--d-soft) var(--e-soft),top var(--d-soft) var(--e-soft),right var(--d-soft) var(--e-soft),bottom var(--d-soft) var(--e-soft)}
-#tour.bt .tbt{flex:none;width:88px;height:112px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+#tour.bt .tbt{flex:none;width:112px;height:134px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
 #tour.bt .tbb{position:relative;flex:1;min-width:0;background:var(--sheetbg,#fff);color:var(--fg,#1C1C1E);border:1px solid var(--line,rgba(0,0,0,.12));border-radius:18px 18px 18px 6px;padding:13px 15px;box-shadow:0 14px 40px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);margin-bottom:26px}
 #tour.bt .tbb:before{content:'';position:absolute;left:-7px;bottom:12px;width:14px;height:14px;background:inherit;border-left:1px solid var(--line,rgba(0,0,0,.12));border-bottom:1px solid var(--line,rgba(0,0,0,.12));transform:rotate(45deg)}
 #tour.bt.fl{flex-direction:row-reverse}#tour.bt.fl .tbb{border-radius:18px 18px 6px 18px}#tour.bt.fl .tbb:before{left:auto;right:-7px;transform:rotate(-135deg)}#tour.bt.fl .tbt{transform:scaleX(-1)}
@@ -516,7 +531,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-03e';
+var APP_VER = '2026-12-03f';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -824,39 +839,91 @@ function okc(v, good, mid) { return v >= good ? 'var(--ok)' : (mid !== undefined
 function kvRow(k, v, col) { return '<div class="kv"><span>' + k + '</span><b' + (col ? ' style="color:' + col + '"' : '') + '>' + v + '</b></div>'; }
 var SVG_REF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
 // Экран загрузки: бармен «Евгенича» готовит коктейль (кирпич, неон, бирюзовая стойка из стеклоблоков, гирлянда).
-var BL_TXT = ['Бармен смешивает данные…', 'Считаем выручку…', 'Сверяем табель…', 'Наливаем зарплату…', 'Протираем бокалы…'];
-var BL_SVG = (function () {
-  var br = '', i, j, gb = '', tw = '';
-  for (j = 0; j < 9; j++) for (i = 0; i < 9; i++) br += '<rect x="' + ((i * 48) - (j % 2 ? 24 : 0)) + '" y="' + (j * 18) + '" width="45" height="15" rx="2" fill="' + ['#7a3a24', '#8a4229', '#6e331f'][(i + j) % 3] + '"/>';
-  for (j = 0; j < 3; j++) for (i = 0; i < 14; i++) gb += '<rect x="' + (14 + i * 27) + '" y="' + (216 + j * 22) + '" width="25" height="20" rx="3" fill="' + ['#2fb3a0', '#3fc9b4', '#27a08f'][(i + j) % 3] + '" opacity=".9"/>';
-  ['#ffd86b', '#ff6b6b', '#6be3ff', '#b28bff', '#7dff9b'].forEach(function (c, k) { for (i = 0; i < 4; i++) { var x = 30 + (k + i * 5) * 19; tw += '<circle class="tw" cx="' + x + '" cy="' + (22 + Math.sin(x / 30) * 8) + '" r="3.4" fill="' + c + '"/>'; } });
-  return '<svg viewBox="0 0 400 300" role="img" aria-label="Бармен готовит коктейль"><defs><linearGradient id="blw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#8a5a2e"/></linearGradient>' +
-    '<filter id="blg"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
-    '<rect width="400" height="300" fill="#4a2618"/><g opacity=".85">' + br + '</g><rect width="400" height="300" fill="url(#blw)" opacity=".12"/>' +
-    '<path d="M0 22 Q100 40 200 20 T400 24" stroke="#2c1a12" stroke-width="1.5" fill="none"/>' + tw +
-    '<g class="neon" filter="url(#blg)" font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle" fill="#fff6f0"><text x="342" y="118" font-size="13">НЕ ХОТЕЛОСЬ</text><text x="342" y="136" font-size="13">ПИТЬ, НО</text><text x="342" y="154" font-size="13">ПРИДЁТСЯ</text></g>' +
-    '<rect x="40" y="48" width="150" height="26" rx="5" fill="#fffaf3"/><text x="115" y="66" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="13" fill="#1b120d">ГИГА-ЖЕКИЧ</text>' +
-    // полки с бутылками
-    '<rect x="30" y="110" width="110" height="5" fill="#2a1a12"/>' + [0, 1, 2, 3, 4, 5].map(function (k) { return '<rect x="' + (36 + k * 17) + '" y="' + (84 + (k % 2) * 4) + '" width="11" height="' + (26 - (k % 2) * 4) + '" rx="3" fill="' + ['#3d7a3a', '#a8662a', '#d9c27a', '#5a2d6b', '#2f6f8f', '#b8432f'][k] + '"/>'; }).join('') +
-    // бармен
-    '<g><circle cx="200" cy="118" r="17" fill="#f1c7a3"/><path d="M183 112 q17 -22 34 0 q-4 -16 -17 -16 q-13 0 -17 16z" fill="#2b1d16"/><circle cx="194" cy="119" r="1.8" fill="#2b1d16"/><circle cx="206" cy="119" r="1.8" fill="#2b1d16"/><path d="M194 127 q6 5 12 0" stroke="#7a3a24" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-    '<path d="M170 210 v-50 q0 -24 30 -24 q30 0 30 24 v50z" fill="#1d1d1f"/><path d="M188 138 l12 14 l12 -14" fill="#f6f6f6"/><path d="M196 146 h8 l-4 6z" fill="#b8432f"/>' +
-    '<g class="arm"><path d="M228 150 q24 -6 30 -32" stroke="#1d1d1f" stroke-width="12" fill="none" stroke-linecap="round"/><g class="shk"><rect x="250" y="86" width="16" height="34" rx="5" fill="#cfd6dc"/><rect x="252" y="80" width="12" height="8" rx="3" fill="#aeb7bf"/><rect x="254" y="94" width="3" height="20" rx="1.5" fill="#fff" opacity=".6"/></g></g>' +
-    '<path d="M174 150 q-22 -8 -40 -4" stroke="#1d1d1f" stroke-width="12" fill="none" stroke-linecap="round"/><g transform="rotate(-125 130 146)"><rect x="124" y="130" width="12" height="26" rx="3" fill="#a8662a"/><rect x="127" y="124" width="6" height="8" rx="2" fill="#7a4a1e"/></g></g>' +
-    // струя и бокал
-    '<rect class="pour" x="121.5" y="154" width="3" height="24" rx="1.5" fill="#ff7a59"/>' +
-    '<g transform="translate(108 176)"><path d="M0 0 h30 l-4 26 h-22z" fill="#ffffff" opacity=".18" stroke="#fff" stroke-opacity=".6"/><path class="liq" d="M3 8 h24 l-3 17 h-18z" fill="#ff7a59"/><circle cx="24" cy="2" r="4" fill="#9be15d"/><rect x="13" y="26" width="4" height="10" fill="#fff" opacity=".6"/><rect x="6" y="35" width="18" height="3" rx="1.5" fill="#fff" opacity=".6"/></g>' +
-    // стойка
-    '<rect x="0" y="206" width="400" height="10" fill="#c98a4b"/><rect x="0" y="214" width="400" height="86" fill="#123b36"/>' + gb +
-    '<g fill="#a8662a">' + [40, 140, 260, 350].map(function (x) { return '<rect x="' + x + '" y="236" width="34" height="6" rx="2"/><rect x="' + (x + 3) + '" y="242" width="5" height="58"/><rect x="' + (x + 26) + '" y="242" width="5" height="58"/>'; }).join('') + '</g></svg>';
+var BL_TXT = ['Евгенич смешивает данные…', 'Считаем выручку…', 'Сверяем табель…', 'Наливаем зарплату…', 'Протираем бокалы…'];
+// Евгенич — общий персонаж (по фото): чёрная кепка-тракер, тёмные волосы до плеч, борода, светлый кардиган с чёрным узором.
+// pose: 'lean' — облокотился на стойку, 'point' — показывает рукой, 'polish' — протирает бокал. uid — уникальный префикс id.
+function evgSvg(pose, uid) {
+  var u = uid || 'e', skin = '#e8b089', hair = '#3a281d', card = '#eee6d6', ink = '#1b1b1b';
+  var pat = '<pattern id="' + u + 'p" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="' + card + '"/><rect x="5" y="5" width="3.2" height="3.2" fill="' + ink + '"/></pattern>' +
+    '<pattern id="' + u + 'z" width="24" height="14" patternUnits="userSpaceOnUse"><rect width="24" height="14" fill="' + card + '"/><path d="M0 11 L6 3 L12 11 L18 3 L24 11" stroke="' + ink + '" stroke-width="2.4" fill="none"/></pattern>' +
+    '<clipPath id="' + u + 'c"><path d="M22 232 V178 Q22 132 100 126 Q178 132 178 178 V232Z"/></clipPath>';
+  var body = '<g clip-path="url(#' + u + 'c)"><rect x="0" y="120" width="200" height="120" fill="url(#' + u + 'p)"/><rect x="0" y="168" width="200" height="14" fill="url(#' + u + 'z)"/><rect x="0" y="196" width="200" height="8" fill="' + ink + '"/><rect x="0" y="206" width="200" height="6" fill="#c98a3a"/><rect x="0" y="212" width="200" height="6" fill="#2f8f86"/></g>' +
+    '<path d="M80 128 L100 186 L120 128Z" fill="#fbfbfb"/><path d="M80 128 L100 186 M120 128 L100 186" stroke="#d7cfbf" stroke-width="3"/>';
+  var hairBack = '<path d="M60 62 Q48 112 64 146 Q74 140 80 124 L120 124 Q126 140 136 146 Q152 112 140 62Z" fill="' + hair + '"/>';
+  var head = '<rect x="88" y="110" width="24" height="22" fill="' + skin + '"/><ellipse cx="100" cy="88" rx="32" ry="37" fill="' + skin + '"/>' +
+    '<path d="M68 92 Q70 128 100 131 Q130 128 132 92 Q127 113 100 117 Q73 113 68 92Z" fill="' + hair + '" opacity=".9"/>' +
+    '<path d="M85 105 Q100 98 115 105 Q108 109 100 107 Q92 109 85 105Z" fill="' + hair + '"/>' +
+    '<path d="M88 110 Q100 120 112 110 Q100 116 88 110Z" fill="#4a1e14"/>' +
+    '<path d="M80 78 Q87 72 95 76 M105 76 Q113 72 120 78" stroke="' + hair + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+    '<g class="evg-eyes"><ellipse class="evg-blink" cx="88" cy="88" rx="5.2" ry="3.8" fill="#fff"/><ellipse class="evg-blink" cx="112" cy="88" rx="5.2" ry="3.8" fill="#fff"/>' +
+    '<circle id="' + u + 'pl" cx="88" cy="88.4" r="2.6" fill="#2a1a12"/><circle id="' + u + 'pr" cx="112" cy="88.4" r="2.6" fill="#2a1a12"/>' +
+    '<path d="M82 86 Q88 82 94 86 M106 86 Q112 82 118 86" stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>' +
+    '<circle cx="78" cy="100" r="5" fill="#f08f7a" opacity=".25"/><circle cx="122" cy="100" r="5" fill="#f08f7a" opacity=".25"/>' +
+    '<path d="M68 70 Q60 92 66 108 Q70 92 74 80Z M132 70 Q140 92 134 108 Q130 92 126 80Z" fill="' + hair + '"/>';
+  var cap = '<path d="M64 68 Q64 30 100 28 Q136 30 136 68Z" fill="#151515"/><path d="M78 62 Q80 37 100 36 Q120 37 122 62Z" fill="#232323"/>' +
+    '<path d="M86 48 h28 l-4 8 h-20z M93 44 h14 l-2 4 h-10z" fill="#e9e6df"/><path d="M84 58 h32" stroke="#e9e6df" stroke-width="1.6" opacity=".7"/>' +
+    '<path d="M58 66 Q100 58 142 66 Q146 75 100 73 Q54 75 58 66Z" fill="#0c0c0c"/>';
+  var arms = '';
+  if (pose === 'point') arms = '<path d="M158 158 Q182 132 186 96" stroke="url(#' + u + 'p)" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M158 158 Q182 132 186 96" stroke="' + ink + '" stroke-opacity=".08" stroke-width="24" fill="none" stroke-linecap="round"/><circle cx="187" cy="88" r="10" fill="' + skin + '"/><path d="M188 80 V64" stroke="' + skin + '" stroke-width="6" stroke-linecap="round"/>';
+  else if (pose === 'polish') arms = '<path d="M40 178 Q34 210 72 214" stroke="url(#' + u + 'p)" stroke-width="24" fill="none" stroke-linecap="round"/><circle cx="78" cy="213" r="9" fill="' + skin + '"/>' +
+    '<g transform="translate(86 186)"><path d="M-14 -24 h28 l-4 30 h-20z" fill="#bfe9ff" opacity=".35" stroke="#fff" stroke-opacity=".85" stroke-width="2"/><path d="M-11 -6 h22 l-2 12 h-18z" fill="#e8a33a" opacity=".85"/><rect x="-2" y="6" width="4" height="12" fill="#fff" opacity=".8"/><rect x="-9" y="17" width="18" height="3" rx="1.5" fill="#fff" opacity=".8"/></g>' +
+    '<g class="evg-rag"><path d="M160 178 Q166 210 112 200" stroke="url(#' + u + 'p)" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M96 190 q16 -8 26 4 q-6 12 -26 6z" fill="#f4efe6"/><circle cx="110" cy="198" r="8" fill="' + skin + '"/></g>';
+  else arms = '<path d="M36 176 Q14 214 40 232 H86" stroke="url(#' + u + 'p)" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M164 176 Q186 214 160 232 H114" stroke="url(#' + u + 'p)" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="92" cy="232" rx="13" ry="8" fill="' + skin + '"/><ellipse cx="108" cy="232" rx="13" ry="8" fill="' + skin + '"/>';
+  return '<defs>' + pat + '</defs>' + hairBack + body + head + cap + arms;
+}
+// Сцена «бар ночью» (как страница 404): перед входом — загрузка и окно входа поверх неё, без перехода на другую страницу.
+var BL_SCENE = (function () {
+  var i, j, o = '', cols = ['#ffd86b', '#ff6b6b', '#6be3ff', '#b28bff', '#7dff9b'], bc = ['#3d7a3a', '#a8662a', '#d9c27a', '#5a2d6b', '#2f6f8f', '#b8432f', '#7a5a2a'], tc = ['#2fb3a0', '#3fc9b4', '#27a08f', '#35bba7'];
+  o += '<defs><pattern id="bsBr" width="120" height="50" patternUnits="userSpaceOnUse"><rect width="120" height="50" fill="#4a2417"/><rect x="2" y="2" width="56" height="21" rx="2" fill="#6b321f"/><rect x="62" y="2" width="56" height="21" rx="2" fill="#5c2a1a"/><rect x="-28" y="27" width="56" height="21" rx="2" fill="#5a2919"/><rect x="32" y="27" width="56" height="21" rx="2" fill="#6e3420"/><rect x="92" y="27" width="56" height="21" rx="2" fill="#5f2c1b"/></pattern>' +
+    '<radialGradient id="bsLamp" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="bsGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#43E0C8" stop-opacity=".30"/><stop offset="1" stop-color="#43E0C8" stop-opacity="0"/></radialGradient>' +
+    '<filter id="bsNg" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+    '<linearGradient id="bsWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#7a4a22"/></linearGradient></defs>';
+  o += '<g class="bs-wall"><rect width="1600" height="900" fill="url(#bsBr)"/><rect width="1600" height="900" fill="#0c0705" opacity=".45"/><path d="M0 70 Q200 120 400 70 T800 70 T1200 70 T1600 70" stroke="#1a0f0a" stroke-width="3" fill="none"/>';
+  for (i = 0; i < 40; i++) { var x = 20 + i * 40; o += '<circle class="bs-tw" cx="' + x + '" cy="' + (78 + Math.sin(x / 127) * 24) + '" r="6" fill="' + cols[i % 5] + '"/>'; }
+  o += '<ellipse cx="1050" cy="190" rx="420" ry="130" fill="url(#bsGlow)"/><g class="bs-neon" filter="url(#bsNg)" font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle"><text x="1050" y="190" font-size="76" fill="#bff7ee" letter-spacing="3">ГИГА-ЖЕКИЧ</text><text x="1050" y="236" font-size="22" fill="#fff4ea" letter-spacing="3">НЕ ХОТЕЛОСЬ ПИТЬ, НО ПРИДЁТСЯ</text></g>';
+  o += '<rect x="190" y="300" width="400" height="10" fill="#1f130c"/><rect x="190" y="430" width="400" height="10" fill="#1f130c"/>';
+  for (j = 0; j < 9; j++) o += '<rect x="' + (206 + j * 42) + '" y="' + (236 + (j % 3) * 10) + '" width="24" height="' + (64 - (j % 3) * 10) + '" rx="6" fill="' + bc[j % 7] + '"/><rect x="' + (214 + j * 42) + '" y="' + (222 + (j % 3) * 10) + '" width="8" height="18" rx="3" fill="' + bc[(j + 3) % 7] + '"/>';
+  for (j = 0; j < 7; j++) o += '<rect x="' + (216 + j * 52) + '" y="' + (376 + (j % 2) * 8) + '" width="26" height="' + (54 - (j % 2) * 8) + '" rx="6" fill="' + bc[(j + 2) % 7] + '"/>';
+  o += '<g opacity=".9"><path d="M380 0 v120" stroke="#1a0f0a" stroke-width="3"/><path d="M350 120 h60 l-12 26 h-36z" fill="#2b1a10"/><ellipse cx="380" cy="150" rx="12" ry="6" fill="#ffd9a0"/><path d="M300 150 L460 150 L620 700 L140 700Z" fill="url(#bsLamp)" opacity=".35"/></g>';
+  o += '<g opacity=".9"><path d="M1440 0 v90" stroke="#1a0f0a" stroke-width="3"/><path d="M1410 90 h60 l-12 26 h-36z" fill="#2b1a10"/><ellipse cx="1440" cy="120" rx="12" ry="6" fill="#ffd9a0"/><path d="M1360 120 L1520 120 L1600 700 L1220 700Z" fill="url(#bsLamp)" opacity=".3"/></g>';
+  for (j = 0; j < 22; j++) o += '<circle class="bs-dust" style="animation-delay:-' + ((j * 37) % 90) / 10 + 's" cx="' + (160 + (j * 173) % 1300) + '" cy="' + (470 + (j * 61) % 220) + '" r="' + (1.2 + (j % 3) * .7) + '" fill="#ffe2b8"/>';
+  o += '</g><g class="bs-front">';
+  // Евгенич за стойкой: облокотился, как на фото
+  o += '<g transform="translate(860 199) scale(1.9)">' + evgSvg('lean', 'bs') + '</g>';
+  // стойка и его настойки в графинах
+  o += '<rect x="-20" y="636" width="1640" height="24" fill="url(#bsWood)"/><rect x="-20" y="658" width="1640" height="260" fill="#0f312c"/>';
+  for (i = 0; i < 4; i++) for (j = 0; j < 30; j++) o += '<rect x="' + (10 + j * 54) + '" y="' + (676 + i * 50) + '" width="50" height="46" rx="6" fill="' + tc[(i + j) % 4] + '" opacity=".85"/>';
+  ['#c9c4b8', '#b3283d', '#efe8da', '#e7c98e', '#5e1b2c', '#f1ecb0', '#8fd14f', '#f0a21b', '#d8644e'].forEach(function (c, k) { var x = 760 + k * 64; o += '<g transform="translate(' + x + ' 586)"><ellipse cx="0" cy="22" rx="27" ry="32" fill="' + c + '" opacity=".92"/><ellipse cx="-9" cy="10" rx="6" ry="14" fill="#fff" opacity=".25"/><rect x="-6" y="-22" width="12" height="16" rx="3" fill="' + c + '" opacity=".8"/><rect x="-8" y="-34" width="16" height="13" rx="5" fill="#dfe7ea" opacity=".85"/><rect x="-17" y="14" width="34" height="18" rx="2" fill="#f4f1e6"/><rect x="-17" y="14" width="34" height="5" fill="#2e7d4f"/><circle cx="-8" cy="25" r="2.4" fill="#e8b23a"/><circle cx="0" cy="27" r="2.4" fill="#e8b23a"/><circle cx="8" cy="25" r="2.4" fill="#e8b23a"/></g>'; });
+  [180, 460, 1300, 1520].forEach(function (x) { o += '<g fill="#9a5f2c"><rect x="' + x + '" y="730" width="90" height="14" rx="4"/><rect x="' + (x + 8) + '" y="744" width="10" height="170"/><rect x="' + (x + 72) + '" y="744" width="10" height="170"/><rect x="' + (x + 8) + '" y="830" width="74" height="8"/></g>'; });
+  return '<svg id="bsSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + o + '</g></svg>';
 })();
-function miniLoader() { return '<div class="blm" role="status" aria-live="polite"><div class="blmi">' + TOUR_BT + '</div><div><b>Загрузка…</b><div class="bld"><i></i><i></i><i></i></div></div></div>'; }
+// Сцена живёт отдельно от экрана: загрузка → окно входа появляются поверх неё, сама сцена не перерисовывается.
+function sceneOn() {
+  var el = document.getElementById('bscene'); if (el) return el;
+  el = document.createElement('div'); el.id = 'bscene'; el.className = 'bscene'; el.innerHTML = BL_SCENE + '<div class="bs-vig"></div>'; document.body.appendChild(el);
+  var sv = document.getElementById('bsSvg'), fit = function () { if (!sv) return; var nar = innerWidth / innerHeight < 0.9, tx = sv.querySelectorAll('.bs-neon text'); sv.setAttribute('viewBox', nar ? '600 -40 920 1060' : '0 0 1600 900'); if (tx[0]) { tx[0].setAttribute('font-size', nar ? 50 : 76); tx[1].setAttribute('font-size', nar ? 15 : 22); } }; // на телефоне вывеска поменьше — целиком в кадре
+  fit(); window.addEventListener('resize', fit);
+  return el;
+}
+function sceneOff() {
+  var el = document.getElementById('bscene'); if (!el || el.classList.contains('out')) return;
+  el.classList.add('out'); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 450);
+}
+// глаза Евгенича следят за курсором, сцена чуть смещается — как на странице 404
+window.addEventListener('pointermove', function (ev) {
+  var el = document.getElementById('bscene'); if (!el || !motionOk()) return;
+  var nx = ev.clientX / innerWidth - .5, ny = ev.clientY / innerHeight - .5, pl = document.getElementById('bspl'), pr = document.getElementById('bspr');
+  if (pl) { pl.setAttribute('cx', 88 + nx * 4); pl.setAttribute('cy', 88.4 + ny * 2.4); } if (pr) { pr.setAttribute('cx', 112 + nx * 4); pr.setAttribute('cy', 88.4 + ny * 2.4); }
+  var sv = el.querySelector('svg'); if (sv) sv.style.transform = 'translate(' + (-nx * 16) + 'px,' + (-ny * 10) + 'px)';
+});
+function miniLoader() { sceneOff(); return '<div class="blm" role="status" aria-live="polite"><div class="blmi"><svg viewBox="40 20 120 140" aria-hidden="true">' + evgSvg('lean', 'mn') + '</svg></div><div><b>Загрузка…</b><div class="bld"><i></i><i></i><i></i></div></div></div>'; }
 function barLoader() {
-  var t = BL_TXT[Math.floor(Date.now() / 2600) % BL_TXT.length];
-  return '<div class="bl" role="status" aria-live="polite">' + BL_SVG + '<div class="blt">' + t + '</div><div class="bld"><i></i><i></i><i></i></div></div>';
+  sceneOn(); var side = document.getElementById('side'); if (side) side.style.display = 'none';
+  return '<div class="bsl" role="status" aria-live="polite"><b class="blt">' + BL_TXT[Math.floor(Date.now() / 2600) % BL_TXT.length] + '</b><div class="bld"><i></i><i></i><i></i></div></div>';
 }
 // пока идёт загрузка — подпись под барменом меняется
-setInterval(function () { var el = document.querySelector('.bl .blt'); if (el) el.textContent = BL_TXT[Math.floor(Date.now() / 2600) % BL_TXT.length]; }, 2600);
+setInterval(function () { var el = document.querySelector('.bsl .blt'); if (el) el.textContent = BL_TXT[Math.floor(Date.now() / 2600) % BL_TXT.length]; }, 2600);
 function iikoBtn(at, err) {
   if (!(isOwner() || can('update'))) return '';
   var w = '';
@@ -1031,7 +1098,7 @@ function showEmp(name, onlyDay) {
   openModal({ title: name, note: 'Загружаю…', actions: [{ label: 'Закрыть', sec: true }] });
   api('employee_month', { name: name }).then(function (d) {
     if (!st.m) return;
-    var x = d.extra || {}, mk = onlyDay ? null : x.mk, au = onlyDay ? null : x.audit, bar = x.bar, ed = x.edit, kp = onlyDay ? null : x.kpi; // KPI и аудит — только в сводной за месяц
+    var x = d.extra || {}, mk = onlyDay ? null : x.mk, au = onlyDay ? null : x.audit, bar = x.bar, ed = x.edit, kp = onlyDay ? null : x.kpi, rt = onlyDay ? null : x.rating; // KPI, аудит, рейтинг — только в сводной за месяц
     var days = onlyDay ? d.days.filter(function (y) { return y.day === onlyDay; }) : d.days;
     var v = function (y) { return y === undefined || y === null ? '' : String(y).replace('.', ','); };
     var inp = function (id, label, val, ph) { return '<label class="f">' + esc(label) + '</label><input id="' + id + '" type="text" inputmode="decimal" value="' + esc(v(val)) + '" placeholder="' + esc(ph || '') + '" autocomplete="off"' + (ed ? '' : ' disabled') + '>'; };
@@ -1046,11 +1113,15 @@ function showEmp(name, onlyDay) {
       }
       if (x.stores && x.stores.err) h += '<div class="msg" style="margin-top:8px">⚠️ Склады из iiko не выгрузились: ' + esc(x.stores.err) + '</div>';
       else if ((bar || mk) && !x.barTO) h += '<div class="msg" style="margin-top:8px">ТО склада Бар за месяц пока 0 — нажмите «План» → «Обновить из iiko».</div>';
+      if (rt) {
+        h += '<div class="psec">Рейтинг на геосервисах <span class="mut" style="font-weight:400">(Яндекс Карты, 2ГИС) — по итогам месяца</span></div><div class="pday"><div class="g2"><div>' + inp('rt_val', 'Рейтинг за месяц', rt.value || '', 'например 4,8') + '</div></div>' +
+          '<div class="pdl"><div><span>выше 4,9 — ' + rub(rt.r49) + ' · от 4,7 до 4,9 — ' + rub(rt.r47) + ' · ниже 4,7 — не начисляется</span>' + money(rt.bonus) + '</div></div></div>';
+      }
       if (au && au.has) {
         h += '<div class="psec">Аудиты месяца <span class="mut" style="font-weight:400">(общие для менеджеров заведения)</span></div><div class="pday">' +
-          '<div class="g3">' + inp('au_fin', 'Фин., %', (au.audits || {}).fin, '96') + inp('au_os', 'ОС, %', (au.audits || {}).os, '92') + inp('au_video', 'Видео, %', (au.audits || {}).video, '90') + '</div>' +
+          '<div class="g3"><div>' + inp('au_fin', 'Фин., %', (au.audits || {}).fin, '96') + '</div><div>' + inp('au_os', 'ОС, %', (au.audits || {}).os, '92') + '</div><div>' + inp('au_video', 'Видео, %', (au.audits || {}).video, '90') + '</div></div>' +
           chk('au_amn', 'Амнистия ОД — не вычитать при среднем ниже 80%', au.amnesty) +
-          (au.aud95 || au.aud90 || au.audLow ? '' : '<div class="mut" style="font-size:13px;margin:6px 0">Суммы за аудит в оффере не заданы — «Офферы» → менеджер → «За аудиты». Проценты сохранятся, премия появится, когда впишете суммы.</div>') + '<div class="pdl"><div><span>Среднее ' + (au.avg ? pc(au.avg / 100) : '—') + ' · от 95% +' + rub(au.aud95) + ', от 90% +' + rub(au.aud90) + ', ниже 80% −' + rub(Math.abs(au.audLow)) + ' за смену</span>' + money(au.bonus) + '</div>' + (au.amnestied ? '<div><span>Амнистия ОД</span><b>снято ' + rub(au.amnestied) + ' за смену</b></div>' : '') + '</div></div>';
+          '<div class="pdl"><div><span>Среднее ' + (au.avg ? pc(au.avg / 100) : '—') + ' · от 95% +' + rub(au.aud95) + ', от 90% +' + rub(au.aud90) + ', ниже 80% −' + rub(Math.abs(au.audLow)) + ' за смену</span>' + money(au.bonus) + '</div>' + (au.amnestied ? '<div><span>Амнистия ОД</span><b>снято ' + rub(au.amnestied) + ' за смену</b></div>' : '') + '</div></div>';
       }
       if (mk) {
         var io = mk.iiko || {}, has = function (k) { return mk.has.indexOf(k) >= 0; }, i0 = mk.inp || {}, am = i0.amn || {};
@@ -1083,8 +1154,9 @@ function showEmp(name, onlyDay) {
       else h += '<div class="empty">' + (x.salary ? 'Оклад появится после пересчёта.' : 'Смен в этом месяце нет') + '</div>';
       return h;
     };
-    if (ed && (mk || kp || (au && au.has))) st.m.actions = [{ label: 'Сохранить и пересчитать', run: function () {
+    if (ed && (mk || kp || rt || (au && au.has))) st.m.actions = [{ label: 'Сохранить и пересчитать', run: function () {
       var g = function (id) { var e = document.getElementById(id); return e ? e.value : undefined; }, body = {};
+      if (rt) body.rating = g('rt_val');
       if (au && au.has) { body.audits = { fin: g('au_fin'), os: g('au_os'), video: g('au_video') }; body.auditAmnesty = !!(document.getElementById('au_amn') || {}).checked; }
       if (kp) { var sl = {}; [].forEach.call(document.querySelectorAll('[data-kp]'), function (e) { if (e.checked) sl[kp.items[+e.getAttribute('data-kp')].label] = 1; }); body.empOne = { key: kp.key, sel: sl }; }
       if (mk) { var a = {}; [].forEach.call(document.querySelectorAll('[data-amn]'), function (e) { if (e.checked) a[e.getAttribute('data-amn')] = true; }); body.mk = { key: mk.key, bitrix: g('mk_bitrix'), illiq: g('mk_illiq'), amn: a }; }
@@ -1178,7 +1250,7 @@ function drOp(kind, name, day) {
 }
 function drPendN() { var n = 0; (st.drPend || []).forEach(function (x) { n += Object.keys(x.ops).length; }); return n; }
 var DR_RETRY_MAX = 4, DR_RETRY_MS = 20000;
-function drPendHtml() { var n = drPendN(), w = (st.drPend || []).some(function (x) { return x.wait; }); return n ? '<div class="dpend">⏳ Сохраняю…' + (w ? ' таблица занята, жду' : '') + '</div>' : ''; }
+function drPendHtml() { var vk = view() === 'tabel' ? 'tabel' : view() === 'sched' ? 'sched' : ''; if (vk && drN(vk)) return ''; /* плашка черновика на экране — «Сохраняю…» внутри неё */ var n = drPendN(), w = (st.drPend || []).some(function (x) { return x.wait; }); return n ? '<div class="dpend">⏳ Сохраняю…' + (w ? ' таблица занята, жду' : '') + '</div>' : ''; }
 // Ячейка табеля с учётом черновика: [часы, смена, деньги] и комментарий
 function tCell(r, di) {
   var c = r.cells[di], op = drOp('tabel', r.name, di + 1);
@@ -1193,7 +1265,7 @@ function drBar(kind) {
   var n = drN(kind); if (!n) return '';
   var w = n % 10 === 1 && n % 100 !== 11 ? 'изменение' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'изменения' : 'изменений');
   return '<div class="dbar"><span><b>Не сохранено: ' + n + ' ' + w + '</b>' + (kind === 'sched' ? '<label class="dnt"><input type="checkbox" id="drnotify"' + (st.drNotify ? ' checked' : '') + '> сообщить сотрудникам</label>' : '') + '</span>' +
-    '<button class="btn alt inline" data-a="drundo_' + kind + '">Отменить</button><button class="btn inline" data-a="drsave_' + kind + '">💾 Сохранить</button></div>';
+    '<button class="btn alt inline" data-a="drundo_' + kind + '">Отменить</button><button class="btn inline" data-a="drsave_' + kind + '">💾 Сохранить</button>' + (drPendN() ? '<div class="dsv">⏳ Сохраняю…</div>' : '') + '</div>';
 }
 function drSave(kind) {
   var d = st.dr && st.dr[kind]; if (!d || !Object.keys(d.ops).length) return Promise.resolve();
@@ -1836,7 +1908,11 @@ function openArch(i) {
 // Убрать человека из архива совсем (владелец): карточка, логины, строки с текущего месяца. Прошлые месяцы табеля и ЗП остаются.
 function archDelAct(x) {
   if (!isOwner()) return [];
-  return [{ label: '🗑 Удалить из архива', danger: true, sec: true, run: function () { confirmDo('Удалить «' + x.name + '» из архива?', 'Человек пропадёт из архива и списков, логин удалится. Прошлые месяцы табеля и ЗП останутся как история.', 'Удалить', function () { return api('fired_del', { name: x.name }).then(function (r) { st.data = r; cache = {}; st.m = null; render(); toast('✓ Удалён из архива'); return 'stay'; }); }); return 'stay'; } }];
+  return [{ label: '🗑 Удалить из архива', danger: true, sec: true, run: function () {
+    openModal({ title: 'Удалить «' + x.name + '» из архива?', note: 'Человек пропадёт из архива и списков, логин удалится.', closeAll: true, busyText: 'Удаляю…',
+      fields: [{ id: 'full', label: 'Удалить полностью — не показывать и в прошлых месяцах табеля и зарплаты', type: 'check', value: true }],
+      actions: [{ label: 'Удалить', danger: true, run: function (v) { return api('fired_del', { name: x.name, full: !!v.full }).then(function (r) { st.data = r; cache = {}; snapDrop(); st.m = null; render(); toast('✓ Удалён' + (v.full ? ' полностью' : ' из архива')); return 'stay'; }); } }, { label: 'Отмена', sec: true }] });
+    return 'stay'; } }];
 }
 // Карточки и логины подгружаются к списку сотрудников (одна вкладка вместо трёх).
 function pplAux() {
@@ -2147,7 +2223,7 @@ var OFF_SCH = {
   shift: ['📅 Ставка за смену', [
     ['{shift} за смену 12 ч (меньше — по часам)'], ['+ {toWd} от выручки в будни, {toWe} в пт и сб'], ['+ за план дня: {p90} при 90%, {p100} при 100%'],
     ['+ премия за нал {c30} или {c20}'], ['+ {svc} сервисного сбора смены'], ['Не меньше {min}, не больше {max} за 12 ч'],
-    ['Раз в месяц за рейтинг: {r49} выше 4,9, {r47} от 4,7'], ['За аудиты, за каждую смену: {a95} от 95%, {a90} от 90%, {aLow} ниже 80%'], ['Испытательный: оклад {prob} на {probN} смен']]],
+    ['Раз в месяц за рейтинг на геосервисах: {r49} выше 4,9, {r47} от 4,7 до 4,9'], ['Испытательный: оклад {prob} на {probN} смен']]],
   fix: ['🧹 Фикс за смену', [['{dayS} за дневную смену, {nightS} за ночную — сколько бы часов ни было']]],
   salary: ['💼 Оклад', [['Оклад {salary} в месяц — поровну на дни месяца'], ['Испытательный: {prob} в месяц']]]
 };
@@ -2410,28 +2486,26 @@ function renderLogin() {
   var L = st.login, side = document.getElementById('side');
   if (side) { side.innerHTML = ''; side.style.display = 'none'; }
   document.getElementById('tabs').innerHTML = '';
-  // вход — в той же сцене, что и экран загрузки: бармен на месте, форма появляется вместо подписи «Загрузка»
-  var h = '<div class="bl blg"><div class="blin">' + BL_SVG + '<div class="lgc lgd">';
+  sceneOn(); // та же сцена, что и при загрузке: окно входа появляется поверх неё, без перехода на другую страницу
   var err = L.err ? '<div class="err" style="margin:10px 0 0">' + esc(L.err) + '</div>' : '';
   var okm = L.ok ? '<div class="msg" style="margin:10px 0 0">' + esc(L.ok) + '</div>' : '';
-  if (!L.info) { if (!L.err) { app.innerHTML = barLoader(); return; } h += err; }
+  if (!L.info && !L.err) { app.innerHTML = barLoader(); return; }
+  var h = '<div class="lgw2"><div class="lgc lgd' + (L.shown ? '' : ' lgin') + '"><div class="lgt2">Гига-Жекич</div>';
+  if (!L.info) h += err;
   else if (L.step === 'setup') {
-    h += '<div class="lgs">Первый запуск: создайте учётную запись владельца. С ней вы будете видеть все заведения.</div>' +
-      '<label class="f">Логин</label><input id="lg_login" autocomplete="username" value="' + esc(L.login || '') + '"><label class="f">Пароль</label><input id="lg_pass" type="password" autocomplete="new-password"><label class="f">Пароль ещё раз</label><input id="lg_pass2" type="password" autocomplete="new-password">' +
+    h += '<div class="lgs">Первый запуск: создайте вход владельца. С ним вы будете видеть все заведения.</div>' +
+      '<label class="f">Погоняло</label><input id="lg_login" autocomplete="username" value="' + esc(L.login || '') + '"><label class="f">Пароль</label><input id="lg_pass" type="password" autocomplete="new-password"><label class="f">Пароль ещё раз</label><input id="lg_pass2" type="password" autocomplete="new-password">' +
       '<label class="lgr"><input type="checkbox" id="lg_rem"' + (L.remember ? ' checked' : '') + '> Запомнить меня</label>' + err +
       '<button class="btn" data-lg="setup" style="margin-top:14px"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'Создаю…' : 'Создать и войти') + '</button>';
   } else {
-    h += '<div class="lgs">Войдите в приложение</div>' + (L.info.hasAccounts ? '' : '<div class="msg" style="margin-bottom:10px">Входы ещё не настроены. Владелец должен открыть приложение первым и создать учётную запись.</div>') +
-      '<label class="f">Логин</label><input id="lg_login" autocomplete="username" autocapitalize="none" value="' + esc(L.login || '') + '"><label class="f">Пароль</label><input id="lg_pass" type="password" autocomplete="current-password">' +
+    h += '<div class="lgs">Заходи, налью</div>' + (L.info.hasAccounts ? '' : '<div class="msg" style="margin-bottom:10px">Входы ещё не настроены. Владелец должен открыть приложение первым и создать свой вход.</div>') +
+      '<label class="f">Погоняло</label><input id="lg_login" autocomplete="username" autocapitalize="none" value="' + esc(L.login || '') + '" placeholder="например, matveichukm"><label class="f">Пароль</label><input id="lg_pass" type="password" autocomplete="current-password">' +
       '<label class="lgr"><input type="checkbox" id="lg_rem"' + (L.remember ? ' checked' : '') + '> Запомнить меня</label>' + err + okm +
       '<button class="btn" data-lg="go" style="margin-top:14px"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'Вхожу…' : 'Войти') + '</button>' +
       '<button class="lgb" data-lg="reset">Забыли пароль?</button>';
   }
-  var old = document.querySelector('.bl svg'), oldTop = old ? old.getBoundingClientRect().top : null;
-  app.innerHTML = h + '</div></div></div>';
-  // картинка не прыгает: была на экране загрузки — плавно переезжает на своё место над формой
-  var nw = document.querySelector('.bl svg');
-  if (nw && oldTop !== null) { var dy = oldTop - nw.getBoundingClientRect().top; if (Math.abs(dy) > 2) { nw.style.transition = 'none'; nw.style.transform = 'translateY(' + dy + 'px)'; nw.getBoundingClientRect(); nw.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; nw.style.transform = ''; } }
+  L.shown = true;
+  app.innerHTML = h + '</div></div>';
   var f = document.getElementById('lg_login'); if (f && !f.value) f.focus(); else { var pw = document.getElementById('lg_pass'); if (pw) pw.focus(); }
 }
 function lgVal(id) { var e = document.getElementById(id); return e ? e.value : ''; }
@@ -2440,7 +2514,7 @@ function lgAct(k) {
   var rm = document.getElementById('lg_rem'); if (rm) L.remember = rm.checked;
   if (k === 'reset') {
     var rl = lgVal('lg_login').trim();
-    if (!rl) { L.err = 'Сначала введите логин — на него пришлём новый пароль.'; L.ok = ''; render(); return; }
+    if (!rl) { L.err = 'Сначала впишите погоняло — на его почту пришлём новый пароль.'; L.ok = ''; render(); return; }
     L.busy = true; L.err = ''; L.ok = ''; render();
     api('login_reset', { login: rl }).then(function () { if (st.login) { L.busy = false; L.ok = 'Новый пароль отправлен на почту, привязанную к логину «' + rl + '». Проверьте входящие (и папку «Спам»). Он действует 1 час; старый пароль тоже работает.'; render(); } })
       .catch(function (e) { if (st.login) { L.busy = false; L.err = e.message; render(); } });
@@ -2448,7 +2522,7 @@ function lgAct(k) {
   }
   var login = lgVal('lg_login').trim(), pass = lgVal('lg_pass');
   L.login = login;
-  if (!login || !pass) { L.err = 'Введите логин и пароль.'; render(); return; }
+  if (!login || !pass) { L.err = 'Впишите погоняло и пароль.'; render(); return; }
   var venue = k === 'setup' ? (L.info.venues[0] ? L.info.venues[0].id : '') : lsGet('gj_venue'), act = k === 'setup' ? 'login_setup' : 'login';
   if (k === 'setup' && pass !== lgVal('lg_pass2')) { L.err = 'Пароли не совпадают.'; render(); return; }
   L.busy = true; L.err = ''; L.ok = ''; render();
@@ -2528,7 +2602,7 @@ function viewLook(d) {
   var h = '';
   // оформление
   var th = k.theme, cur = THEMES.glass;
-  h += fold('🎨 Оформление', '<div class="sub2">Выберите светлую, тёмную или фирменную тему «Евгенич» — после «Сохранить» она будет у всех сотрудников.</div><div class="chips"><button data-lx="mode|light" class="' + (th.mode === 'dark' ? '' : 'on') + '">☀️ Светлая</button><button data-lx="mode|dark" class="' + (th.mode === 'dark' ? 'on' : '') + '">🌙 Тёмная</button><button data-lx="mode|brand" class="' + (th.mode === 'brand' ? 'on' : '') + '">🍸 Евгенич</button></div>' +
+  h += fold('🎨 Оформление', '<div class="sub2">Выберите светлую, тёмную или фирменную тему «Евгенич» — после «Сохранить» она будет у всех сотрудников.</div><div class="chips"><button data-lx="mode|light" class="' + (th.mode === 'dark' || th.mode === 'brand' ? '' : 'on') + '">☀️ Светлая</button><button data-lx="mode|dark" class="' + (th.mode === 'dark' ? 'on' : '') + '">🌙 Тёмная</button><button data-lx="mode|brand" class="' + (th.mode === 'brand' ? 'on' : '') + '">🍸 Евгенич</button></div>' +
     '<div class="sec">Цвета</div><div class="clr">' + [['ind', 'Кнопки и акцент', cur.ind], ['ok', 'Хорошо (план выполнен)', '#34C759'], ['bad', 'Плохо (план не выполнен)', '#FF3B30'], ['day', 'Смена «День»', '#FBE6A2'], ['night', 'Смена «Ночь»', '#C9BDEE']].map(function (c) {
       return '<div><label>' + c[1] + '</label><input type="color" data-th="' + c[0] + '" value="' + (th[c[0]] || c[2]) + '"></div>'; }).join('') + '</div><div class="tools" style="margin-top:12px"><button class="btn alt inline" data-lx="threset|0">Сбросить цвета</button></div>', true);
   // названия вкладок
@@ -2608,15 +2682,14 @@ function navHtml() {
 // новое сообщение) — обычные перерисовки ничего не дёргают.
 function motionOk() { try { return !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !!document.body.animate; } catch (e) { return false; } }
 function sprOf(n) { var s = getComputedStyle(document.documentElement); return { easing: (s.getPropertyValue('--e-' + n) || 'ease-out').trim(), duration: parseInt(s.getPropertyValue('--d-' + n), 10) || 320 }; }
-var MOTION_ITEMS = '.grid.cards>*, .wkc, .list>.row, .dcols .card, .dcols .row, .offg>.card, .pday, .ord, details.fd, .kv';
 function motionIn() {
   if (!motionOk()) return;
   var key = curKey() + (st.loading ? '|L' : st.data ? '|D' : '|-'), app0 = document.getElementById('app');
   if (key !== st.motionKey) {
     st.motionKey = key; var sp = sprOf('soft'), body = app0.children;
     // содержимое раздела — мягко снизу вверх, карточки — короткой волной
-    for (var i = 1; i < body.length; i++) body[i].animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: sp.duration, easing: sp.easing });
-    [].slice.call(app0.querySelectorAll(MOTION_ITEMS), 0, 36).forEach(function (el, k) { el.animate([{ opacity: 0, transform: 'translateY(8px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: sp.duration, easing: sp.easing, delay: Math.min(k, 18) * 22, fill: 'backwards' }); });
+    // весь экран — одним ровным появлением (по частям выглядело так, будто справа грузится раньше, чем слева)
+    for (var i = 1; i < body.length; i++) body[i].animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: Math.max(sp.duration, 380), easing: sp.easing });
   }
   var sh = document.querySelector('#tabs .sheet');
   if (st.m && sh && !st.m._seen) {
@@ -2650,6 +2723,7 @@ var TITLES = { dash: 'Сводка', my: 'Мои смены', sched: 'Графи
 function render() {
   if (st.login) { renderLogin(); return; }
   if (!st.me) { app.innerHTML = st.err ? '<div class="err">' + esc(st.err) + '</div>' : (st.sess || inTg() ? miniLoader() : barLoader()); return; } // вошёл (обновил страницу) — маленькое окошко; бармен во весь экран — только перед входом
+  sceneOff(); var sd0 = document.getElementById('side'); if (sd0 && sd0.style.display === 'none') sd0.style.display = '';
   if (st.me.status !== 'активен') {
     app.innerHTML = '<div class="card" style="margin-top:24px"><h2 style="margin:0 0 6px">Заявка отправлена</h2><div class="mut">Владелец увидит её и подключит вас. После этого откройте приложение заново.</div></div>';
     return;
@@ -2880,11 +2954,7 @@ function tourSteps() {
 }
 function tourKey() { return 'gj_tour_' + String((st.me && (st.me.login || st.me.name)) || ''); }
 function startTour() { st.m = null; showTourStep(0); }
-var TOUR_BT = '<svg viewBox="0 0 88 112" aria-hidden="true"><g class="parm"><path d="M58 72 q16 -6 22 -28" stroke="#1d1d1f" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="80" cy="41" r="6" fill="#f1c7a3"/><path d="M80 36 v-10" stroke="#f1c7a3" stroke-width="4" stroke-linecap="round"/></g>' +
-  '<path d="M14 112 v-26 q0 -26 30 -26 q30 0 30 26 v26z" fill="#1d1d1f"/><path d="M33 62 l11 12 l11 -12" fill="#f6f6f6"/><path d="M39 70 h10 l-5 7z" fill="#b8432f"/><path d="M40 70 l-7 -4 v8z M48 70 l7 -4 v8z" fill="#b8432f"/>' +
-  '<circle cx="44" cy="40" r="20" fill="#f1c7a3"/><path d="M24 34 q20 -26 40 0 q-4 -18 -20 -18 q-16 0 -20 18z" fill="#2b1d16"/>' +
-  '<ellipse class="eye" cx="37" cy="41" rx="2.2" ry="2.6" fill="#2b1d16"/><ellipse class="eye" cx="51" cy="41" rx="2.2" ry="2.6" fill="#2b1d16"/>' +
-  '<path d="M33 35 q4 -3 8 0 M47 35 q4 -3 8 0" stroke="#2b1d16" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse class="mouth" cx="44" cy="51" rx="5" ry="1.6" fill="#7a3a24"/><circle cx="31" cy="48" r="3" fill="#ff9a8a" opacity=".35"/><circle cx="57" cy="48" r="3" fill="#ff9a8a" opacity=".35"/></svg>';
+var TOUR_BT = '<svg viewBox="0 0 200 240" aria-hidden="true">' + evgSvg('point', 'tg') + '</svg>'; // ведёт обучение — Евгенич
 // Прожектор и место бармена: рядом с подсвеченным элементом (справа, слева, ниже или выше — где есть место).
 function tourPlace() {
   var t = document.getElementById('tour'), sp = document.getElementById('tspot'); if (!t || !st.tour) return;
