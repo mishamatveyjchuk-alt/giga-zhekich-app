@@ -86,7 +86,6 @@ p.sub{margin:0 0 26px;font-size:clamp(15px,1.5vw,18px);line-height:1.5;color:var
 
   <header class="mast">
     <a class="brand" id="home1" href="./"><b>Гига-Жекич</b><span>бары<br>«Евгенич»</span></a>
-    <a class="out" id="home2" href="./"><span>В приложение</span> →</a>
   </header>
 
   <main>
@@ -99,7 +98,7 @@ p.sub{margin:0 0 26px;font-size:clamp(15px,1.5vw,18px);line-height:1.5;color:var
 (function () {
   // ссылки «домой» — в корень приложения (страница 404 открывается на любом неверном адресе)
   var seg = location.pathname.split('/').filter(Boolean)[0], home = location.hostname.indexOf('github.io') >= 0 && seg ? '/' + seg + '/' : '/';
-  ['home1', 'home2', 'home3'].forEach(function (id) { document.getElementById(id).setAttribute('href', home); });
+  ['home1', 'home3'].forEach(function (id) { document.getElementById(id).setAttribute('href', home); });
   // Евгенич — общий персонаж (по фото): чёрная кепка-тракер, тёмные волосы до плеч, борода, светлый кардиган с чёрным узором.
   // pose: 'lean' — облокотился на стойку, 'point' — показывает рукой, 'polish' — протирает бокал. uid — уникальный префикс id.
   function evgSvg(pose, uid) {

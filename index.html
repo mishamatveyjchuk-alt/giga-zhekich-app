@@ -3,6 +3,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Гига-Жекич</title>
+<!-- «На экран Домой» (iPhone/Android): иконка, имя, заставка при открытии -->
+<link rel="manifest" href="pwa/manifest.webmanifest">
+<meta name="theme-color" content="#120b07">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Гига-Жекич">
+<link rel="apple-touch-icon" href="pwa/icon-180.png">
+<link rel="icon" type="image/png" href="pwa/icon-192.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1290x2796.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1179x2556.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1284x2778.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1170x2532.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1125x2436.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="pwa/splash-1242x2688.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-828x1792.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="pwa/splash-750x1334.jpg">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:#F2F2F7;--card:#fff;--fg:#1C1C1E;--mut:#6D6D72;--line:#E5E5EA;--ind:#007AFF;--teal:#12B5A6;--ora:#FF8A3D;--pink:#F0568B;--grn:#34C759;--yel:#F5B83D;--red:#FF3B30;--ok:#34C759;--bad:#FF3B30;--ink:#1C1C1E;
@@ -122,7 +139,10 @@ html.gbrand .tb th,html.gbrand .tb td.nm{background:rgba(40,25,17,.92)}
 .bsl{position:fixed;left:clamp(18px,4vw,44px);bottom:clamp(26px,6vh,64px);z-index:895;color:#F6E7D3;display:flex;flex-direction:column;gap:12px}.bsl b{font-size:clamp(22px,3vw,34px);font-weight:900;letter-spacing:-.01em}.bsl .bld{display:flex;gap:7px}.bsl .bld i{width:8px;height:8px;border-radius:50%;background:#43E0C8;animation:bld 1.2s infinite ease-in-out}.bsl .bld i:nth-child(2){animation-delay:.15s}.bsl .bld i:nth-child(3){animation-delay:.3s}
 .lgw2{position:fixed;left:clamp(18px,4vw,44px);bottom:clamp(20px,5vh,56px);z-index:895;width:min(400px,calc(100vw - 32px))}
 .lgw2 .lgc.lgd{max-width:none;width:100%}.lgw2 .lgin{animation:lgUp .6s var(--e-soft,cubic-bezier(.2,.8,.2,1)) both}@keyframes lgUp{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
-.lgw2 .lgs{text-align:left;margin:0 0 12px}.lgt2{font-size:26px;font-weight:900;color:#FFF1E2;letter-spacing:-.01em;margin-bottom:2px}
+.lgw2 .lgs{text-align:left;margin:0 0 12px}.regb{margin:0 0 14px;border:1px solid color-mix(in srgb,var(--ind) 45%,transparent)}.lgsw{display:block;margin:12px auto 0;border:0;background:none;color:#43E0C8;font-size:14px;cursor:pointer}.lgnick{padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.05);color:#C9A98A;font-size:15px}
+.lgt2{font-size:26px;font-weight:900;color:#FFF1E2;letter-spacing:-.01em;margin-bottom:2px}
+.lgw2 .lgc.lgd input:-webkit-autofill,.lgw2 .lgc.lgd input:-webkit-autofill:hover,.lgw2 .lgc.lgd input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 60px #2b1d15 inset!important;box-shadow:0 0 0 60px #2b1d15 inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff;transition:background-color 9999s ease-out 0s}.lgw2 .lgc.lgd input:autofill{background:#2b1d15!important;color:#fff!important}
+.lgw2 .lgc.lgd select{width:100%;box-sizing:border-box;border-radius:12px;padding:12px 14px;font-size:16px;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important}.lgw2 .lgc.lgd select option{color:#1c1c1e}
 .lgw2 .lgc.lgd input[type=text],.lgw2 .lgc.lgd input[type=password],.lgw2 .lgc.lgd input:not([type]){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;-webkit-text-fill-color:#fff}
 @media(max-width:700px){.lgw2{left:12px;right:12px;width:auto;bottom:calc(14px + env(safe-area-inset-bottom))}.bsl{left:18px;right:18px}}
 @media (prefers-reduced-motion:reduce){.bscene *,.lgw2 *{animation:none!important;transition:none!important}}
@@ -218,8 +238,8 @@ pre.rep{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:14px 16p
 
 details.cb{margin:12px 0}details.cb>summary{cursor:pointer;color:var(--mut);font-size:13px;padding:8px 2px;list-style:none}
 details.cb>summary::before{content:'📈 '}
-.tb tr.bh td{background:var(--indbg);font-weight:700;text-align:left;padding:0 10px;height:34px;color:var(--ind);border-bottom:1px solid var(--line)}
-.tb tr.bh td.nm{background:var(--indbg)}tr.sbh td{background:var(--card);font-size:12px;font-weight:600;text-align:left;padding:0 10px 0 18px;height:24px;color:var(--mut);text-transform:capitalize;border-bottom:1px solid var(--line)}tr.sbh td.nm{background:var(--card)}
+.tb tr.bh td{background:transparent;font-weight:800;text-align:left;padding:14px 10px 6px;height:auto;color:var(--fg);border-bottom:2px solid color-mix(in srgb,var(--ind) 45%,transparent);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.tb tr.bh td.nm{background:var(--sheetbg,var(--card))}tr.sbh td{background:var(--card);font-size:12px;font-weight:600;text-align:left;padding:0 10px 0 18px;height:24px;color:var(--mut);text-transform:capitalize;border-bottom:1px solid var(--line)}tr.sbh td.nm{background:var(--card)}
 .tb tr.ft td{background:#F9F9FB;font-size:11px;height:30px;color:var(--mut)}
 .tb tr.ft td.nm{background:#F9F9FB}
 .tb tr.nd td{background:#FFF4F4;color:var(--red);font-weight:700;font-size:11px;height:26px}
@@ -436,7 +456,7 @@ html.gdark a{color:#5EA8FF}
 #tspot{position:fixed;z-index:55;pointer-events:none;border-radius:14px;box-shadow:0 0 0 9999px rgba(12,8,5,.5),0 0 0 3px var(--ind,#0A84FF),0 0 24px 6px color-mix(in srgb,var(--ind,#0A84FF) 45%,transparent);transition:top var(--d-pill) var(--e-pill),left var(--d-pill) var(--e-pill),width var(--d-pill) var(--e-pill),height var(--d-pill) var(--e-pill),opacity .25s}
 #tspot.none{top:50%!important;left:50%!important;width:0!important;height:0!important;box-shadow:0 0 0 9999px rgba(12,8,5,.4)}
 html.tourOn .tourhl{outline:none!important;animation:none!important}
-@media(max-width:759px){#tour.bt{left:8px!important;right:8px!important;top:auto!important;bottom:calc(70px + env(safe-area-inset-bottom))!important;width:auto}#tour.bt .tbt{width:70px;height:90px}}
+@media(max-width:759px){#tour.bt{left:8px!important;right:8px!important;top:auto!important;bottom:calc(70px + env(safe-area-inset-bottom))!important;width:auto;gap:2px}#tour.bt .tbt{width:64px;height:78px}#tour.bt .tbb{margin-bottom:14px;padding:11px 12px;max-height:46vh;overflow:auto;-webkit-overflow-scrolling:touch}#tour.bt .tbb h3{font-size:15px}#tour.bt .tbb .tt{font-size:13px;line-height:1.4}#tour.bt .tb button{padding:8px 6px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){#tour .tbt *,#tour.bt{animation:none!important;transition:none!important}}
 
 /* аудит дизайна 01.12: компактные таблицы на телефоне, весь месяц на ПК, офферы, одиночные карточки */
@@ -494,7 +514,7 @@ function pc(x) { return (Math.round(x * 10000) / 100).toFixed(2).replace('.', ',
 function num(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
 function dow(y, m, d) { return DOW[new Date(y, m - 1, d).getDay()]; }
 
-var READS = ['att_people', 'pay_fresh', 'cell_pay', 'iiko_att', 'offers_get', 'acc_list', 'kpi_get', 'roles_by_venue', 'check_tables', 'fired_list', 'rating_get','sched','staff_get','day_detail','ui_get','me','venues','my_month','tabel','payroll','info','waiters','settings','tg_users','overview','paycfg_get','paymsg_get','employee_month'];
+var READS = ['reg_list', 'reg_info', 'att_people', 'pay_fresh', 'cell_pay', 'iiko_att', 'offers_get', 'acc_list', 'kpi_get', 'roles_by_venue', 'check_tables', 'fired_list', 'rating_get','sched','staff_get','day_detail','ui_get','me','venues','my_month','tabel','payroll','info','waiters','settings','tg_users','overview','paycfg_get','paymsg_get','employee_month'];
 var cache = {}, cacheT = {}; // cacheT — когда данные получены: свежее 15 с не перезапрашиваем
 var CACHE_FRESH_MS = 15000;
 function cachePut(key, d) { cache[key] = d; cacheT[key] = Date.now(); }
@@ -531,7 +551,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-03f';
+var APP_VER = '2026-12-03g';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -1096,7 +1116,7 @@ function saveUi(patch) {
 }
 function showEmp(name, onlyDay) {
   openModal({ title: name, note: 'Загружаю…', actions: [{ label: 'Закрыть', sec: true }] });
-  api('employee_month', { name: name }).then(function (d) {
+  api('employee_month', onlyDay ? { name: name, day: onlyDay } : { name: name }).then(function (d) {
     if (!st.m) return;
     var x = d.extra || {}, mk = onlyDay ? null : x.mk, au = onlyDay ? null : x.audit, bar = x.bar, ed = x.edit, kp = onlyDay ? null : x.kpi, rt = onlyDay ? null : x.rating; // KPI, аудит, рейтинг — только в сводной за месяц
     var days = onlyDay ? d.days.filter(function (y) { return y.day === onlyDay; }) : d.days;
@@ -1106,6 +1126,16 @@ function showEmp(name, onlyDay) {
     var money = function (a) { return '<b style="color:' + (a > 0 ? 'var(--ok)' : a < 0 ? 'var(--bad)' : 'var(--mut)') + '">' + (a < 0 ? '−' : a > 0 ? '+' : '') + rub(Math.abs(a)) + '</b>'; };
     st.m.note = '';
     st.m.html = function () {
+      var di = d.dayInfo, dd0 = onlyDay ? days[0] : null;
+      if (onlyDay) { // окно одного дня: всё про этот день, без итогов за месяц (они — в «Сводной»)
+        var h = '<div class="pdhead">' + kvRow('Должность', esc(rn(d.role) || '—')) + kvRow('Часы', dd0 ? num(dd0.hours) + (dd0.shift ? ' · ' + esc(dd0.shift.toLowerCase()) : '') : '—') + (d.hidePay ? '' : kvRow('<b>Начислено за день</b>', '<b>' + rub(dd0 ? dd0.pay : 0) + '</b>')) + '</div>';
+        if (di) h += '<div class="psec">' + onlyDay + ' ' + dow(d.year, d.month, onlyDay) + ' — как прошёл день</div><div class="pday">' +
+          kvRow('Личные продажи', di.sales ? rub(di.sales) : '—') + kvRow('Из них наличные', di.sales ? rub(di.cash) + ' · <b style="color:' + okc(di.cashPct, 0.3, 0.2) + '">' + pc(di.cashPct) + '</b>' : '—') +
+          kvRow('Выручка заведения', di.fact ? rub(di.fact) : '—') + kvRow('План дня', di.plan ? rub(di.plan) + ' · <b style="color:' + okc(di.planPct, 1, 0.9) + '">' + pc(di.planPct) + '</b> · ' + (di.done ? '✅ выполнен' : '❌ не выполнен') : 'не задан') + '</div>';
+        if (dd0 && !d.hidePay) { var ls = String(dd0.note || '').split('\n').filter(function (l) { return l && !/^Итого:/.test(l); }); if (ls.length) h += '<div class="psec">Из чего сложилось</div><div class="pday"><div class="pdl">' + ls.map(function (l) { var k2 = l.lastIndexOf(' = '), c2 = l.indexOf(': '); if (k2 > 0 && l.length - k2 < 24) return '<div><span>' + esc(l.slice(0, k2)) + '</span><b>' + esc(l.slice(k2 + 3)) + '</b></div>'; if (c2 > 0 && l.length - c2 < 24) return '<div><span>' + esc(l.slice(0, c2)) + '</span><b>' + esc(l.slice(c2 + 2)) + '</b></div>'; return '<div><span>' + esc(l) + '</span></div>'; }).join('') + '</div></div>'; }
+        if (!dd0) h += '<div class="empty">В этот день смены нет</div>';
+        return h;
+      }
       var h = '<div class="pdhead">' + kvRow('Должность', esc(rn(d.role) || '—')) + (x.salary ? kvRow('Оклад в месяц', rub(x.salary)) : kvRow('Смен', String(d.days.filter(function (y) { return y.hours > 0; }).length)) + kvRow('Часы', num(d.hours))) + (d.hidePay ? '' : kvRow('<b>Итого за месяц</b>', '<b>' + rub(d.total) + '</b>')) + '</div>';
       if (x.err) h += '<div class="msg">' + esc(x.err) + '</div>';
       if (bar) {
@@ -1694,9 +1724,13 @@ function viewFot(d) {
     return '<div class="row" data-fr="' + esc(r.role) + '" style="display:block;cursor:pointer"><div style="display:flex"><b>' + esc(r.role) + ' ›</b><span class="r">' + rub(r.total) + '</span></div><div class="mut" style="font-size:13px">' + r.people + ' чел. · ' + num(r.hours) + ' ч' + (d.total ? ' · ' + pc(r.total / d.total) + ' ФОТ' : '') + '</div>' +
       '<div class="bar2"><i style="width:' + (d.total ? Math.round(r.total / d.total * 100) : 0) + '%;background:' + ROLECOL[i % ROLECOL.length] + '"></i></div></div>';
   }).join('') + '</div>';
-  h += '<div class="sec">По сотрудникам</div><div class="list">' + (d.rows.map(function (r, i) {
-    return '<button class="row" data-emp="' + i + '"><span><b>' + esc(r.name) + '</b><br><span class="mut">' + esc(r.role) + ' · ' + num(r.hours) + ' ч' + (r.hours ? ' · ' + rub(r.total / r.hours) + '/ч' : '') + '</span></span><span class="r">' + rub(r.total) + '</span></button>';
-    }).join('') || '<div class="empty">Нет данных</div>') + '</div>';
+  // по сотрудникам — тоже по блокам: Бар / Зал / Кухня
+  var parts = {};
+  d.rows.forEach(function (r, i) { var k = dept(r.role), pp = parts[k] = parts[k] || { html: '', total: 0, n: 0 }; pp.total += r.total; pp.n++;
+    pp.html += '<button class="row" data-emp="' + i + '"><span><b>' + esc(r.name) + '</b><br><span class="mut">' + esc(rn(r.role)) + ' · ' + num(r.hours) + ' ч' + (r.hours ? ' · ' + rub(r.total / r.hours) + '/ч' : '') + '</span></span><span class="r">' + rub(r.total) + '</span></button>';
+  });
+  DEPTS.forEach(function (k) { if (parts[k]) parts[k].head = esc(k) + ' · ' + parts[k].n + ' · ' + rub(parts[k].total); });
+  h += '<div class="sec">По сотрудникам</div>' + (d.rows.length ? deptCols(parts) : '<div class="empty">Нет данных</div>');
   return pdfBtn + h;
 }
 function openFotPdf() {
@@ -1747,7 +1781,8 @@ function viewMenu() {
   var verOk = st.me.ver === APP_VER;
   return '<div class="verb' + (verOk ? '' : ' bad') + '" title="Версия приложения ' + APP_VER + ' · сервера ' + esc(st.me.ver || 'старая') + '"><i></i>' + '' + '</div>' + ((isOwner() || can('update')) ? '<button class="updb" data-more="updfull" title="Заново выгрузить из iiko все дни открытого месяца. ' + esc(updSub()) + '"><span>📥</span><b>Весь месяц из iiko</b><span class="mut">' + esc(MONTHS[st.month - 1].toLowerCase() + ' ' + st.year) + '</span></button>' : '') + groups.map(function (g) {
     return '<div class="sec">' + g[0] + '</div><div class="list">' + g[1].map(function (x) { return '<button class="row" data-more="' + x[0] + '"><span style="font-size:24px">' + x[1] + '</span><span><b>' + x[2] + '</b><br><span class="mut">' + x[3] + '</span></span></button>'; }).join('') + '</div>';
-  }).join('') + '<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt inline" style="padding:7px 12px;font-size:13px" data-more="tour">📘 Обучение</button><button class="btn alt inline" style="padding:7px 12px;font-size:13px" data-a="logout">🚪 Выйти</button></div>'
+  }).join('') + '<div class="sec" style="margin-top:18px">Тема — только у вас</div><div class="chips">' + THEME_MODES.map(function (m) { return '<button data-a="mymode" data-m="' + m + '" class="' + (themeMode() === m ? 'on' : '') + '">' + THEME_ICON[m] + ' ' + THEME_NAME[m] + '</button>'; }).join('') + '</div>' +
+    '<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">' + (noTour() ? '' : '<button class="btn alt inline" style="padding:7px 12px;font-size:13px" data-more="tour">📘 Обучение</button>') + '<button class="btn alt inline" style="padding:7px 12px;font-size:13px" data-a="logout">🚪 Выйти</button></div>'
 }
 function viewMore() {
   var items = navItems().slice(4);
@@ -1846,7 +1881,7 @@ function ftabs(key, list, cur) {
 function viewCfg(d) {
   st.ft = st.ft || {};
   var tab = st.ft.cfg && st.ft.cfg !== 'cond' ? st.ft.cfg : 'emp';
-  var out = '<div class="tools"><button class="btn inline" data-a="empadd">+ Сотрудник</button>' + (isOwner() ? '<button class="btn alt inline" data-a="attppl">📥 Из явок iiko</button>' : '') + '</div>' +
+  var out = regBlock() + '<div class="tools"><button class="btn inline" data-a="empadd">+ Сотрудник</button>' + (isOwner() ? '<button class="btn alt inline" data-a="attppl">📥 Из явок iiko</button>' : '') + '</div>' +
     '';
   if (isOwner() && d.split === false) out += '<div class="msg" style="margin:8px 0">Сейчас условия и сотрудники лежат вместе на листе «Настройки». Можно разнести их: условия должностей — на лист <b>«Офферы»</b>, сотрудники — на лист <b>«Штат»</b> (у каждого заведения свои). Добавятся пустые блоки: Менеджер, Официант, Бармен, Бар-Менеджер, Повар, Шеф-Повар, Клининг, Хостес — каких ещё нет.<div class="tools" style="margin-top:8px"><button class="btn inline" data-a="cfgsplit">🗂 Разнести по листам (все заведения)</button></div></div>';
   out += '<div style="margin-top:14px">' + ftabs('cfg', [['emp', 'Все'], ['Бар', 'Бар'], ['Зал', 'Зал'], ['Кухня', 'Кухня']], tab) + '</div>';
@@ -1915,6 +1950,28 @@ function archDelAct(x) {
     return 'stay'; } }];
 }
 // Карточки и логины подгружаются к списку сотрудников (одна вкладка вместо трёх).
+// Заявки на регистрацию из Telegram (новенькие). Видят те, кто может принимать людей на эти должности.
+function regLoad(force) {
+  if (!force && st.reg && st.reg.v === st.venue && Date.now() - st.reg.t < 60000) return;
+  var R0 = st.reg = { v: st.venue, t: Date.now(), list: st.reg && st.reg.v === st.venue ? st.reg.list : null, roles: st.reg && st.reg.roles };
+  api('reg_list').then(function (r) { if (st.reg === R0) { R0.list = r.requests; R0.roles = r.roles; render(); } }).catch(function () {});
+}
+function regBlock() {
+  if (!can('people')) return ''; regLoad();
+  var L = st.reg && st.reg.list; if (!L || !L.length) return '';
+  return '<div class="card regb"><b>🆕 Заявки на регистрацию · ' + L.length + '</b><div class="list" style="margin-top:8px">' + L.map(function (r, i) {
+    return '<div class="row" style="display:flex;align-items:center;gap:10px"><span style="flex:1;min-width:0"><b>' + esc(r.name) + '</b><br><span class="mut" style="font-size:13px">' + esc(rn(r.role)) + (r.username ? ' · ' + esc(r.username) : '') + (r.at ? ' · ' + esc(ruDate(r.at)) : '') + '</span></span>' +
+      '<button class="btn alt inline sm" data-a="regno" data-i="' + i + '">Отклонить</button><button class="btn inline sm" data-a="regok" data-i="' + i + '">Принять</button></div>';
+  }).join('') + '</div></div>';
+}
+function regDecide(i, ok) {
+  var r = st.reg.list[i]; if (!r) return;
+  if (!ok) { confirmDo('Отклонить заявку?', r.name + ' — ' + rn(r.role) + '. Человеку придёт сообщение в Telegram.', 'Отклонить', function () { return api('reg_decide', { id: r.id, approve: false }).then(function (x) { st.reg.list = x.requests; cache = {}; render(); }); }); return; }
+  var opts = (st.reg.roles || [r.role]).map(function (x) { return { v: x, l: rn(x) }; });
+  openModal({ title: 'Принять ' + r.name + '?', note: 'Появится в табеле, зарплате и графике. Входит в приложение через свой Telegram' + (r.username ? ' (' + r.username + ')' : '') + ' — без пароля.', busyText: 'Принимаю…',
+    fields: [{ id: 'role', label: 'Должность', type: 'select', options: opts, value: r.role }],
+    actions: [{ label: '✅ Принять', run: function (v) { return api('reg_decide', { id: r.id, approve: true, role: v.role }).then(function (x) { st.reg.list = x.requests; cache = {}; st.ppl = null; snapDrop(); toast('✓ ' + r.name + ' принят(а)'); load(true); }); } }, { label: 'Отмена', sec: true }] });
+}
 function pplAux() {
   if (st.ppl && st.ppl.v === st.venue) return;
   var P = st.ppl = { v: st.venue };
@@ -2490,6 +2547,7 @@ function renderLogin() {
   var err = L.err ? '<div class="err" style="margin:10px 0 0">' + esc(L.err) + '</div>' : '';
   var okm = L.ok ? '<div class="msg" style="margin:10px 0 0">' + esc(L.ok) + '</div>' : '';
   if (!L.info && !L.err) { app.innerHTML = barLoader(); return; }
+  if (inTg() && L.info && L.info.hasAccounts && L.mode !== 'pwd' && L.step !== 'setup') { app.innerHTML = regCard(L); return; } // из Telegram: новенький подаёт заявку, пароль — по ссылке
   var h = '<div class="lgw2"><div class="lgc lgd' + (L.shown ? '' : ' lgin') + '"><div class="lgt2">Гига-Жекич</div>';
   if (!L.info) h += err;
   else if (L.step === 'setup') {
@@ -2508,9 +2566,37 @@ function renderLogin() {
   app.innerHTML = h + '</div></div>';
   var f = document.getElementById('lg_login'); if (f && !f.value) f.focus(); else { var pw = document.getElementById('lg_pass'); if (pw) pw.focus(); }
 }
+// Заявка на регистрацию (только из Telegram): фамилия и имя, должность, ник Telegram — сам.
+function regCard(L) {
+  if (!L.reg && !L.regLoading) { L.regLoading = true; api('reg_info').then(function (r) { L.reg = r; L.regLoading = false; if (r.bound) { st.tgAuto = true; boot(); return; } if (st.login === L) render(); }).catch(function (e) { L.regLoading = false; L.err = e.message; L.mode = 'pwd'; if (st.login === L) render(); }); }
+  var R0 = L.reg, err = L.err ? '<div class="err" style="margin:10px 0 0">' + esc(L.err) + '</div>' : '', h = '<div class="lgw2"><div class="lgc lgd' + (L.shown ? '' : ' lgin') + '"><div class="lgt2">Гига-Жекич</div>';
+  L.shown = true;
+  if (!R0) return h + '<div class="lgs">Секунду…</div></div></div>';
+  if (R0.pending) return h + '<div class="lgs">Заявка отправлена 🍻</div><div class="mut" style="color:#C9A98A;line-height:1.45">' + esc(R0.pending.name) + ' — ' + esc(rn(R0.pending.role)) + '.<br>Как только управляющий одобрит, придёт сообщение в Telegram — откройте приложение снова.</div>' + err +
+    '<button class="btn" data-lg="regcheck" style="margin-top:14px">Проверить ещё раз</button><button class="lgsw" data-lg="pwd">У меня есть погоняло и пароль</button></div></div>';
+  var vs = R0.venues || [], v0 = L.regVenue || (vs[0] && vs[0].id) || '', roles = (R0.roles || {})[v0] || [];
+  h += '<div class="lgs">Новенький? Подайте заявку</div>' +
+    '<label class="f">Фамилия и имя</label><input id="rg_name" autocomplete="name" value="' + esc(L.regName || '') + '" placeholder="например, Иванов Иван">' +
+    (vs.length > 1 ? '<label class="f">Заведение</label><select id="rg_venue">' + vs.map(function (v) { return '<option value="' + esc(v.id) + '"' + (v.id === v0 ? ' selected' : '') + '>' + esc(v.alias || v.name) + '</option>'; }).join('') + '</select>' : '') +
+    '<label class="f">Должность</label><select id="rg_role">' + roles.map(function (r) { return '<option value="' + esc(r) + '"' + (r === L.regRole ? ' selected' : '') + '>' + esc(rn(r)) + '</option>'; }).join('') + '</select>' +
+    '<label class="f">Telegram</label><div class="lgnick">' + esc(R0.username || R0.tgName || 'подставится сам') + '</div>' + err +
+    '<button class="btn" data-lg="regsend" style="margin-top:14px"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'Отправляю…' : 'Подать заявку') + '</button>' +
+    '<button class="lgsw" data-lg="pwd">У меня есть погоняло и пароль</button>';
+  return h + '</div></div>';
+}
+document.addEventListener('change', function (e) { if (e.target && e.target.id === 'rg_venue' && st.login) { st.login.regName = lgVal('rg_name'); st.login.regVenue = e.target.value; st.login.regRole = ''; render(); } }); // другое заведение — свой список должностей
 function lgVal(id) { var e = document.getElementById(id); return e ? e.value : ''; }
 function lgAct(k) {
   var L = st.login; if (!L || L.busy) return;
+  if (k === 'pwd') { L.mode = 'pwd'; L.err = ''; render(); return; }
+  if (k === 'regcheck') { st.tgAuto = false; boot(); return; }
+  if (k === 'regsend') {
+    L.regName = lgVal('rg_name').trim(); L.regRole = lgVal('rg_role'); var ve = document.getElementById('rg_venue'); if (ve) L.regVenue = ve.value;
+    if (L.regName.split(' ').length < 2) { L.err = 'Впишите фамилию и имя.'; render(); return; }
+    L.busy = true; L.err = ''; render();
+    api('reg_request', { name: L.regName, role: L.regRole, venue: L.regVenue || '' }).then(function (r) { L.busy = false; L.reg.pending = r.pending; render(); }).catch(function (e) { L.busy = false; L.err = e.message; render(); });
+    return;
+  }
   var rm = document.getElementById('lg_rem'); if (rm) L.remember = rm.checked;
   if (k === 'reset') {
     var rl = lgVal('lg_login').trim();
@@ -2901,6 +2987,8 @@ document.addEventListener('click', function (e) {
   }
   else if (a === 'tour') startTour();
   else if (a === 'checkcfg') openCheckCfg();
+  else if (a === 'regok' || a === 'regno') { regDecide(Number(t.getAttribute('data-i')), a === 'regok'); return; }
+  else if (a === 'mymode') { lsSet('gj_mode', t.getAttribute('data-m')); applyTheme(); render(); }
   else if (a === 'thmode') { lsSet('gj_mode', themeNext()); applyTheme(); render(); }
   else if (a === 'retry') { cache = {}; load(); }
   else if (a === 'prev') shiftMonth(-1);
@@ -2974,6 +3062,8 @@ function tourPlace() {
   t.classList.toggle('fl', fl);
 }
 window.addEventListener('resize', function () { tourPlace(); }); window.addEventListener('scroll', function () { tourPlace(); }, true);
+// Официантам и барменам обучение не нужно (правило владельца).
+function noTour() { var r = String((st.me && st.me.role) || '').toLowerCase().replace(/_[^_]*$/, ''); return !isOwner() && /^(официант|бармен)$/.test(r); }
 function tourEnd() { lsSet(tourKey(), '1'); st.tour = null; var p = document.getElementById('tour'); if (p) p.remove(); var s = document.getElementById('tspot'); if (s) s.remove(); document.documentElement.classList.remove('tourOn'); tourMark(); }
 function showTourStep(i) {
   var steps = tourSteps(), x = steps[i]; if (!x) { tourEnd(); return; }
@@ -2989,7 +3079,6 @@ function tourPanel() {
   p.style.display = st.m ? 'none' : ''; // пока открыто окно (например, ввод часов) — подсказка прячется
   var last = i === steps.length - 1;
   var html = '<div class="tbt">' + TOUR_BT + '</div><div class="tbb"><span class="tn">' + (i + 1) + ' из ' + steps.length + '</span><h3>' + esc(x[1]) + '</h3><div class="tt">' + esc(x[2]) + '</div>' +
-    (x[5] ? '<div class="tdo">👉 Попробуйте: ' + esc(x[5]) + '</div>' : '') +
     '<div class="tb">' + (i > 0 ? '<button data-tour="prev">Назад</button>' : '<button data-tour="end">Пропустить</button>') +
     '<button class="p" data-tour="' + (last ? 'end' : 'next') + '">' + (last ? 'Начать работу' : 'Далее') + '</button></div></div>';
   if (p.getAttribute('data-step') !== String(i)) { p.innerHTML = html; p.setAttribute('data-step', String(i)); p.classList.remove('hop'); p.getBoundingClientRect(); p.classList.add('hop'); var bb = p.querySelector('.tbb'); if (bb && bb.animate && motionOk()) bb.animate([{ opacity: 0, transform: 'translateY(6px) scale(.97)' }, { opacity: 1, transform: 'none' }], sprOf('pill')); }
@@ -3029,7 +3118,7 @@ function boot() {
     if (pd && pd.data && pd.action === fa && pd.year === st.year && pd.month === st.month) { var fk = st.venue + '|' + st.year + '|' + st.month + '|' + fv; cachePut(fk, pd.data); snapPut(fk, pd.data); }
     snapPut('me', { me: me, venues: st.venues });
     if (inTg() && lsGet('gj_sess')) { lsSet('gj_sess', ''); st.sess = ''; st.sessMem = ''; } // в Telegram вход по Telegram — старый ключ с устройства убираем
-    load(); if (!lsGet(tourKey())) setTimeout(startTour, 600);
+    load(); if (!lsGet(tourKey()) && !noTour()) setTimeout(startTour, 600);
   }).catch(function (e) { if (!st.login) { if (st.me && st.data) toast('⚠️ ' + e.message); else { st.err = e.message; render(); } } });
   render();
 }
