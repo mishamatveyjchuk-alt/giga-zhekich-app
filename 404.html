@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120b07">
+<meta name="robots" content="noindex">
+<title>Страница не найдена — Гига-Жекич</title>
+<style>
+:root{--bg:#120b07;--ink:#F6E7D3;--mut:#C9A98A;--teal:#43E0C8;--teal2:#2FB3A0;--neon:#ff5a3c;--line:rgba(255,215,170,.22)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+.screen{position:fixed;inset:0;isolation:isolate}
+.scene{position:absolute;inset:-24px;z-index:-1;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.scene svg{width:100%;height:100%;display:block}
+.vig{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 65% 40%,transparent 35%,rgba(10,6,4,.55) 70%,rgba(10,6,4,.92) 100%),linear-gradient(180deg,rgba(10,6,4,.55),transparent 22%,transparent 55%,rgba(10,6,4,.9))}
+.mast{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,4vw,44px);z-index:2}
+.brand{color:var(--ink);text-decoration:none;display:flex;align-items:baseline;gap:12px}
+.brand b{font-size:clamp(20px,2.2vw,26px);font-weight:900;letter-spacing:-.01em;text-shadow:0 0 10px rgba(255,180,120,.35)}
+.brand span{font-size:12px;line-height:1.2;color:var(--mut);text-transform:uppercase;letter-spacing:.12em}
+.out{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-weight:650;font-size:15px;background:rgba(18,11,7,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .2s,background .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.out:hover{border-color:var(--teal);background:rgba(47,179,160,.14)}.out:active{transform:scale(.97)}
+main{position:absolute;left:clamp(18px,4vw,44px);bottom:clamp(26px,6vh,64px);max-width:560px;z-index:2;animation:up .9s cubic-bezier(.2,.8,.2,1) both .25s}
+.kick{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0 0 12px}
+h1{margin:0 0 12px;font-size:clamp(34px,5.2vw,64px);line-height:1;font-weight:900;letter-spacing:-.02em}
+p.sub{margin:0 0 26px;font-size:clamp(15px,1.5vw,18px);line-height:1.5;color:var(--mut);max-width:460px}
+.cta{font-size:16px;padding:14px 22px;border-color:rgba(67,224,200,.55)}
+.cta i{font-style:normal;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.cta:hover i{transform:translateX(-4px)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* сцена */
+.neon{animation:flick 6s infinite}.neon2{animation:flick 7.5s infinite 1.3s}
+@keyframes flick{0%,17%,19%,21%,58%,60%,100%{opacity:1}18%,20%,59%{opacity:.25}}
+.tw{animation:tw 2.4s infinite ease-in-out}.tw:nth-child(3n){animation-delay:.8s}.tw:nth-child(3n+1){animation-delay:1.6s}
+@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+.rag{transform-box:fill-box;transform-origin:50% 50%;animation:rag 2.2s infinite ease-in-out}
+@keyframes rag{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(10px,-4px) rotate(14deg)}50%{transform:translate(0,-2px) rotate(0)}75%{transform:translate(-10px,-4px) rotate(-14deg)}}
+.dust{animation:dust 9s infinite linear}@keyframes dust{from{transform:translateY(0);opacity:0}15%{opacity:.7}to{transform:translateY(-220px);opacity:0}}
+.blink{transform-box:fill-box;transform-origin:center;animation:bl 5s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@media (max-width:700px){.mast .out span{display:none}main{right:18px}.brand span{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="scene" id="scene" aria-hidden="true">
+    <svg id="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="brick" width="120" height="50" patternUnits="userSpaceOnUse">
+          <rect width="120" height="50" fill="#4a2417"/>
+          <rect x="2" y="2" width="56" height="21" rx="2" fill="#6b321f"/><rect x="62" y="2" width="56" height="21" rx="2" fill="#5c2a1a"/>
+          <rect x="-28" y="27" width="56" height="21" rx="2" fill="#5a2919"/><rect x="32" y="27" width="56" height="21" rx="2" fill="#6e3420"/><rect x="92" y="27" width="56" height="21" rx="2" fill="#5f2c1b"/>
+        </pattern>
+        <radialGradient id="lamp" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glowN" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5a3c" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a3c" stop-opacity="0"/></radialGradient>
+        <filter id="ng" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#7a4a22"/></linearGradient>
+      </defs>
+      <g id="wall">
+        <rect width="1600" height="900" fill="url(#brick)"/>
+        <rect width="1600" height="900" fill="#0c0705" opacity=".45"/>
+        <path d="M0 70 Q200 120 400 70 T800 70 T1200 70 T1600 70" stroke="#1a0f0a" stroke-width="3" fill="none"/>
+        <g id="garland"></g>
+        <ellipse cx="1060" cy="250" rx="360" ry="170" fill="url(#glowN)"/>
+        <g class="neon" filter="url(#ng)" fill="none" stroke="#ff6a48" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M880 170 L840 290 H930 M910 230 V330"/>
+          <path d="M1060 170 c-50 0 -60 40 -60 80 s10 80 60 80 s60 -40 60 -80 s-10 -80 -60 -80z"/>
+          <path d="M1230 170 L1190 290 H1280 M1260 230 V330"/>
+        </g>
+        <g class="neon2" filter="url(#ng)" font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle" fill="#fff4ea" font-size="30" letter-spacing="2">
+          <text x="1060" y="392">ТАКОЙ НЕ НАЛИВАЮТ</text>
+        </g>
+        <rect x="200" y="300" width="380" height="10" fill="#1f130c"/><rect x="200" y="420" width="380" height="10" fill="#1f130c"/>
+        <g id="bottles"></g>
+        <g opacity=".9"><path d="M380 0 v120" stroke="#1a0f0a" stroke-width="3"/><path d="M350 120 h60 l-12 26 h-36z" fill="#2b1a10"/><ellipse cx="380" cy="150" rx="12" ry="6" fill="#ffd9a0"/><path d="M300 150 L460 150 L620 700 L140 700Z" fill="url(#lamp)" opacity=".35"/></g>
+        <g opacity=".9"><path d="M1380 0 v90" stroke="#1a0f0a" stroke-width="3"/><path d="M1350 90 h60 l-12 26 h-36z" fill="#2b1a10"/><ellipse cx="1380" cy="120" rx="12" ry="6" fill="#ffd9a0"/><path d="M1300 120 L1460 120 L1600 700 L1160 700Z" fill="url(#lamp)" opacity=".3"/></g>
+        <g id="dust"></g>
+      </g>
+      <g id="front">
+        <g transform="translate(1060 418)">
+          <path d="M-70 270 v-120 q0 -60 70 -60 q70 0 70 60 v120z" fill="#141414"/>
+          <path d="M-28 92 l28 30 l28 -30" fill="#f2f2f2"/><path d="M-12 110 h24 l-12 14z" fill="#b8432f"/><path d="M-10 108 l-16 -9 v18z M10 108 l16 -9 v18z" fill="#b8432f"/>
+          <circle cx="0" cy="40" r="46" fill="#f1c7a3"/>
+          <path d="M-46 28 q46 -64 92 0 q-8 -40 -46 -40 q-38 0 -46 40z" fill="#2b1d16"/>
+          <g id="eyes"><ellipse class="blink" cx="-16" cy="42" rx="6" ry="7" fill="#fff"/><ellipse class="blink" cx="16" cy="42" rx="6" ry="7" fill="#fff"/><circle id="pl" cx="-16" cy="43" r="3.4" fill="#2b1d16"/><circle id="pr" cx="16" cy="43" r="3.4" fill="#2b1d16"/></g>
+          <path d="M-26 26 q8 -6 16 0 M10 26 q8 -6 16 0" stroke="#2b1d16" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M-10 66 q10 -6 20 0" stroke="#7a3a24" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <circle cx="-30" cy="58" r="6" fill="#ff9a8a" opacity=".35"/><circle cx="30" cy="58" r="6" fill="#ff9a8a" opacity=".35"/>
+          <path d="M-60 140 q-30 40 -6 86" stroke="#141414" stroke-width="22" fill="none" stroke-linecap="round"/>
+          <g transform="translate(-60 214)"><path d="M-22 -30 h44 l-6 40 h-32z" fill="#ffffff" opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><rect x="-3" y="10" width="6" height="16" fill="#fff" opacity=".6"/><rect x="-14" y="26" width="28" height="5" rx="2.5" fill="#fff" opacity=".6"/></g>
+          <g class="rag"><path d="M60 140 q10 50 -96 66" stroke="#141414" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M-60 186 q20 -10 34 6 q-10 16 -34 10z" fill="#e9e2d6"/></g>
+        </g>
+        <rect x="-20" y="640" width="1640" height="22" fill="url(#wood)"/>
+        <rect x="-20" y="660" width="1640" height="260" fill="#0f312c"/>
+        <g id="blocks"></g>
+        <g id="stools" fill="#9a5f2c"></g>
+      </g>
+    </svg>
+  </div>
+  <div class="vig"></div>
+
+  <header class="mast">
+    <a class="brand" id="home1" href="./"><b>Гига-Жекич</b><span>бары<br>«Евгенич»</span></a>
+    <a class="out" id="home2" href="./"><span>В приложение</span> →</a>
+  </header>
+
+  <main>
+    <p class="kick">Ошибка 404</p>
+    <h1>Такой страницы нет</h1>
+    <p class="sub">Бармен проверил под стойкой, в подсобке и даже в морозилке — пусто. Похоже, в ссылке ошибка или страницу убрали.</p>
+    <a class="out cta" id="home3" href="./"><i>←</i> Вернуться к стойке</a>
+  </main>
+</div>
+<script>
+(function () {
+  // ссылки «домой» — в корень приложения (страница 404 открывается на любом неверном адресе)
+  var seg = location.pathname.split('/').filter(Boolean)[0], home = location.hostname.indexOf('github.io') >= 0 && seg ? '/' + seg + '/' : '/';
+  ['home1', 'home2', 'home3'].forEach(function (id) { document.getElementById(id).setAttribute('href', home); });
+  var NS = 'http://www.w3.org/2000/svg', mk = function (tag, a, p) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  var g = document.getElementById('garland'), cols = ['#ffd86b', '#ff6b6b', '#6be3ff', '#b28bff', '#7dff9b'];
+  for (var i = 0; i < 40; i++) { var x = 20 + i * 40; mk('circle', { cx: x, cy: 70 + Math.sin(x / 127) * 24 + 8, r: 6, fill: cols[i % 5], 'class': 'tw' }, g); }
+  var b = document.getElementById('bottles'), bc = ['#3d7a3a', '#a8662a', '#d9c27a', '#5a2d6b', '#2f6f8f', '#b8432f', '#7a5a2a'];
+  for (var j = 0; j < 9; j++) { mk('rect', { x: 214 + j * 40, y: 236 + (j % 3) * 10, width: 24, height: 64 - (j % 3) * 10, rx: 6, fill: bc[j % 7] }, b); mk('rect', { x: 222 + j * 40, y: 222 + (j % 3) * 10, width: 8, height: 18, rx: 3, fill: bc[(j + 3) % 7] }, b); }
+  for (j = 0; j < 7; j++) mk('rect', { x: 224 + j * 50, y: 366 + (j % 2) * 8, width: 26, height: 54 - (j % 2) * 8, rx: 6, fill: bc[(j + 2) % 7] }, b);
+  var bl = document.getElementById('blocks'), tc = ['#2fb3a0', '#3fc9b4', '#27a08f', '#35bba7'];
+  for (var r = 0; r < 4; r++) for (var c = 0; c < 30; c++) mk('rect', { x: 10 + c * 54, y: 676 + r * 50, width: 50, height: 46, rx: 6, fill: tc[(r + c) % 4], opacity: .85 }, bl);
+  var s = document.getElementById('stools');
+  [180, 460, 1000, 1280, 1520].forEach(function (x) { mk('rect', { x: x, y: 730, width: 90, height: 14, rx: 4 }, s); mk('rect', { x: x + 8, y: 744, width: 10, height: 170 }, s); mk('rect', { x: x + 72, y: 744, width: 10, height: 170 }, s); mk('rect', { x: x + 8, y: 830, width: 74, height: 8 }, s); });
+  var d = document.getElementById('dust');
+  for (var k = 0; k < 26; k++) { var e = mk('circle', { cx: 160 + Math.random() * 1300, cy: 450 + Math.random() * 250, r: 1.2 + Math.random() * 1.8, fill: '#ffe2b8', 'class': 'dust' }, d); e.style.animationDelay = (-Math.random() * 9) + 's'; e.style.animationDuration = (7 + Math.random() * 6) + 's'; }
+  // на узком экране (телефон) — правая часть сцены: неон «404» и бармен
+  var sv = document.getElementById('sv'), fit = function () { sv.setAttribute('viewBox', innerWidth / innerHeight < 0.9 ? '580 -120 960 1120' : '0 0 1600 900'); };
+  fit(); window.addEventListener('resize', fit);
+  // глаза бармена следят за курсором, сцена чуть смещается (как будто камера)
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var pl = document.getElementById('pl'), pr = document.getElementById('pr'), sc = document.getElementById('scene');
+  window.addEventListener('pointermove', function (ev) {
+    var nx = ev.clientX / innerWidth - .5, ny = ev.clientY / innerHeight - .5;
+    pl.setAttribute('cx', -16 + nx * 6); pl.setAttribute('cy', 43 + ny * 5); pr.setAttribute('cx', 16 + nx * 6); pr.setAttribute('cy', 43 + ny * 5);
+    sc.style.transform = 'translate(' + (-nx * 18) + 'px,' + (-ny * 12) + 'px)';
+  });
+})();
+</script>
+</body>
+</html>

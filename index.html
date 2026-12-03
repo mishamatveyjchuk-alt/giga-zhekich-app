@@ -110,6 +110,7 @@ html.gbrand .tb th,html.gbrand .tb td.nm{background:rgba(40,25,17,.92)}
 .bl .tw{animation:blTw 1.8s infinite}.bl .tw:nth-child(2n){animation-delay:.6s}.bl .tw:nth-child(3n){animation-delay:1.2s}
 @media (prefers-reduced-motion:reduce){.bl *{animation:none!important}}
 .inl{min-height:calc(100vh - 220px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--mut);font-size:15px}.inl i{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ind);animation:inlSp .8s linear infinite}@keyframes inlSp{to{transform:rotate(360deg)}}
+.blm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:900;display:flex;align-items:center;gap:12px;padding:14px 22px 14px 14px;border-radius:20px;background:var(--sheetbg,#fff);color:var(--fg);border:1px solid var(--line);box-shadow:0 16px 44px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);animation:blmIn .35s var(--e-pill,ease-out)}.blm b{font-size:15px}.blm .bld{display:flex;gap:5px;margin-top:6px}.blm .bld i{width:6px;height:6px;border-radius:50%;background:var(--ind,#2fb3a0);animation:bld 1.2s infinite ease-in-out}.blm .bld i:nth-child(2){animation-delay:.15s}.blm .bld i:nth-child(3){animation-delay:.3s}.blmi{width:52px;height:66px;flex:none}.blmi svg{width:100%;height:100%}@keyframes blmIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%)}}
 .bl.blg{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .blin{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:14px;width:min(420px,92vw);padding:12px 0}
 .blin svg{width:100%}
@@ -515,7 +516,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-03d';
+var APP_VER = '2026-12-03e';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -849,6 +850,7 @@ var BL_SVG = (function () {
     '<rect x="0" y="206" width="400" height="10" fill="#c98a4b"/><rect x="0" y="214" width="400" height="86" fill="#123b36"/>' + gb +
     '<g fill="#a8662a">' + [40, 140, 260, 350].map(function (x) { return '<rect x="' + x + '" y="236" width="34" height="6" rx="2"/><rect x="' + (x + 3) + '" y="242" width="5" height="58"/><rect x="' + (x + 26) + '" y="242" width="5" height="58"/>'; }).join('') + '</g></svg>';
 })();
+function miniLoader() { return '<div class="blm" role="status" aria-live="polite"><div class="blmi">' + TOUR_BT + '</div><div><b>Загрузка…</b><div class="bld"><i></i><i></i><i></i></div></div></div>'; }
 function barLoader() {
   var t = BL_TXT[Math.floor(Date.now() / 2600) % BL_TXT.length];
   return '<div class="bl" role="status" aria-live="polite">' + BL_SVG + '<div class="blt">' + t + '</div><div class="bld"><i></i><i></i><i></i></div></div>';
@@ -1176,7 +1178,7 @@ function drOp(kind, name, day) {
 }
 function drPendN() { var n = 0; (st.drPend || []).forEach(function (x) { n += Object.keys(x.ops).length; }); return n; }
 var DR_RETRY_MAX = 4, DR_RETRY_MS = 20000;
-function drPendHtml() { var n = drPendN(), w = (st.drPend || []).some(function (x) { return x.wait; }); return n ? '<div class="dpend">⏳ Сохраняю ' + n + '…' + (w ? ' таблица занята, жду' : '') + '</div>' : ''; }
+function drPendHtml() { var n = drPendN(), w = (st.drPend || []).some(function (x) { return x.wait; }); return n ? '<div class="dpend">⏳ Сохраняю…' + (w ? ' таблица занята, жду' : '') + '</div>' : ''; }
 // Ячейка табеля с учётом черновика: [часы, смена, деньги] и комментарий
 function tCell(r, di) {
   var c = r.cells[di], op = drOp('tabel', r.name, di + 1);
@@ -2622,6 +2624,14 @@ function motionIn() {
     sh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
     if (sh.firstElementChild) sh.firstElementChild.animate([{ opacity: 0, transform: 'translateY(28px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: so.duration, easing: so.easing });
   }
+  var cx = document.querySelector('.ctx');
+  if (st.ctx && cx && !st.ctx._seen) { // меню у ячейки — раскрывается от места нажатия, пункты по очереди
+    st.ctx._seen = true; var sc = sprOf('pill'), bg = document.querySelector('.ctxbg');
+    cx.style.transformOrigin = (st.ctx.x > innerWidth / 2 ? '100%' : '0%') + ' 0%';
+    cx.animate([{ opacity: 0, transform: 'scale(.92) translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: sc.duration, easing: sc.easing });
+    if (bg) bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    [].forEach.call(cx.children, function (b, k) { b.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: sc.duration, easing: sc.easing, delay: 30 + k * 28, fill: 'backwards' }); });
+  }
   var ts = document.querySelector('.toast');
   if (ts && st.toast !== st.toastShown) { st.toastShown = st.toast; var sp2 = sprOf('pill'); ts.animate([{ opacity: 0, transform: 'translate(-50%,-14px) scale(.96)' }, { opacity: 1, transform: 'translate(-50%,0)' }], { duration: sp2.duration, easing: sp2.easing }); }
   if (!st.toast) st.toastShown = '';
@@ -2639,7 +2649,7 @@ var TITLES = { dash: 'Сводка', my: 'Мои смены', sched: 'Графи
 
 function render() {
   if (st.login) { renderLogin(); return; }
-  if (!st.me) { app.innerHTML = st.err ? '<div class="err">' + esc(st.err) + '</div>' : barLoader(); return; }
+  if (!st.me) { app.innerHTML = st.err ? '<div class="err">' + esc(st.err) + '</div>' : (st.sess || inTg() ? miniLoader() : barLoader()); return; } // вошёл (обновил страницу) — маленькое окошко; бармен во весь экран — только перед входом
   if (st.me.status !== 'активен') {
     app.innerHTML = '<div class="card" style="margin-top:24px"><h2 style="margin:0 0 6px">Заявка отправлена</h2><div class="mut">Владелец увидит её и подключит вас. После этого откройте приложение заново.</div></div>';
     return;
@@ -2954,5 +2964,6 @@ function boot() {
   render();
 }
 st.sess = sessGet(); st.venue = lsGet('gj_venue') || '';
+try { applyTheme(); } catch (eT) {} // своя тема (светлая/тёмная/«Евгенич») — сразу, ещё до ответа сервера
 if (st.sess || inTg()) boot(); else showLogin();
 </script></body></html>
