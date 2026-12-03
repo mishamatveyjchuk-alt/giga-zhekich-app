@@ -141,6 +141,7 @@ html.gbrand .tb th,html.gbrand .tb td.nm{background:rgba(40,25,17,.92)}
 .lgw2 .lgc.lgd{max-width:none;width:100%}.lgw2 .lgin{animation:lgUp .6s var(--e-soft,cubic-bezier(.2,.8,.2,1)) both}@keyframes lgUp{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
 .lgw2 .lgs{text-align:left;margin:0 0 12px}.regb{margin:0 0 14px;border:1px solid color-mix(in srgb,var(--ind) 45%,transparent)}.lgsw{display:block;margin:12px auto 0;border:0;background:none;color:#43E0C8;font-size:14px;cursor:pointer}.lgnick{padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.05);color:#C9A98A;font-size:15px}
 .lgqr{display:flex;gap:14px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,215,170,.14)}.lgqri{flex:none;width:92px;height:92px;border-radius:12px;overflow:hidden;background:#F6E7D3;display:block}.lgqri svg{width:100%;height:100%;display:block}.lgqr b{display:block;color:#FFF1E2;font-size:15px;margin-bottom:4px}.lgqr span{color:#C9A98A;font-size:13px;line-height:1.4}.lgqr span a{color:#43E0C8}
+.pww{position:relative}.pww input{padding-right:48px!important}.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:#C9A98A;font-size:18px;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:none}.pweye.on{background:rgba(67,224,200,.16)}
 .lgt2{font-size:26px;font-weight:900;color:#FFF1E2;letter-spacing:-.01em;margin-bottom:2px}
 .lgw2 .lgc.lgd input:-webkit-autofill,.lgw2 .lgc.lgd input:-webkit-autofill:hover,.lgw2 .lgc.lgd input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 60px #2b1d15 inset!important;box-shadow:0 0 0 60px #2b1d15 inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff;transition:background-color 9999s ease-out 0s}.lgw2 .lgc.lgd input:autofill{background:#2b1d15!important;color:#fff!important}
 .lgw2 .lgc.lgd select{width:100%;box-sizing:border-box;border-radius:12px;padding:12px 14px;font-size:16px;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important}.lgw2 .lgc.lgd select option{color:#1c1c1e}
@@ -552,7 +553,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-03j';
+var APP_VER = '2026-12-03k';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -1622,7 +1623,7 @@ function viewPayAll(d) {
   var p = d.pay || { rows: [], total: 0, hours: 0, byRole: [] }, h = '', io = d.iiko || {};
   if (p.err) h += '<div class="msg" style="margin-bottom:10px">Пересчёт не прошёл: ' + esc(p.err) + '</div>';
   var paid = p.rows.filter(function (r) { return r.total || r.hours; });
-  h += '<div class="grid cards">' + card('Начислено', rub(p.total), paid.length + ' из ' + p.rows.length + ' чел.', '#3BB273') + card('Выручка', rub(io.fact || p.fact || 0), (io.barTO || io.kitTO || io.svcTO ? 'Бар ' + rub(io.barTO || 0) + ' · Кухня ' + rub(io.kitTO || 0) + ' · Услуги ' + rub(io.svcTO || 0) : 'по складам — нет данных'), '#5B6CFF') + ((isOwner() || can('money')) ? '<div data-a="paytab_fot" style="cursor:pointer" title="Открыть ФОТ">' + card('ФОТ от выручки', p.fact ? pc(p.total / p.fact) : '—', '📊 подробнее ›', '#FF8A3D') + '</div>' : card('ФОТ от выручки', p.fact ? pc(p.total / p.fact) : '—', '', '#FF8A3D')) + '</div>';
+  h += '<div class="grid cards">' + card('Начислено', rub(p.total), paid.length + ' из ' + p.rows.length + ' чел.', '#3BB273') + card('Выручка', rub(io.fact || p.fact || 0), (io.barTO || io.kitTO || io.svcTO ? 'Бар ' + rub(io.barTO || 0) + ' · Кухня ' + rub(io.kitTO || 0) + ' · Услуги ' + rub(io.svcTO || 0) : 'по складам — нет данных'), '#5B6CFF') + ((isOwner() || can('money')) ? '<div data-a="paytab_fot" style="cursor:pointer" title="Открыть ФОТ">' + card('ФОТ от выручки', fotToDate(p).rv ? pc(fotToDate(p).fot / fotToDate(p).rv) : '—', (fotToDate(p).part ? 'по ' + fotToDate(p).last + ' число · ' : '') + '📊 подробнее ›', '#FF8A3D') + '</div>' : card('ФОТ от выручки', p.fact ? pc(p.total / p.fact) : '—', '', '#FF8A3D')) + '</div>';
   var when = io.at ? new Date(io.at) : null;
   h += '<div class="tools" style="justify-content:flex-end;margin-top:8px">' + iikoBtn(when, io.err) + '</div>';
   if (!p.rows.length) return h + '<div class="empty">Сотрудников пока нет.<br>Добавьте их: Настройки → Сотрудники → «+ Сотрудник».</div>';
@@ -1664,21 +1665,29 @@ function openAudits() {
       { id: 'video', label: 'Видео аудит, %', type: 'number', value: au.video === undefined ? '' : au.video, placeholder: 'например 90' }],
     actions: [{ label: 'Сохранить и пересчитать', run: function (v) { return api('kpi_save', { audits: { fin: v.fin, os: v.os, video: v.video }, auditAmnesty: !!v.amn }).then(function () { cache = {}; load(); payFreshSoon(true); }); } }, { label: 'Отмена', sec: true }] });
 }
+// ФОТ к выручке за дни, которые уже были (с выручкой): оклад расписан на весь месяц вперёд, иначе процент раздут.
+function fotToDate(p) {
+  var fd = p.fact_daily || [], dl = p.daily || [], last = 0, fot = 0, rv = 0;
+  fd.forEach(function (x, i) { if (Number(x) > 0) last = i + 1; });
+  if (!last || !dl.length) return { fot: p.total || 0, rv: p.fact || 0, part: false };
+  for (var i = 0; i < last; i++) { fot += Number(dl[i]) || 0; rv += Number(fd[i]) || 0; }
+  return { fot: fot, rv: rv, part: last < fd.length, last: last };
+}
 function viewPayDays(d) {
   var p = d.pay || { rows: [] }, n = p.days || 31, h = '', any = false;
   for (var i = 0; i < n; i++) {
     var list = (p.rows || []).filter(function (r) { return r.pd && (r.pd[i] || r.hd[i]); }), sum = 0;
     if (!list.length) continue; any = true;
     list.forEach(function (r) { sum += r.pd[i] || 0; });
-    var parts = {};
+    var rv = (p.fact_daily || [])[i] || 0, parts = {};
     DEPTS.forEach(function (k) {
       var dl = list.filter(function (r) { return dept(r.role) === k; }); if (!dl.length) return;
       var ds = 0; dl.forEach(function (r) { ds += r.pd[i] || 0; });
-      parts[k] = { head: esc(k) + ' · ' + rub(ds), html: dl.sort(function (a, b) { return (b.pd[i] || 0) - (a.pd[i] || 0); }).map(function (r) {
+      parts[k] = { head: esc(k) + ' · ' + rub(ds) + (rv ? ' · ' + pc(ds / rv) : ''), html: dl.sort(function (a, b) { return (b.pd[i] || 0) - (a.pd[i] || 0); }).map(function (r) {
         return '<button class="row" data-pe="' + esc(r.name) + '" data-pday="' + (i + 1) + '"><span><b>' + esc(r.name) + '</b><br><span class="mut" style="text-transform:none">' + esc(rn(r.role)) + ' · ' + num(r.hd[i] || 0) + ' ч</span></span><span class="r"><b>' + rub(r.pd[i] || 0) + ' ›</b></span></button>';
       }).join('') };
     });
-    h += '<div class="sec" style="font-size:15px;color:var(--fg);margin-top:22px">' + (i + 1) + ' ' + dow(d.year, d.month, i + 1) + ' · ' + rub(sum) + '</div>' + deptCols(parts);
+    h += '<div class="sec" style="font-size:15px;color:var(--fg);margin-top:22px">' + (i + 1) + ' ' + dow(d.year, d.month, i + 1) + ' · ФОТ ' + rub(sum) + (rv ? ' · выручка ' + rub(rv) + ' · <b style="color:' + (sum / rv > 0.3 ? 'var(--bad)' : 'var(--ok)') + '">' + pc(sum / rv) + '</b>' : '') + '</div>' + deptCols(parts);
   }
   return any ? h : '<div class="empty">Начислений пока нет.<br>Поставьте часы в табеле — зарплата посчитается сама.</div>';
 }
@@ -2472,13 +2481,13 @@ function openRolePerm(role, dd) {
   openModal({ title: 'Права должности «' + role + '»', note: 'Всё отмеченное получат все сотрудники этой должности. Отдельному человеку можно добавить права в его карточке.',
     fields: [{ id: 'scope', label: 'Чьи смены и зарплату видит, кому ставит часы (себя — всегда)', type: 'checks', options: [{ v: '*', l: 'Все сотрудники заведения' }].concat((d.roles || []).filter(function (r) { return r !== role; }).map(function (r) { return { v: r, l: r }; })), value: ((d.roleScope || {})[role] || []) },
       { id: 'perms', label: 'Какие разделы открыты', type: 'checks', options: permOpts(d), value: cur }],
-    actions: [{ label: 'Сохранить', run: function (v) { var rp = Object.assign({}, d.rolePerms || {}), rs = {}; rp[role] = v.perms; rs[role] = v.scope; return api('ui_save', { rolePerms: rp, roleScope: rs }).then(function () { cache = {}; if (dd) { st.offA = null; render(); } else load(); }); } }, { label: 'Отмена', sec: true }] });
+    actions: [{ label: 'Сохранить', run: function (v) { var rp = Object.assign({}, d.rolePerms || {}), rs = {}; rp[role] = v.perms; rs[role] = v.scope; return api('ui_save', { rolePerms: rp, roleScope: rs }).then(function () { cache = {}; if (dd) st.offA = null; else load(true); toast('✓ Права сохранены'); return 'stay'; }); } }, { label: 'Закрыть', sec: true }] });
 }
 function viewRolePerms(d) {
   if (!d.roles || !d.roles.length) return '';
   return '<div class="sec">Права по должностям</div><div class="list">' + d.roles.map(function (r) {
-    var n = ((d.rolePerms || {})[r] || []).length, sc = (d.roleScope || {})[r] || [];
-    var who = sc.indexOf('*') >= 0 ? 'видит всех' : sc.length ? 'видит: себя, ' + sc.map(function (x) { return rn(x); }).join(', ') : 'видит только себя';
+    var n = ((d.rolePermsEff || d.rolePerms || {})[r] || []).length, sc = (d.roleScope || {})[r] || [], stx = (d.roleScopeText || {})[r];
+    var who = stx ? stx : sc.indexOf('*') >= 0 ? 'видит всех' : sc.length ? 'видит: себя, ' + sc.map(function (x) { return rn(x); }).join(', ') : 'видит только себя';
     return '<button class="row" data-rp="' + esc(r) + '"><span><b style="text-transform:capitalize">' + esc(r) + '</b><br><span class="mut">' + who + (n ? ' · разделов: ' + n : '') + '</span></span></button>';
   }).join('') + '</div>';
 }
@@ -2558,7 +2567,7 @@ function renderLogin() {
       '<button class="btn" data-lg="setup" style="margin-top:14px"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'Создаю…' : 'Создать и войти') + '</button>';
   } else {
     h += '<div class="lgs">Заходи, налью</div>' + (L.info.hasAccounts ? '' : '<div class="msg" style="margin-bottom:10px">Входы ещё не настроены. Владелец должен открыть приложение первым и создать свой вход.</div>') +
-      '<label class="f">Погоняло</label><input id="lg_login" autocomplete="username" autocapitalize="none" value="' + esc(L.login || '') + '"><label class="f">Пароль</label><input id="lg_pass" type="password" autocomplete="current-password">' +
+      '<label class="f">Погоняло</label><input id="lg_login" autocomplete="username" autocapitalize="none" value="' + esc(L.login || '') + '"><label class="f">Пароль</label><div class="pww"><input id="lg_pass" type="password" autocomplete="current-password"><button type="button" class="pweye" aria-label="Показать пароль, пока держите" title="Зажмите — покажу пароль">👁</button></div>' +
       '<label class="lgr"><input type="checkbox" id="lg_rem"' + (L.remember ? ' checked' : '') + '> Запомнить меня</label>' + err + okm +
       '<button class="btn" data-lg="go" style="margin-top:14px"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'Вхожу…' : 'Войти') + '</button>' +
       '<button class="lgb" data-lg="reset">Забыли пароль?</button>' +
@@ -2566,6 +2575,7 @@ function renderLogin() {
   }
   L.shown = true;
   app.innerHTML = h + '</div></div>';
+  if (L.busy && L.pw) { var pf = document.getElementById('lg_pass'); if (pf) pf.value = L.pw; } // пока «Вхожу…» — поле с точками, не пустое
   var f = document.getElementById('lg_login'); if (f && !f.value) f.focus(); else { var pw = document.getElementById('lg_pass'); if (pw) pw.focus(); }
 }
 // Заявка на регистрацию (только из Telegram): фамилия и имя, должность, ник Telegram — сам.
@@ -2589,6 +2599,13 @@ function regCard(L) {
   return h + '</div></div>';
 }
 document.addEventListener('change', function (e) { if (e.target && e.target.id === 'rg_venue' && st.login) { st.login.regName = lgVal('rg_name'); st.login.regVenue = e.target.value; st.login.regRole = ''; render(); } }); // другое заведение — свой список должностей
+(function () {
+  var show = function (on) { var f = document.getElementById('lg_pass'), b = document.querySelector('.pweye'); if (f) f.type = on ? 'text' : 'password'; if (b) b.classList.toggle('on', on); };
+  document.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('.pweye')) { e.preventDefault(); show(true); } });
+  ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (ev !== 'pointerleave' || (e.target.closest && e.target.closest('.pweye'))) show(false); }, true); });
+  document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('.pweye')) e.preventDefault(); });
+})();
+document.addEventListener('toggle', function (e) { var d = e.target; if (!d || !d.matches || !d.matches('details.fd') || !d.open) return; var box = d.parentNode; [].forEach.call(box ? box.children : [], function (x) { if (x !== d && x.matches && x.matches('details.fd') && x.open) x.open = false; }); }, true); // открыл один раздел — предыдущий закрылся
 function lgVal(id) { var e = document.getElementById(id); return e ? e.value : ''; }
 function lgAct(k) {
   var L = st.login; if (!L || L.busy) return;
@@ -2615,7 +2632,7 @@ function lgAct(k) {
   if (!login || !pass) { L.err = 'Впишите погоняло и пароль.'; render(); return; }
   var venue = k === 'setup' ? (L.info.venues[0] ? L.info.venues[0].id : '') : lsGet('gj_venue'), act = k === 'setup' ? 'login_setup' : 'login';
   if (k === 'setup' && pass !== lgVal('lg_pass2')) { L.err = 'Пароли не совпадают.'; render(); return; }
-  L.busy = true; L.err = ''; L.ok = ''; render();
+  L.busy = true; L.err = ''; L.ok = ''; L.pw = pass; render();
   api(act, { login: login, password: pass, venue: venue, remember: L.remember }).then(function (r) {
     sessSet(r.sess, L.remember); lsSet('gj_login', L.remember ? r.login : ''); lsSet('gj_venue', r.venue);
     st.venue = r.venue; st.year = 0; st.month = 0; boot();
