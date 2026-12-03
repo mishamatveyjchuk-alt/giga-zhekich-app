@@ -140,6 +140,7 @@ html.gbrand .tb th,html.gbrand .tb td.nm{background:rgba(40,25,17,.92)}
 .lgw2{position:fixed;left:clamp(18px,4vw,44px);bottom:clamp(20px,5vh,56px);z-index:895;width:min(400px,calc(100vw - 32px))}
 .lgw2 .lgc.lgd{max-width:none;width:100%}.lgw2 .lgin{animation:lgUp .6s var(--e-soft,cubic-bezier(.2,.8,.2,1)) both}@keyframes lgUp{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
 .lgw2 .lgs{text-align:left;margin:0 0 12px}.regb{margin:0 0 14px;border:1px solid color-mix(in srgb,var(--ind) 45%,transparent)}.lgsw{display:block;margin:12px auto 0;border:0;background:none;color:#43E0C8;font-size:14px;cursor:pointer}.lgnick{padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.05);color:#C9A98A;font-size:15px}
+.lgqr{display:flex;gap:14px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,215,170,.14)}.lgqri{flex:none;width:92px;height:92px;border-radius:12px;overflow:hidden;background:#F6E7D3;display:block}.lgqri svg{width:100%;height:100%;display:block}.lgqr b{display:block;color:#FFF1E2;font-size:15px;margin-bottom:4px}.lgqr span{color:#C9A98A;font-size:13px;line-height:1.4}.lgqr span a{color:#43E0C8}
 .lgt2{font-size:26px;font-weight:900;color:#FFF1E2;letter-spacing:-.01em;margin-bottom:2px}
 .lgw2 .lgc.lgd input:-webkit-autofill,.lgw2 .lgc.lgd input:-webkit-autofill:hover,.lgw2 .lgc.lgd input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 60px #2b1d15 inset!important;box-shadow:0 0 0 60px #2b1d15 inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff;transition:background-color 9999s ease-out 0s}.lgw2 .lgc.lgd input:autofill{background:#2b1d15!important;color:#fff!important}
 .lgw2 .lgc.lgd select{width:100%;box-sizing:border-box;border-radius:12px;padding:12px 14px;font-size:16px;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important}.lgw2 .lgc.lgd select option{color:#1c1c1e}
@@ -551,7 +552,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-03h';
+var APP_VER = '2026-12-03i';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -2560,13 +2561,16 @@ function renderLogin() {
       '<label class="f">Погоняло</label><input id="lg_login" autocomplete="username" autocapitalize="none" value="' + esc(L.login || '') + '"><label class="f">Пароль</label><input id="lg_pass" type="password" autocomplete="current-password">' +
       '<label class="lgr"><input type="checkbox" id="lg_rem"' + (L.remember ? ' checked' : '') + '> Запомнить меня</label>' + err + okm +
       '<button class="btn" data-lg="go" style="margin-top:14px"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'Вхожу…' : 'Войти') + '</button>' +
-      '<button class="lgb" data-lg="reset">Забыли пароль?</button>';
+      '<button class="lgb" data-lg="reset">Забыли пароль?</button>' +
+      (inTg() ? '' : '<div class="lgqr"><a href="' + BOT_URL + '" target="_blank" rel="noopener" class="lgqri" aria-label="Открыть бота в Telegram">' + BOT_QR + '</a><div><b>Новенький? Подай заявку</b><span>Наведи камеру на код или <a href="' + BOT_URL + '" target="_blank" rel="noopener">открой бота</a> → «Старт» → «Подать заявку».</span></div></div>');
   }
   L.shown = true;
   app.innerHTML = h + '</div></div>';
   var f = document.getElementById('lg_login'); if (f && !f.value) f.focus(); else { var pw = document.getElementById('lg_pass'); if (pw) pw.focus(); }
 }
 // Заявка на регистрацию (только из Telegram): фамилия и имя, должность, ник Telegram — сам.
+var BOT_URL = 'https://t.me/kiber_evgenich_bot';
+var BOT_QR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#F6E7D3" d="M0 0h31v31H0z"/><path stroke="#120b07" d="M1 1.5h7m4 0h2m1 0h1m3 0h2m2 0h7M1 2.5h1m5 0h1m1 0h3m2 0h1m3 0h4m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m3 0h1m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h4m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h1m4 0h3m1 0h2m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 8.5h2m1 0h1m2 0h1m1 0h1m2 0h1M1 9.5h1m1 0h1m1 0h1m1 0h1m9 0h2m6 0h1m2 0h1M2 10.5h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m3 0h4m1 0h1m2 0h1M1 11.5h1m4 0h3m3 0h1m2 0h3m1 0h1m2 0h1m1 0h2m1 0h3M5 12.5h2m5 0h1m1 0h2m1 0h5m1 0h1m4 0h1M3 13.5h1m1 0h1m1 0h2m1 0h3m2 0h2m1 0h1m2 0h3m2 0h1m1 0h2M1 14.5h2m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h3m2 0h1m2 0h1M1 15.5h1m1 0h2m2 0h1m1 0h2m2 0h2m3 0h2m4 0h3m1 0h2M2 16.5h1m2 0h2m1 0h3m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1M1 17.5h1m2 0h2m1 0h2m3 0h2m3 0h2m1 0h1m1 0h2m2 0h1m1 0h2M2 18.5h2m1 0h1m2 0h3m2 0h2m1 0h2m2 0h4m2 0h2m1 0h1M1 19.5h1m1 0h1m2 0h2m2 0h2m3 0h3m1 0h1m1 0h1m6 0h2M2 20.5h2m1 0h2m2 0h1m4 0h2m1 0h2m6 0h2m1 0h1M1 21.5h1m1 0h3m1 0h2m2 0h1m1 0h1m1 0h3m3 0h5M9 22.5h2m1 0h2m1 0h2m2 0h1m1 0h1m3 0h1m1 0h3M1 23.5h7m3 0h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h2m1 0h2M1 24.5h1m5 0h1m2 0h2m1 0h1m2 0h4m1 0h1m3 0h2m2 0h1M1 25.5h1m1 0h3m1 0h1m1 0h1m1 0h3m4 0h1m2 0h5m2 0h1M1 26.5h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h2m5 0h2m1 0h1M1 27.5h1m1 0h3m1 0h1m1 0h4m1 0h2m2 0h4m3 0h2m2 0h1M1 28.5h1m5 0h1m2 0h2m5 0h2m1 0h3m1 0h1m3 0h1M1 29.5h7m1 0h2m2 0h2m1 0h3m1 0h2m2 0h3m1 0h2"/></svg>'; // QR на бота (сгенерирован заранее, без внешних библиотек)
 function regCard(L) {
   if (!L.reg && !L.regLoading) { L.regLoading = true; api('reg_info').then(function (r) { L.reg = r; L.regLoading = false; if (r.bound) { st.tgAuto = true; boot(); return; } if (st.login === L) render(); }).catch(function (e) { L.regLoading = false; L.err = e.message; L.mode = 'pwd'; if (st.login === L) render(); }); }
   var R0 = L.reg, err = L.err ? '<div class="err" style="margin:10px 0 0">' + esc(L.err) + '</div>' : '', h = '<div class="lgw2"><div class="lgc lgd' + (L.shown ? '' : ' lgin') + '"><div class="lgt2">Гига-Жекич</div>';
