@@ -26,7 +26,37 @@ button{font:inherit;cursor:pointer}
 .top h1{font-size:28px;margin:0;flex:1;min-width:140px;letter-spacing:-.02em}
 .top .mut{font-size:13px}
 .iikobtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 14px 7px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.iikobtn svg{width:16px;height:16px;flex:none;color:var(--ind)}.iikobtn .w{font-weight:400;color:var(--mut)}.iikobtn:hover{border-color:var(--ind)}.iikobtn.bad .w{color:var(--bad)}
-.verb{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:10px}.verb i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}.verb.bad{color:var(--bad);border-color:var(--bad)}.updb{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:0 0 10px 6px;background:var(--card);color:var(--fg);cursor:pointer;vertical-align:top}.updb b{font-weight:600}.verb.bad i{background:var(--bad)}.verb{padding:6px;gap:0}.ibx{gap:0}.ibx .ibl{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;vertical-align:bottom;transition:max-width .25s,margin .25s}@media (hover:hover){.ibx:hover .ibl,.ibx:focus-visible .ibl{max-width:220px;margin-left:6px}}@media (hover:none){.ibx .ibl{max-width:none;margin-left:6px}}
+.verb{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:10px}.verb i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}.verb.bad{color:var(--bad);border-color:var(--bad)}.updb{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:0 0 10px 6px;background:var(--card);color:var(--fg);cursor:pointer;vertical-align:top}.updb b{font-weight:600}.verb.bad i{background:var(--bad)}.verb{padding:6px;gap:0}.ibx{gap:0}.ibx .ibl{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;vertical-align:bottom;opacity:0;filter:blur(4px);transition:max-width var(--d-open) var(--e-open),margin var(--d-open) var(--e-open),opacity .18s cubic-bezier(.23,1,.32,1),filter .18s cubic-bezier(.23,1,.32,1)}@media (hover:hover){.ibx:hover .ibl,.ibx:focus-visible .ibl{max-width:220px;margin-left:6px;opacity:1;filter:none;transition-delay:0s,0s,.06s,.06s}}@media (hover:none){.ibx .ibl{max-width:none;margin-left:6px;opacity:1;filter:none}}
+button,.row,[data-rd],[data-plan],[data-pe],[data-arch],[data-acc]{transition-property:scale,background-color,border-color,color,box-shadow,opacity;transition-duration:var(--d-press),.15s,.15s,.15s,.15s,.15s;transition-timing-function:var(--e-press),ease,ease,ease,ease,ease}
+.prs{scale:.97}
+/* меню слева: сворачивается в полоску с иконками (как Sidebar collapse) */
+.side{transition:width var(--d-soft) var(--e-soft),padding var(--d-soft) var(--e-soft);overflow-x:hidden}
+.sdh{display:flex;align-items:center;gap:6px;margin:0 0 14px}.sdh h2{margin:0 0 0 8px!important;flex:1;white-space:nowrap;overflow:hidden;transition:opacity var(--d-fade) var(--e-fade)}
+.sdt{flex:none;width:34px!important;height:34px;padding:0!important;justify-content:center;border-radius:50%!important;font-size:18px!important;margin:0!important;color:var(--mut)!important}
+.sdt i{display:inline-block;font-style:normal;transition:transform var(--d-arrow) var(--e-arrow)}
+.side .lb{white-space:nowrap;transition:opacity var(--d-lbl) var(--e-lbl),transform var(--d-lbl) var(--e-lbl);transition-delay:calc(.06s + var(--i,0) * .04s)}
+.side button[data-tab]{position:relative;z-index:1}.side .ic{flex:none;width:22px;text-align:center}
+.side .sdp{position:absolute;left:14px;right:14px;top:0;height:0;border-radius:10px;background:var(--pill,var(--indbg));transition:top var(--d-pill) var(--e-pill),height var(--d-pill) var(--e-pill),left var(--d-soft) var(--e-soft),right var(--d-soft) var(--e-soft);pointer-events:none}
+.side.hasp button.on{background:transparent!important;box-shadow:none!important}
+html.sidec .side{width:72px;padding-left:12px;padding-right:12px}
+html.sidec .sdh{flex-direction:column}html.sidec .sdh h2{opacity:0;height:0}
+html.sidec .sdt i{transform:rotate(180deg)}
+html.sidec .side .lb{opacity:0;transform:translateX(-10px);transition-delay:0s}
+html.sidec .side button[data-tab]{padding-left:13px;padding-right:13px}
+html.sidec .side .sdp{left:12px;right:12px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important}}
+/* фирменная тема «Евгенич» */
+html.gbrand body{background-attachment:fixed}
+html.gbrand .top h1,html.gbrand .side h2{color:#FFF1E2;text-shadow:0 0 6px rgba(255,190,140,.55),0 0 18px rgba(255,120,60,.35);letter-spacing:.01em}
+html.gbrand .top h1 .mut{text-shadow:none;color:var(--mut)}
+html.gbrand .btn:not(.alt){background:linear-gradient(180deg,#3fc9b4,#27a08f);color:#0f2b27;box-shadow:0 8px 20px rgba(47,179,160,.22)}
+html.gbrand .btn.alt{background:rgba(67,224,200,.12);color:#9FF3E4}
+html.gbrand .card.k .l:before{box-shadow:0 0 8px currentColor}
+html.gbrand .main{position:relative}
+html.gbrand .main::before{content:'';position:fixed;left:0;right:0;top:0;height:16px;pointer-events:none;z-index:2;opacity:.85;background:radial-gradient(circle,#ffd86b 0 2.6px,transparent 3.2px) 0 6px/34px 16px repeat-x,radial-gradient(circle,#ff6b6b 0 2.6px,transparent 3.2px) 11px 9px/34px 16px repeat-x,radial-gradient(circle,#6be3ff 0 2.6px,transparent 3.2px) 22px 5px/34px 16px repeat-x;filter:drop-shadow(0 0 4px rgba(255,210,120,.6))}
+html.gbrand .tabs{background:rgba(28,17,11,.86)!important}
+html.gbrand .side{background:rgba(36,22,15,.72)}
+html.gbrand .tb th,html.gbrand .tb td.nm{background:rgba(40,25,17,.92)}
 .tb th.dred{cursor:pointer}.tb th.dred:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
 .salc{font-size:10px;color:var(--mut);font-weight:600}
 .seg2{display:inline-flex;gap:4px;background:var(--pill,#F2F2F7);border-radius:12px;padding:4px;margin:0 0 12px}.seg2 button{border:0;background:none;color:var(--fg);font:inherit;font-size:14px;font-weight:600;padding:7px 16px;border-radius:9px;cursor:pointer}.seg2 button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -195,7 +225,7 @@ details.cb>summary::before{content:'📈 '}
 .wkc .list{grid-template-columns:1fr!important;gap:6px!important}
 .wkh{padding:4px 6px 8px}.wkh .wkf{font-size:18px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}.wkh .wkf span{font-size:13px}.wkh .wks{font-size:12.5px}
 .row.wkd{display:block;padding:9px 12px}.row.wkd.red{box-shadow:none}.wkd.miss,.row.wkd.red.miss{box-shadow:inset 3px 0 0 var(--bad)}.row.wkd.done,.row.wkd.red.done{box-shadow:inset 3px 0 0 var(--ok)}.row.wkd.red .wl b{color:var(--red)}
-.wl{display:flex;align-items:baseline;gap:6px}.wl .r{margin-left:auto}.wkn{font-style:normal;color:var(--red);margin-left:-2px}.wl2{display:flex;justify-content:space-between;font-size:12.5px}
+.wl{display:flex;align-items:baseline;gap:6px}.wl .r{margin-left:auto}.wkn{font-style:normal;color:var(--red);margin-left:-2px}.wl2{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;white-space:nowrap;line-height:18px;height:18px;overflow:hidden}.wl2>span{overflow:hidden;text-overflow:ellipsis;min-width:0}.wl2>span:last-child{flex:none}.wl{white-space:nowrap;line-height:22px;height:22px;overflow:hidden}.wl .r{flex:none}.wl3{display:flex;align-items:center;gap:8px;margin-top:6px;height:16px;font-size:12px}.wl3 .bar2{flex:1;margin:0}.wl3 b{flex:none;font-variant-numeric:tabular-nums}
 /* окно плана */
 .sheet.wide>div{max-width:1180px}
 .pmtop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.pmtop .pmg,.pmtop .btn[data-a=pmsplit]{grid-column:1/-1}.pmtop .btn{margin:0;font-size:14px;padding:11px 10px}.pmg .f{display:block}
@@ -373,6 +403,25 @@ html.gdark a{color:#5EA8FF}
 .tourhl{outline:3px solid var(--ind,#0A84FF)!important;outline-offset:2px;border-radius:10px;animation:tourp 1.4s ease-in-out infinite;position:relative;z-index:2}
 @keyframes tourp{0%,100%{outline-color:var(--ind,#0A84FF)}50%{outline-color:transparent}}
 @media(max-width:759px){#tour{left:10px;right:10px;width:auto;bottom:calc(74px + env(safe-area-inset-bottom));padding:12px 14px}#tour .tt{font-size:13px}}
+/* обучение: ведёт бармен — облачко-реплика, прожектор на нужном месте, переезды на пружине */
+#tour.bt{background:none;border:0;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;align-items:flex-end;gap:6px;width:480px;transition:left var(--d-soft) var(--e-soft),top var(--d-soft) var(--e-soft),right var(--d-soft) var(--e-soft),bottom var(--d-soft) var(--e-soft)}
+#tour.bt .tbt{flex:none;width:88px;height:112px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+#tour.bt .tbb{position:relative;flex:1;min-width:0;background:var(--sheetbg,#fff);color:var(--fg,#1C1C1E);border:1px solid var(--line,rgba(0,0,0,.12));border-radius:18px 18px 18px 6px;padding:13px 15px;box-shadow:0 14px 40px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);margin-bottom:26px}
+#tour.bt .tbb:before{content:'';position:absolute;left:-7px;bottom:12px;width:14px;height:14px;background:inherit;border-left:1px solid var(--line,rgba(0,0,0,.12));border-bottom:1px solid var(--line,rgba(0,0,0,.12));transform:rotate(45deg)}
+#tour.bt.fl{flex-direction:row-reverse}#tour.bt.fl .tbb{border-radius:18px 18px 6px 18px}#tour.bt.fl .tbb:before{left:auto;right:-7px;transform:rotate(-135deg)}#tour.bt.fl .tbt{transform:scaleX(-1)}
+#tour .tbt .eye{transform-box:fill-box;transform-origin:center;animation:tbBlink 4s infinite}#tour .tbt .mouth{transform-box:fill-box;transform-origin:center;animation:tbTalk .5s 3 ease-in-out}
+#tour .tbt .parm{transform-box:fill-box;transform-origin:15% 90%;animation:tbPoint 1.6s ease-in-out infinite}
+#tour.bt.hop .tbt{animation:tbHop .5s var(--e-pill,ease-out)}
+@keyframes tbBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes tbTalk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(2.2)}}
+@keyframes tbPoint{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@keyframes tbHop{0%{transform:translateY(0)}35%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+#tour.bt.fl.hop .tbt{animation:tbHopF .5s var(--e-pill,ease-out)}@keyframes tbHopF{0%{transform:scaleX(-1) translateY(0)}35%{transform:scaleX(-1) translateY(-10px)}100%{transform:scaleX(-1) translateY(0)}}
+#tspot{position:fixed;z-index:55;pointer-events:none;border-radius:14px;box-shadow:0 0 0 9999px rgba(12,8,5,.5),0 0 0 3px var(--ind,#0A84FF),0 0 24px 6px color-mix(in srgb,var(--ind,#0A84FF) 45%,transparent);transition:top var(--d-pill) var(--e-pill),left var(--d-pill) var(--e-pill),width var(--d-pill) var(--e-pill),height var(--d-pill) var(--e-pill),opacity .25s}
+#tspot.none{top:50%!important;left:50%!important;width:0!important;height:0!important;box-shadow:0 0 0 9999px rgba(12,8,5,.4)}
+html.tourOn .tourhl{outline:none!important;animation:none!important}
+@media(max-width:759px){#tour.bt{left:8px!important;right:8px!important;top:auto!important;bottom:calc(70px + env(safe-area-inset-bottom))!important;width:auto}#tour.bt .tbt{width:70px;height:90px}}
+@media (prefers-reduced-motion:reduce){#tour .tbt *,#tour.bt{animation:none!important;transition:none!important}}
 
 /* аудит дизайна 01.12: компактные таблицы на телефоне, весь месяц на ПК, офферы, одиночные карточки */
 .ofs{margin:10px 0 6px;font-size:14.5px;line-height:1.5}.ofl{padding:3px 0}.ofl.off{opacity:.55}
@@ -446,12 +495,18 @@ function api(action, extra, tries) {
   });
   return api1(action, extra);
 }
+var NET_RETRIES = 2, NET_RETRY_MS = 1500;
 function api1(action, extra) {
   var write = READS.indexOf(action) < 0;
   if (write) { cache = {}; snapDrop(); }
   var body = Object.assign({ action: action, initData: tg ? tg.initData : '', sess: st.sess || '', year: st.year, month: st.month, venue: st.venue }, extra || {});
-  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
-    .then(function (r) { return r.json(); }, function () { throw new Error('Нет связи с сервером. Проверьте интернет и откройте приложение заново.'); })
+  // обрыв связи (Google на секунду не ответил, например сразу после выкатки) — ещё 2 попытки, потом ошибка
+  var send = function (left) {
+    return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .catch(function () { if (left > 0) return new Promise(function (ok) { setTimeout(ok, NET_RETRY_MS * (3 - left)); }).then(function () { return send(left - 1); }); throw new Error('Нет связи с сервером. Проверьте интернет и нажмите «Повторить».'); });
+  };
+  return send(write ? 0 : NET_RETRIES) // запись не повторяем: могла дойти до сервера — иначе задвоится
     .then(function (j) { if (!j.ok) { var er = String(j.error || 'Ошибка'); if (er.indexOf('AUTH:') === 0) { sessClear(); showLogin(er.slice(5)); throw new Error(er.slice(5)); } throw new Error(er); }
       if (write && st.me) { st.prefetched = ''; setTimeout(prefetch, 800); } // данные поменялись — соседние экраны заново в фоне
       return j.data; });
@@ -460,7 +515,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-03c';
+var APP_VER = '2026-12-03d';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -505,18 +560,39 @@ function shiftMonth(delta) {
 function setVenue(id) { st.venue = id; load(); }
 
 // ───── оформление, названия ─────
+// Пружины. Значения — из примеров DesignBookmark (Command button, Sidebar collapse): жёсткость k, затухание c, масса m.
+// Движение пружины считаем один раз и отдаём в CSS как кривую linear() + длительность: --e-<имя>, --d-<имя>.
+var SPRINGS = { press: [520, 34, 0.6], open: [300, 28, 1], soft: [260, 24, 1], pill: [380, 28, 1], lbl: [300, 26, 1], arrow: [300, 22, 1], fade: [420, 32, 1] };
+function springCss(k, c, m) {
+  var x = 0, v = 0, dt = 1 / 600, t = 0, pts = [0], next = 1 / 60;
+  while (t < 2) { var a = (-k * (x - 1) - c * v) / m; v += a * dt; x += v * dt; t += dt; if (t >= next) { pts.push(Math.round(x * 1000) / 1000); next += 1 / 60; } if (t > 0.1 && Math.abs(1 - x) < 0.001 && Math.abs(v) < 0.01) break; }
+  pts.push(1);
+  return { e: 'linear(' + pts.join(',') + ')', d: Math.round(t * 1000) + 'ms' };
+}
+(function () {
+  var ok = false; try { ok = CSS.supports('transition-timing-function', 'linear(0, 1)'); } catch (e) {}
+  var r = document.documentElement.style;
+  Object.keys(SPRINGS).forEach(function (n) { var s = SPRINGS[n], c = springCss(s[0], s[1], s[2]); r.setProperty('--e-' + n, ok ? c.e : 'cubic-bezier(.23,1,.32,1)'); r.setProperty('--d-' + n, ok ? c.d : '320ms'); });
+  try { if (localStorage.getItem('gj_sidec') === '1') document.documentElement.classList.add('sidec'); } catch (e) {}
+})();
+// Нажатие: кнопка или карточка чуть «вжимается» на пружине (0.97), как в Command button.
+var PRESS_SEL = 'button:not([disabled]), .row, [data-rd], [data-plan], [data-pe], [data-arch], [data-acc]';
+document.addEventListener('pointerdown', function (e) { var el = e.target.closest && e.target.closest(PRESS_SEL); if (el && !el.closest('.tb')) { el.classList.add('prs'); st.prsEl = el; } }, true);
+['pointerup', 'pointercancel', 'pointerleave', 'dragstart'].forEach(function (ev) { document.addEventListener(ev, function () { if (st.prsEl) { st.prsEl.classList.remove('prs'); st.prsEl = null; } }, true); });
 var THEMES = { glass: { n: '🫧 Жидкое стекло', ind: '#0A84FF', ind2: '#64D2FF', glass: 1 } };
 var VPAL = ['#5B6CFF', '#12A594', '#FF7A45', '#E0457B', '#1E88E5', '#8E44AD', '#E5A100', '#3C4A66'];
 // Тема у каждого своя: кнопка ☀️/🌙 в шапке запоминает выбор на этом устройстве; иначе — общая из «Дизайна».
-function themeMode(t) { var m = lsGet('gj_mode'); if (m === 'dark' || m === 'light') return m; t = t || (st.me && st.me.nav && st.me.nav.theme) || {}; return t.mode === 'dark' ? 'dark' : 'light'; }
+var THEME_MODES = ['light', 'dark', 'brand'], THEME_ICON = { light: '☀️', dark: '🌙', brand: '🍸' }, THEME_NAME = { light: 'Светлая', dark: 'Тёмная', brand: 'Евгенич' };
+function themeMode(t) { var m = lsGet('gj_mode'); if (THEME_MODES.indexOf(m) >= 0) return m; t = t || (st.me && st.me.nav && st.me.nav.theme) || {}; return THEME_MODES.indexOf(t.mode) >= 0 ? t.mode : 'light'; }
+function themeNext() { var m = themeMode(); return THEME_MODES[(THEME_MODES.indexOf(m) + 1) % THEME_MODES.length]; }
 function applyTheme(t) {
   t = t || (st.me && st.me.nav && st.me.nav.theme) || {};
   var p = THEMES.glass, r = document.documentElement.style, ind = t.ind || p.ind, ind2 = t.ind2 || p.ind2;
   r.setProperty('--ind', ind); r.setProperty('--g1', ind); r.setProperty('--g2', ind2); r.setProperty('--indbg', 'color-mix(in srgb,' + ind + ' 12%,#fff)');
   r.setProperty('--ok', t.ok || '#34C759'); r.setProperty('--bad', t.bad || '#FF3B30'); r.setProperty('--crev', t.cRev || ''); r.setProperty('--cgst', t.cGuests || ''); r.setProperty('--cpay', t.cPay || '');
   r.setProperty('--day', t.day || '#FBE6A2'); r.setProperty('--night', t.night || '#C9BDEE'); r.setProperty('--boost', t.boost || '#F8B98A');
-  var gl = true, dk = themeMode(t) === 'dark', de = document.documentElement;
-  de.classList.toggle('glass', gl); de.classList.toggle('gdark', dk);
+  var md = themeMode(t), br = md === 'brand', gl = true, dk = md === 'dark' || br, de = document.documentElement;
+  de.classList.toggle('glass', gl); de.classList.toggle('gdark', dk); de.classList.toggle('gbrand', br);
   if (gl) {
     // спокойное «стекло» в духе visionOS: тёплый серо-бежевый фон, матовые полупрозрачные панели
     r.setProperty('--bg', dk ? 'radial-gradient(1100px 700px at 12% 8%,#3A3632 0%,transparent 60%),radial-gradient(900px 700px at 92% 95%,#2B2A29 0%,transparent 60%),linear-gradient(160deg,#24221F,#1A1918 55%,#121212)'
@@ -528,7 +604,15 @@ function applyTheme(t) {
     r.setProperty('--line', dk ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.7)');
     r.setProperty('--indbg', dk ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.7)');
     r.setProperty('--sheetbg', dk ? 'rgba(42,40,37,.94)' : 'rgba(248,246,242,.94)');
-    try { var hc = dk ? '#1E1D1B' : '#EAE6E0'; tg && tg.setHeaderColor && tg.setHeaderColor(hc); tg && tg.setBackgroundColor && tg.setBackgroundColor(hc); } catch (e) {}
+    if (br) { // фирменная «Евгенич»: тёмный кирпич, дерево, бирюза стойки, тёплый свет
+      r.setProperty('--bg', "radial-gradient(1200px 800px at 15% 0%,rgba(255,150,80,.16),transparent 60%),radial-gradient(900px 700px at 90% 100%,rgba(67,224,200,.10),transparent 60%),linear-gradient(rgba(24,14,9,.86),rgba(18,11,7,.92)),url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='40'%3E%3Crect width='96' height='40' fill='%235a2a19'/%3E%3Cpath d='M0 20h96M0 40h96M48 0v20M24 20v20M72 20v20' stroke='%23200f08' stroke-width='3'/%3E%3C/svg%3E\")");
+      r.setProperty('--card', 'rgba(52,32,22,.62)'); r.setProperty('--pill', 'rgba(67,224,200,.16)'); r.setProperty('--hl', 'rgba(255,220,180,.10)');
+      r.setProperty('--fg', '#F6E7D3'); r.setProperty('--mut', '#C9A98A'); r.setProperty('--line', 'rgba(255,215,170,.14)');
+      r.setProperty('--indbg', 'rgba(67,224,200,.16)'); r.setProperty('--sheetbg', 'rgba(40,24,16,.96)');
+      if (!t.ind) { r.setProperty('--ind', '#2FB3A0'); r.setProperty('--g1', '#2FB3A0'); r.setProperty('--g2', '#43E0C8'); }
+      if (!t.ok) r.setProperty('--ok', '#5BE38A'); if (!t.bad) r.setProperty('--bad', '#FF6B4A');
+    }
+    try { var hc = br ? '#1B110B' : dk ? '#1E1D1B' : '#EAE6E0'; tg && tg.setHeaderColor && tg.setHeaderColor(hc); tg && tg.setBackgroundColor && tg.setBackgroundColor(hc); } catch (e) {}
   } else {
     if (t.bg) r.setProperty('--bg', t.bg); else r.removeProperty('--bg');
     r.setProperty('--card', '#fff'); r.setProperty('--fg', '#1C1C1E'); r.setProperty('--mut', '#6D6D72'); r.setProperty('--line', '#E5E5EA');
@@ -1312,9 +1396,10 @@ function viewRev(d) {
       var past = !st.me || !st.me.today || (d.year * 10000 + d.month * 100 + dd) < Number(st.me.today.replace(/-/g, '')), cashP = d.fact[i] && d.bar && d.bar[i] ? d.bar[i] / d.fact[i] : 0;
       // полоска слева — только про план: зелёная — выполнен, красная — день прошёл и план не выполнен; красный день — только красная дата
       return '<button class="row wkd' + (rd ? ' red' : '') + (d.fact[i] && d.plan[i] && p >= 1 ? ' done' : (d.fact[i] && d.plan[i] && past ? ' miss' : '')) + '" data-plan="' + dd + '"' + (hn ? ' title="' + esc(hn) + '"' : '') + '><div class="wl"><b>' + dd + ' ' + dow(d.year, d.month, dd) + '</b>' + (hn ? '<i class="wkn">•</i>' : '') + '<span class="r">' + (d.fact[i] ? rub(d.fact[i]) : '—') + '</span></div>' +
-        '<div class="mut wl2"><span>план ' + (d.plan[i] ? rub(d.plan[i]) : '—') + (d.fact[i] && d.plan[i] ? ' · <b style="color:' + okc(p, 1, 0.9) + '">' + pc(p) + '</b>' : '') + '</span><span>' + (cashP ? 'нал <b style="color:' + okc(cashP, 0.3, 0.2) + '">' + pc(cashP) + '</b>' : '') + '</span></div>' +
+        // ровно 4 строки одинаковой высоты: дата·выручка / план·нал / гости·чек / полоска·% плана — карточки не прыгают
+        '<div class="mut wl2"><span>план ' + (d.plan[i] ? rub(d.plan[i]) : '—') + '</span><span>' + (cashP ? 'нал <b style="color:' + okc(cashP, 0.3, 0.2) + '">' + pc(cashP) + '</b>' : '') + '</span></div>' +
         '<div class="mut wl2"><span>' + (d.guests[i] ? num(d.guests[i]) + ' гост.' : '&nbsp;') + '</span><span>' + (d.guests[i] ? 'чек ' + num(d.check[i]) : '') + '</span></div>' +
-        '<div class="bar2"' + (d.fact[i] && d.plan[i] ? '' : ' style="visibility:hidden"') + '><i class="' + (p < 1 ? 'low' : '') + '" style="width:' + w + '%"></i></div></button>';
+        '<div class="wl3"' + (d.fact[i] && d.plan[i] ? '' : ' style="visibility:hidden"') + '><div class="bar2"><i class="' + (p < 1 ? 'low' : '') + '" style="width:' + w + '%"></i></div><b style="color:' + okc(p, 1, 0.9) + '">' + (d.fact[i] && d.plan[i] ? pc(p) : '0%') + '</b></div></button>';
     }).join('') + '</div></div>';
   }).join('') + '</div>';
   return h + '<div class="tools" style="margin-top:16px">' + iikoBtn() + '</div>';
@@ -2441,7 +2526,7 @@ function viewLook(d) {
   var h = '';
   // оформление
   var th = k.theme, cur = THEMES.glass;
-  h += fold('🎨 Оформление', '<div class="sub2">Дизайн «Жидкое стекло». Выберите светлую или тёмную тему — после «Сохранить» она будет у всех сотрудников.</div><div class="chips"><button data-lx="mode|light" class="' + (th.mode === 'dark' ? '' : 'on') + '">☀️ Светлая</button><button data-lx="mode|dark" class="' + (th.mode === 'dark' ? 'on' : '') + '">🌙 Тёмная</button></div>' +
+  h += fold('🎨 Оформление', '<div class="sub2">Выберите светлую, тёмную или фирменную тему «Евгенич» — после «Сохранить» она будет у всех сотрудников.</div><div class="chips"><button data-lx="mode|light" class="' + (th.mode === 'dark' ? '' : 'on') + '">☀️ Светлая</button><button data-lx="mode|dark" class="' + (th.mode === 'dark' ? 'on' : '') + '">🌙 Тёмная</button><button data-lx="mode|brand" class="' + (th.mode === 'brand' ? 'on' : '') + '">🍸 Евгенич</button></div>' +
     '<div class="sec">Цвета</div><div class="clr">' + [['ind', 'Кнопки и акцент', cur.ind], ['ok', 'Хорошо (план выполнен)', '#34C759'], ['bad', 'Плохо (план не выполнен)', '#FF3B30'], ['day', 'Смена «День»', '#FBE6A2'], ['night', 'Смена «Ночь»', '#C9BDEE']].map(function (c) {
       return '<div><label>' + c[1] + '</label><input type="color" data-th="' + c[0] + '" value="' + (th[c[0]] || c[2]) + '"></div>'; }).join('') + '</div><div class="tools" style="margin-top:12px"><button class="btn alt inline" data-lx="threset|0">Сбросить цвета</button></div>', true);
   // названия вкладок
@@ -2512,9 +2597,42 @@ function navHtml() {
   var items = navItems(); if (items.length < 2) return { side: '', tabs: '' };
   var cur = st.tab, bar = items.length > 5 ? items.slice(0, 4).concat(['more']) : items;
   var onMore = cur === 'more' || (items.length > 5 && items.slice(4).indexOf(cur) >= 0);
-  var side = '<h2>Гига-Жекич</h2>' + vpickHtml() + items.map(function (k) { return '<button data-tab="' + k + '" class="' + (cur === k ? 'on' : '') + '"><span>' + NAVLAB[k][0] + '</span>' + esc(lab(k)) + '</button>'; }).join('') ;
+  var side = '<div class="sdh"><h2>Гига-Жекич</h2><button class="sdt" data-a="sidetog" title="Свернуть или развернуть меню"><i>‹</i></button></div><i class="sdp"></i>' + vpickHtml() + items.map(function (k, i) { return '<button data-tab="' + k + '" class="' + (cur === k ? 'on' : '') + '" style="--i:' + i + '" title="' + esc(lab(k)) + '"><span class="ic">' + NAVLAB[k][0] + '</span><span class="lb">' + esc(lab(k)) + '</span></button>'; }).join('') ;
   var tabs = '<div class="tabs">' + bar.map(function (k) { return '<button data-tab="' + k + '" class="' + ((k === 'more' ? onMore : cur === k) ? 'on' : '') + '"><i>' + NAVLAB[k][0] + '</i>' + esc(lab(k)) + '</button>'; }).join('') + '</div>';
   return { side: side, tabs: tabs };
+}
+// Подсветка выбранного раздела в меню — отдельный «пилюля»-фон, переезжает к нажатому пункту на пружине.
+// Плавность во всём приложении. Запускается только в момент появления (новый раздел/месяц, данные пришли, новое окно,
+// новое сообщение) — обычные перерисовки ничего не дёргают.
+function motionOk() { try { return !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !!document.body.animate; } catch (e) { return false; } }
+function sprOf(n) { var s = getComputedStyle(document.documentElement); return { easing: (s.getPropertyValue('--e-' + n) || 'ease-out').trim(), duration: parseInt(s.getPropertyValue('--d-' + n), 10) || 320 }; }
+var MOTION_ITEMS = '.grid.cards>*, .wkc, .list>.row, .dcols .card, .dcols .row, .offg>.card, .pday, .ord, details.fd, .kv';
+function motionIn() {
+  if (!motionOk()) return;
+  var key = curKey() + (st.loading ? '|L' : st.data ? '|D' : '|-'), app0 = document.getElementById('app');
+  if (key !== st.motionKey) {
+    st.motionKey = key; var sp = sprOf('soft'), body = app0.children;
+    // содержимое раздела — мягко снизу вверх, карточки — короткой волной
+    for (var i = 1; i < body.length; i++) body[i].animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: sp.duration, easing: sp.easing });
+    [].slice.call(app0.querySelectorAll(MOTION_ITEMS), 0, 36).forEach(function (el, k) { el.animate([{ opacity: 0, transform: 'translateY(8px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: sp.duration, easing: sp.easing, delay: Math.min(k, 18) * 22, fill: 'backwards' }); });
+  }
+  var sh = document.querySelector('#tabs .sheet');
+  if (st.m && sh && !st.m._seen) {
+    st.m._seen = true; var so = sprOf('soft');
+    sh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+    if (sh.firstElementChild) sh.firstElementChild.animate([{ opacity: 0, transform: 'translateY(28px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: so.duration, easing: so.easing });
+  }
+  var ts = document.querySelector('.toast');
+  if (ts && st.toast !== st.toastShown) { st.toastShown = st.toast; var sp2 = sprOf('pill'); ts.animate([{ opacity: 0, transform: 'translate(-50%,-14px) scale(.96)' }, { opacity: 1, transform: 'translate(-50%,0)' }], { duration: sp2.duration, easing: sp2.easing }); }
+  if (!st.toast) st.toastShown = '';
+}
+function sidePill(fromTop, fromH) {
+  var side = document.getElementById('side'), p = side && side.querySelector('.sdp'), on = side && side.querySelector('button[data-tab].on');
+  if (!p) return; side.classList.toggle('hasp', !!on); if (!on) { p.style.height = '0px'; return; }
+  var to = on.offsetTop + 'px', th = on.offsetHeight + 'px';
+  if (fromTop) { p.style.transition = 'none'; p.style.top = fromTop; p.style.height = fromH; p.getBoundingClientRect(); p.style.transition = ''; }
+  else { p.style.transition = 'none'; p.style.top = to; p.style.height = th; p.getBoundingClientRect(); p.style.transition = ''; return; } // первый показ — сразу на месте
+  p.style.top = to; p.style.height = th;
 }
 function titleOf(v) { var m = { wait: 'pay', tabel: 'tabel', sched: 'sched', rev: 'rev', dash: 'dash', my: 'my' }; return m[v] ? lab(m[v]) : (TITLES[v] || ''); }
 var TITLES = { dash: 'Сводка', my: 'Мои смены', sched: 'График смен', staff: 'Сотрудники', tabel: 'Табель', rev: 'План', wait: 'Зарплата', fot: 'Зарплата', logins: 'Сотрудники', arch: 'Сотрудники', offers: 'Офферы', more: 'Ещё', menu: 'Настройки', cfg: 'Сотрудники', acc: 'Доступ и права', ven: 'Подключение iiko', ptypes: 'Типы оплат', reps: 'Зарплата в личку', look: 'Дизайн' };
@@ -2527,7 +2645,8 @@ function render() {
     return;
   }
   var v = view(), nav = navHtml();
-  document.getElementById('side').innerHTML = nav.side;
+  var sideEl = document.getElementById('side'), oldP = sideEl.querySelector('.sdp'), oldTop = oldP ? oldP.style.top : '', oldH = oldP ? oldP.style.height : '';
+  if (sideEl.getAttribute('data-nav') !== nav.side) { sideEl.innerHTML = nav.side; sideEl.setAttribute('data-nav', nav.side); sidePill(oldTop, oldH); }
   var tabsEl = document.getElementById('tabs'), tabsFolds = [];
   tabsEl.querySelectorAll('details.fd').forEach(function (d) { if (d.open) { var s = d.querySelector('summary'); if (s) tabsFolds.push(s.textContent); } });
   var shEl = tabsEl.querySelector('.sheet>div'), shTop = shEl ? shEl.scrollTop : 0, shTitle = st.mTitle0;
@@ -2535,7 +2654,7 @@ function render() {
   st.mTitle0 = st.m ? st.m.title : null;
   if (shTop && st.m && st.m.title === shTitle) { var sh2 = tabsEl.querySelector('.sheet>div'); if (sh2) sh2.scrollTop = shTop; }
   if (tabsFolds.length) tabsEl.querySelectorAll('details.fd').forEach(function (d) { var s = d.querySelector('summary'); if (s && tabsFolds.indexOf(s.textContent) >= 0) d.open = true; });
-  var vsel = '<button class="thbtn" data-a="thmode" title="Светлая / тёмная тема">' + (themeMode() === 'dark' ? '☀️' : '🌙') + '</button>';
+  var vsel = '<button class="thbtn" data-a="thmode" title="Тема: ' + THEME_NAME[themeMode()] + '. Нажмите — ' + THEME_NAME[themeNext()] + '">' + THEME_ICON[themeNext()] + '</button>';
   var sub = (st.tab === 'set' && st.sub) ? '<button class="btn alt inline" data-a="up">← Настройки</button>' : '';
   var top = '<div class="top">' + sub + '<h1>' + esc(titleOf(v)) + '<div class="mut" style="font-weight:400">' + esc(whoLine()) + (st.refreshing && st.refreshKey === curKey() ? ' <span class="rfr">обновляю…</span>' : '') + '</div></h1>' + vsel + '</div>';
   var monthly = ['my', 'rev', 'wait', 'fot', 'tabel', 'sched', 'dash'].indexOf(v) >= 0;
@@ -2558,7 +2677,7 @@ function render() {
   var tw2 = app.querySelector('.tw'); if (tw2 && scroll) { tw2.scrollLeft = scroll[0]; tw2.scrollTop = scroll[1]; }
   var vs = document.getElementById('vsel'); if (vs) vs.onchange = function () { setVenue(vs.value); };
   var vs2 = document.getElementById('vsel2'); if (vs2) vs2.onchange = function () { setVenue(vs2.value); };
-  tourPanel(); tourMark(); fitCards();
+  tourPanel(); tourMark(); fitCards(); motionIn();
   try { if (tg) { if (drAny() || drPendN()) tg.enableClosingConfirmation && tg.enableClosingConfirmation(); else tg.disableClosingConfirmation && tg.disableClosingConfirmation(); } } catch (eC) {}
   if (!st.loading && st.data) prefetch();
 }
@@ -2649,6 +2768,7 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-lg')) { lgAct(t.getAttribute('data-lg')); return; }
   if (t.hasAttribute('data-acc')) { openAcc(t.getAttribute('data-acc')); return; }
   if (a === 'logout') { logout(); return; }
+  if (a === 'sidetog') { var sc = document.documentElement.classList.toggle('sidec'); lsSet('gj_sidec', sc ? '1' : ''); var pt = document.querySelector('#side .sdp'); [60, 160, 280, 420, 600, 800].forEach(function (ms) { setTimeout(function () { var p2 = document.querySelector('#side .sdp'), on = document.querySelector('#side button[data-tab].on'); if (p2 && on) { p2.style.top = on.offsetTop + 'px'; p2.style.height = on.offsetHeight + 'px'; } }, ms); }); return; } // подсветка следует за пунктом, пока меню сворачивается
   if (a === 'accadd') { openAcc(''); return; }
   if (t.hasAttribute('data-cx')) { var it = st.ctx.items[Number(t.getAttribute('data-cx'))]; st.ctx = null; render(); it.fn(); return; }
   if (a === 'ctxclose') { st.ctx = null; render(); return; }
@@ -2697,7 +2817,7 @@ document.addEventListener('click', function (e) {
   }
   else if (a === 'tour') startTour();
   else if (a === 'checkcfg') openCheckCfg();
-  else if (a === 'thmode') { lsSet('gj_mode', themeMode() === 'dark' ? 'light' : 'dark'); applyTheme(); render(); }
+  else if (a === 'thmode') { lsSet('gj_mode', themeNext()); applyTheme(); render(); }
   else if (a === 'retry') { cache = {}; load(); }
   else if (a === 'prev') shiftMonth(-1);
   else if (a === 'next') shiftMonth(1);
@@ -2750,7 +2870,31 @@ function tourSteps() {
 }
 function tourKey() { return 'gj_tour_' + String((st.me && (st.me.login || st.me.name)) || ''); }
 function startTour() { st.m = null; showTourStep(0); }
-function tourEnd() { lsSet(tourKey(), '1'); st.tour = null; var p = document.getElementById('tour'); if (p) p.remove(); tourMark(); }
+var TOUR_BT = '<svg viewBox="0 0 88 112" aria-hidden="true"><g class="parm"><path d="M58 72 q16 -6 22 -28" stroke="#1d1d1f" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="80" cy="41" r="6" fill="#f1c7a3"/><path d="M80 36 v-10" stroke="#f1c7a3" stroke-width="4" stroke-linecap="round"/></g>' +
+  '<path d="M14 112 v-26 q0 -26 30 -26 q30 0 30 26 v26z" fill="#1d1d1f"/><path d="M33 62 l11 12 l11 -12" fill="#f6f6f6"/><path d="M39 70 h10 l-5 7z" fill="#b8432f"/><path d="M40 70 l-7 -4 v8z M48 70 l7 -4 v8z" fill="#b8432f"/>' +
+  '<circle cx="44" cy="40" r="20" fill="#f1c7a3"/><path d="M24 34 q20 -26 40 0 q-4 -18 -20 -18 q-16 0 -20 18z" fill="#2b1d16"/>' +
+  '<ellipse class="eye" cx="37" cy="41" rx="2.2" ry="2.6" fill="#2b1d16"/><ellipse class="eye" cx="51" cy="41" rx="2.2" ry="2.6" fill="#2b1d16"/>' +
+  '<path d="M33 35 q4 -3 8 0 M47 35 q4 -3 8 0" stroke="#2b1d16" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse class="mouth" cx="44" cy="51" rx="5" ry="1.6" fill="#7a3a24"/><circle cx="31" cy="48" r="3" fill="#ff9a8a" opacity=".35"/><circle cx="57" cy="48" r="3" fill="#ff9a8a" opacity=".35"/></svg>';
+// Прожектор и место бармена: рядом с подсвеченным элементом (справа, слева, ниже или выше — где есть место).
+function tourPlace() {
+  var t = document.getElementById('tour'), sp = document.getElementById('tspot'); if (!t || !st.tour) return;
+  var el = document.querySelector('.tourhl'), W = innerWidth, H = innerHeight, tw = 480, th = t.offsetHeight || 200;
+  if (!sp) { sp = document.createElement('div'); sp.id = 'tspot'; document.body.appendChild(sp); }
+  if (st.m) { sp.style.opacity = '0'; return; } sp.style.opacity = '1';
+  if (!el) { sp.className = 'none'; if (W >= 760) { t.style.left = Math.round((W - tw) / 2) + 'px'; t.style.top = Math.round((H - th) / 2) + 'px'; t.style.right = 'auto'; t.style.bottom = 'auto'; t.classList.remove('fl'); } return; }
+  var r = el.getBoundingClientRect(), pad = 6; sp.className = '';
+  sp.style.left = (r.left - pad) + 'px'; sp.style.top = (r.top - pad) + 'px'; sp.style.width = (r.width + pad * 2) + 'px'; sp.style.height = (r.height + pad * 2) + 'px';
+  if (W < 760) return; // на телефоне бармен внизу экрана, над вкладками
+  var left, top, fl = false, cl = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  if (r.bottom + 16 + th < H) { left = r.left + Math.min(r.width, 60) / 2 - 44; top = r.bottom + 16; } // сначала — под элементом, чтобы не закрывать строку
+  else if (r.right + 16 + tw < W) { left = r.right + 16; top = r.top + r.height / 2 - th / 2; }
+  else if (r.left - 16 - tw > 0) { left = r.left - 16 - tw; top = r.top + r.height / 2 - th / 2; fl = true; }
+  else { left = r.left + r.width / 2 - tw / 2; top = r.top - 16 - th; }
+  t.style.left = Math.round(cl(left, 12, W - tw - 12)) + 'px'; t.style.top = Math.round(cl(top, 12, H - th - 12)) + 'px'; t.style.right = 'auto'; t.style.bottom = 'auto';
+  t.classList.toggle('fl', fl);
+}
+window.addEventListener('resize', function () { tourPlace(); }); window.addEventListener('scroll', function () { tourPlace(); }, true);
+function tourEnd() { lsSet(tourKey(), '1'); st.tour = null; var p = document.getElementById('tour'); if (p) p.remove(); var s = document.getElementById('tspot'); if (s) s.remove(); document.documentElement.classList.remove('tourOn'); tourMark(); }
 function showTourStep(i) {
   var steps = tourSteps(), x = steps[i]; if (!x) { tourEnd(); return; }
   st.tour = { i: i };
@@ -2760,20 +2904,23 @@ function tourPanel() {
   var p = document.getElementById('tour');
   if (!st.tour) { if (p) p.remove(); return; }
   var steps = tourSteps(), i = st.tour.i, x = steps[i]; if (!x) return;
-  if (!p) { p = document.createElement('div'); p.id = 'tour'; document.body.appendChild(p); }
+  if (!p) { p = document.createElement('div'); p.id = 'tour'; p.className = 'bt'; document.body.appendChild(p); }
+  document.documentElement.classList.add('tourOn');
   p.style.display = st.m ? 'none' : ''; // пока открыто окно (например, ввод часов) — подсказка прячется
   var last = i === steps.length - 1;
-  p.innerHTML = '<span class="tn">' + (i + 1) + ' из ' + steps.length + '</span><h3>' + esc(x[1]) + '</h3><div class="tt">' + esc(x[2]) + '</div>' +
+  var html = '<div class="tbt">' + TOUR_BT + '</div><div class="tbb"><span class="tn">' + (i + 1) + ' из ' + steps.length + '</span><h3>' + esc(x[1]) + '</h3><div class="tt">' + esc(x[2]) + '</div>' +
     (x[5] ? '<div class="tdo">👉 Попробуйте: ' + esc(x[5]) + '</div>' : '') +
     '<div class="tb">' + (i > 0 ? '<button data-tour="prev">Назад</button>' : '<button data-tour="end">Пропустить</button>') +
-    '<button class="p" data-tour="' + (last ? 'end' : 'next') + '">' + (last ? 'Начать работу' : 'Далее') + '</button></div>';
+    '<button class="p" data-tour="' + (last ? 'end' : 'next') + '">' + (last ? 'Начать работу' : 'Далее') + '</button></div></div>';
+  if (p.getAttribute('data-step') !== String(i)) { p.innerHTML = html; p.setAttribute('data-step', String(i)); p.classList.remove('hop'); p.getBoundingClientRect(); p.classList.add('hop'); var bb = p.querySelector('.tbb'); if (bb && bb.animate && motionOk()) bb.animate([{ opacity: 0, transform: 'translateY(6px) scale(.97)' }, { opacity: 1, transform: 'none' }], sprOf('pill')); }
 }
 function tourMark() {
   [].forEach.call(document.querySelectorAll('.tourhl'), function (e) { e.classList.remove('tourhl'); });
   if (!st.tour) return;
-  var x = tourSteps()[st.tour.i]; if (!x || !x[4]) return;
+  var x = tourSteps()[st.tour.i]; if (!x || !x[4]) { tourPlace(); return; }
   var el = null; x[4].split(',').some(function (s) { var c = [].filter.call(document.querySelectorAll(s), function (e) { return e.offsetParent !== null; })[0]; if (c) { el = c; return true; } return false; });
   if (el) { el.classList.add('tourhl'); if (!st.tour.scrolled || st.tour.scrolled !== st.tour.i + 1) { st.tour.scrolled = st.tour.i + 1; try { el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); } catch (e) {} } }
+  tourPlace(); setTimeout(tourPlace, 350); setTimeout(tourPlace, 700);
 }
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-tour]'); if (!b || !st.tour) return;
