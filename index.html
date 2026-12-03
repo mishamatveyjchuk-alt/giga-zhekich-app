@@ -239,7 +239,7 @@ pre.rep{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:14px 16p
 .two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 
 details.cb{margin:12px 0}details.cb>summary{cursor:pointer;color:var(--mut);font-size:13px;padding:8px 2px;list-style:none}
-details.cb>summary::before{content:'📈 '}
+details.cb>summary::before{content:none}
 .tb tr.bh td{background:transparent;font-weight:800;text-align:left;padding:14px 10px 6px;height:auto;color:var(--fg);border-bottom:2px solid color-mix(in srgb,var(--ind) 45%,transparent);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .tb tr.bh td.nm{background:var(--sheetbg,var(--card))}tr.sbh td{background:var(--card);font-size:12px;font-weight:600;text-align:left;padding:0 10px 0 18px;height:24px;color:var(--mut);text-transform:capitalize;border-bottom:1px solid var(--line)}tr.sbh td.nm{background:var(--card)}
 .tb tr.ft td{background:#F9F9FB;font-size:11px;height:30px;color:var(--mut)}
@@ -287,7 +287,10 @@ details.cb>summary::before{content:'📈 '}
 .btn.ls-load{opacity:1!important}.btn.ls-ok{background:var(--ok,#3BB273)!important;color:#fff!important;opacity:1!important}
 .btn.ls-ok.an{animation:lsPop var(--d-pop,.45s) var(--e-pop,cubic-bezier(.23,1,.32,1)) both}
 @keyframes lsPop{from{transform:scale(.96)}to{transform:none}}
-.bgnote{font-size:12.5px;color:var(--mut);text-align:center;margin-top:8px}
+.ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em;flex:none}
+.rico{display:inline-flex;align-items:center;justify-content:center;font-size:21px;color:var(--ind)}
+.cal .gr{touch-action:none}
+.hold{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.hold .hfill{position:absolute;inset:0;background:var(--bad,#E5484D);opacity:.3;clip-path:inset(0 100% 0 0);pointer-events:none}.hold .bl0{position:relative}.hold .hl1{display:none}.hold.holding .hl0{display:none}.hold.holding .hl1{display:inline-flex}
 .btn.hold{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:background-color .15s ease-out,color .15s ease-out}
 .btn.hold,html .btn.hold{background:color-mix(in srgb,var(--bad,#E5484D) 14%,transparent)!important;color:var(--bad,#E5484D)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad,#E5484D) 35%,transparent)!important}
 .btn.hold .hfill{position:absolute;inset:0;background:var(--bad,#E5484D);opacity:.3;clip-path:inset(0 100% 0 0);pointer-events:none}
@@ -355,7 +358,7 @@ details.fd[open]>summary::after{transform:rotate(90deg)}details.fd>.fdb{padding:
 .cal .dd.s1{border-radius:50% 0 0 50%}.cal .dd.s2{border-radius:0 50% 50% 0}.cal .dd.s1.s2{border-radius:50%}
 .cal .ft{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cal .ft button{padding:9px 13px;border-radius:12px;border:0;background:#F2F2F7;color:var(--fg);font-size:14px}
 .cal .hint{font-size:13px;color:var(--mut);text-align:center;margin-top:8px;min-height:18px}
-.srch{position:relative;margin:12px 0 6px}.srch input{padding-left:40px}.srch::before{content:"🔍";position:absolute;left:13px;top:12px;font-size:16px}
+.srch{position:relative;margin:12px 0 6px}.srch input{padding-left:40px}.srch::before{content:"";width:16px;height:16px;background:currentColor;opacity:.5;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%277%27/%3E%3Cpath d=%27M21 21l-4.3-4.3%27/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%277%27/%3E%3Cpath d=%27M21 21l-4.3-4.3%27/%3E%3C/svg%3E") no-repeat center/contain;position:absolute;left:13px;top:12px;font-size:16px}
 .clr{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.clr label{font-size:12px;color:var(--mut)}.clr{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.clr>div{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;min-width:0}.clr>div label{order:2;font-size:14px;color:var(--fg);line-height:1.25}.clr input[type=color]{order:1;flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}.clr input[type=color]::-webkit-color-swatch-wrapper{padding:0}.clr input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
 .sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{border:3px solid transparent;border-radius:14px;padding:0;width:74px;height:48px;color:#fff;font-size:11px;font-weight:700;background:linear-gradient(135deg,var(--a),var(--b))}.sw button.on{border-color:var(--fg)}
 .nmg{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
@@ -547,11 +550,14 @@ function cachePut(key, d) { cache[key] = d; cacheT[key] = Date.now(); }
 var API_BUSY_TRIES = 3, API_BUSY_WAIT_MS = 10000, API_OWN_RETRY = ['tabel_batch', 'sched_batch'];
 function api(action, extra, tries) {
   var write = READS.indexOf(action) < 0;
+  if (write && !tries && svBegin(action)) // плашка «Сохраняю…» — на всё сохранение, вместе с повторами «таблица занята»
+    return api(action, extra, 0.5).then(function (r) { svEnd(true); return r; }, function (e) { svEnd(false); throw e; });
+  if (tries === 0.5) tries = 0;
   if (write && API_OWN_RETRY.indexOf(action) < 0) return api1(action, extra).catch(function (e) {
     tries = (tries || 0) + 1;
     if (!/занята/i.test(e.message) || tries > API_BUSY_TRIES) throw e;
-    if (st.m && st.m.busy) { st.m.busyText = 'Таблица занята — жду…'; render(); }
-    return new Promise(function (ok) { setTimeout(ok, API_BUSY_WAIT_MS); }).then(function () { return api(action, extra, tries); });
+    st.svWait = true; if (st.m && st.m.busy) st.m.busyText = 'Таблица занята — жду…'; render();
+    return new Promise(function (ok) { setTimeout(ok, API_BUSY_WAIT_MS); }).then(function () { st.svWait = false; return api(action, extra, tries); });
   });
   return api1(action, extra);
 }
@@ -559,7 +565,6 @@ var NET_RETRIES = 2, NET_RETRY_MS = 1500;
 function api1(action, extra) {
   var write = READS.indexOf(action) < 0;
   if (write) { cache = {}; snapDrop(); }
-  var svOn = write && svBegin(action);
   var body = Object.assign({ action: action, initData: tg ? tg.initData : '', sess: st.sess || '', year: st.year, month: st.month, venue: st.venue }, extra || {});
   // обрыв связи (Google на секунду не ответил, например сразу после выкатки) — ещё 2 попытки, потом ошибка
   var send = function (left) {
@@ -570,15 +575,14 @@ function api1(action, extra) {
   return send(write ? 0 : NET_RETRIES) // запись не повторяем: могла дойти до сервера — иначе задвоится
     .then(function (j) { if (!j.ok) { var er = String(j.error || 'Ошибка'); if (er.indexOf('AUTH:') === 0) { sessClear(); showLogin(er.slice(5)); throw new Error(er.slice(5)); } throw new Error(er); }
       if (write && st.me) { st.prefetched = ''; setTimeout(prefetch, 800); } // данные поменялись — соседние экраны заново в фоне
-      if (svOn) { svOn = false; svEnd(true); }
       return j.data; })
-    .catch(function (e) { if (svOn) { svOn = false; svEnd(false); } throw e; });
+
 }
 function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0); }
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-03l';
+var APP_VER = '2026-12-03m';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -601,7 +605,7 @@ function load(fresh) {
   var tmo = new Promise(function (_, rej) { setTimeout(function () { rej(new Error('Сервер не ответил за 2 минуты. Нажмите «Повторить»; если не поможет — пришлите скриншот.')); }, 120000); });
   var ex = rg ? { from: rg.from, to: rg.to } : {}; if (fresh) ex.fresh = 1;
   Promise.race([api(a, ex), tmo]).then(function (d) { cachePut(key, d); snapPut(key, d); if (st.refreshKey === key) { st.refreshing = false; if (key !== curKey()) render(); } if (d && d.payStale && PAY_VIEWS.indexOf(t) >= 0) payFreshSoon(); if (v !== st.venue || y !== st.year || mo !== st.month || t !== view() || (rg && st.rng !== rg)) return; st.data = d; st.loading = false; initLocal(); render(); })
-    .catch(function (e) { if (st.refreshKey === key) st.refreshing = false; if (v !== st.venue || y !== st.year || mo !== st.month || t !== view()) return; if (!st.data || st.loading) { st.data = null; st.err = e.message; st.loading = false; render(); } else { st.loading = false; toast('⚠️ Не обновилось: ' + e.message); } });
+    .catch(function (e) { if (st.refreshKey === key) st.refreshing = false; if (v !== st.venue || y !== st.year || mo !== st.month || t !== view()) return; if (!st.data || st.loading) { st.data = null; st.err = e.message; st.loading = false; render(); } else { st.loading = false; toast('Не обновилось: ' + e.message); } });
 }
 // локальные черновики страниц-форм
 function initLocal() {
@@ -642,10 +646,34 @@ function springCss(k, c, m) {
 var PRESS_SEL = 'button:not([disabled]), .row, [data-rd], [data-plan], [data-pe], [data-arch], [data-acc]';
 document.addEventListener('pointerdown', function (e) { var el = e.target.closest && e.target.closest(PRESS_SEL); if (el && !el.closest('.tb')) { el.classList.add('prs'); st.prsEl = el; } }, true);
 ['pointerup', 'pointercancel', 'pointerleave', 'dragstart'].forEach(function (ev) { document.addEventListener(ev, function () { if (st.prsEl) { st.prsEl.classList.remove('prs'); st.prsEl = null; } }, true); });
-var THEMES = { glass: { n: '🫧 Жидкое стекло', ind: '#0A84FF', ind2: '#64D2FF', glass: 1 } };
+var THEMES = { glass: { n: 'Жидкое стекло', ind: '#0A84FF', ind2: '#64D2FF', glass: 1 } };
 var VPAL = ['#5B6CFF', '#12A594', '#FF7A45', '#E0457B', '#1E88E5', '#8E44AD', '#E5A100', '#3C4A66'];
-// Тема у каждого своя: кнопка ☀️/🌙 в шапке запоминает выбор на этом устройстве; иначе — общая из «Дизайна».
-var THEME_MODES = ['light', 'dark', 'brand'], THEME_ICON = { light: '☀️', dark: '🌙', brand: '🍸' }, THEME_NAME = { light: 'Светлая', dark: 'Тёмная', brand: 'Евгенич' };
+// Тема у каждого своя: кнопка /в шапке запоминает выбор на этом устройстве; иначе — общая из «Дизайна».
+// Значки — тонкие линии, цвет текста (вместо смайликов).
+var ICO = {
+  table: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+  cal: '<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2.5v3M16 2.5v3M3 9.5h18M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01"/>',
+  trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  wallet: '<path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M8 16v-5M13 16V8M18 16v-9"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  more: '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  glass: '<path d="M8 21h8M12 12v9M4 3h16l-8 9z"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff: '<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+  phone: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+  card: '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>',
+  palette: '<path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4.5 4H15a2 2 0 0 0-1.4 3.4A1.6 1.6 0 0 1 12 22z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>'
+};
+function ico(n) { return ICO[n] ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICO[n] + '</svg>' : ''; }
+var THEME_MODES = ['light', 'dark', 'brand'], THEME_ICON = { light: 'sun', dark: 'moon', brand: 'glass' }, THEME_NAME = { light: 'Светлая', dark: 'Тёмная', brand: 'Евгенич' };
 function themeMode(t) { var m = lsGet('gj_mode'); if (THEME_MODES.indexOf(m) >= 0) return m; t = t || (st.me && st.me.nav && st.me.nav.theme) || {}; return THEME_MODES.indexOf(t.mode) >= 0 ? t.mode : 'light'; }
 function themeNext() { var m = themeMode(); return THEME_MODES[(THEME_MODES.indexOf(m) + 1) % THEME_MODES.length]; }
 function applyTheme(t) {
@@ -749,6 +777,7 @@ function calHtml() {
     if (c.mode === 'one') { if (ymd === c.value) cl += ' sel s1 s2'; }
     else {
       var a = c.pend || c.from, b = c.pend ? '' : c.to;
+      if (c.pend && c.hov && c.hov !== c.pend) { a = c.pend < c.hov ? c.pend : c.hov; b = c.pend < c.hov ? c.hov : c.pend; }
       if (a && ymd === a) cl += ' sel s1' + (!b || a === b ? ' s2' : '');
       if (b && ymd === b) cl += ' sel s2';
       if (a && b && ymd > a && ymd < b) cl += ' in';
@@ -761,7 +790,7 @@ function calHtml() {
   else foot = '<button data-cal="today">Сегодня</button>' + (c.clear ? '<button data-cal="clear">Очистить</button>' : '');
   foot += '<button data-cal="close" style="margin-left:auto">Отмена</button>';
   return '<div class="calbg" data-cal="bg"><div class="cal"><div class="hd"><button data-cal="prev">‹</button><b class="ttl" data-cal="ttl">' + MONTHS[c.m - 1] + ' ' + c.y + ' ▾</b><button data-cal="next">›</button></div><div class="gr">' + h + '</div>' +
-    '<div class="hint">' + (c.mode === 'range' ? (c.pend ? 'Теперь выберите последний день' : 'Выберите первый и последний день') : '') + '</div><div class="ft">' + foot + '</div></div></div>';
+    '<div class="hint">' + (c.mode === 'range' ? (c.pend ? 'Проведите до последнего дня или нажмите его' : 'Зажмите первый день и проведите до последнего') : '') + '</div><div class="ft">' + foot + '</div></div></div>';
 }
 function calAct(a, x) {
   var c = st.cal;
@@ -787,10 +816,23 @@ function calAct(a, x) {
   }
   if (a === 'd') {
     if (c.mode === 'one') { done(x); return; }
-    if (!c.pend) { c.pend = x; render(); return; }
+    return; // период выбирается нажатием/протягиванием (calDrag)
     var f1 = c.pend < x ? c.pend : x, t1 = c.pend < x ? x : c.pend; done({ from: f1, to: t1 });
   }
 }
+// Период: нажал на день и ведёшь пальцем/мышью — диапазон подсвечивается, отпустил — выбран. Можно и двумя нажатиями.
+(function () {
+  var dayAt = function (x, y) { var el = document.elementFromPoint(x, y); el = el && el.closest && el.closest('[data-cal^="d|"]'); return el ? el.getAttribute('data-cal').slice(2) : ''; };
+  var fin = function (c, a, b) { var f = c.onPick; st.cal = null; if (f) f({ from: a < b ? a : b, to: a < b ? b : a }); else render(); };
+  document.addEventListener('pointerdown', function (e) {
+    var c = st.cal; if (!c || c.mode !== 'range' || c.view) return; var d = dayAt(e.clientX, e.clientY); if (!d) return;
+    e.preventDefault();
+    if (c.pend && !c.drag) { fin(c, c.pend, d); return; }
+    c.pend = d; c.hov = d; c.drag = true; render();
+  });
+  document.addEventListener('pointermove', function (e) { var c = st.cal; if (!c || !c.drag) return; var d = dayAt(e.clientX, e.clientY); if (d && d !== c.hov) { c.hov = d; render(); } });
+  document.addEventListener('pointerup', function () { var c = st.cal; if (!c || !c.drag) return; c.drag = false; if (c.hov && c.hov !== c.pend) fin(c, c.pend, c.hov); else render(); });
+})();
 function pickDate(id) {
   keepVals();
   var f = st.m.fields.filter(function (x) { return x.id === id; })[0];
@@ -809,7 +851,7 @@ function modalHtml() {
     var inp;
     if (x.showIf && !x.showIf(m)) return '';
     if (x.type === 'select') inp = '<select id="f_' + x.id + '">' + x.options.map(function (o) { var val = o && o.v !== undefined ? o.v : o, lab = o && o.l !== undefined ? o.l : o; return '<option value="' + esc(val) + '"' + (String(val) === String(x.value) ? ' selected' : '') + '>' + esc(lab) + '</option>'; }).join('') + '</select>';
-    else if (x.type === 'date') inp = '<input type="hidden" id="f_' + x.id + '" value="' + esc(x.value) + '"><button type="button" class="dbtn" data-dp="' + x.id + '">' + (x.value ? '📅 ' + ruDate(x.value) : 'Выбрать дату') + '</button>';
+    else if (x.type === 'date') inp = '<input type="hidden" id="f_' + x.id + '" value="' + esc(x.value) + '"><button type="button" class="dbtn" data-dp="' + x.id + '">' + (x.value ? '' + ruDate(x.value) : 'Выбрать дату') + '</button>';
     else if (x.type === 'check') return '<label class="chk1"><input type="checkbox" id="f_' + x.id + '"' + (x.value ? ' checked' : '') + '>' + esc(x.label) + '</label>';
     else if (x.type === 'checks') inp = '<div class="chk' + (x.grid ? ' g' : '') + '">' + x.options.map(function (o) { return '<label><input type="checkbox" data-ck="' + x.id + '" value="' + esc(o.v) + '"' + ((x.value || []).indexOf(o.v) >= 0 ? ' checked' : '') + '>' + esc(o.l) + '</label>'; }).join('') + '</div>';
     else if (x.type === 'dd') {
@@ -827,13 +869,12 @@ function modalHtml() {
   }).join('');
   var ls = m.done ? 'ok' : m.busy ? 'load' : '', an = m._ls !== ls; m._ls = ls;
   var acts = m.actions.map(function (a, i) {
-    var hold = a.run && !a.opens && (a.hold || /^(🗑\s*)?(удалить|стереть|убрать)/i.test(a.label));
+    var hold = a.run && !a.opens && (a.hold || /^(\s*)?(удалить|стереть|убрать)/i.test(a.label));
     var mine = m.runI === undefined ? !a.sec : m.runI === i, lab;
     if (ls && mine) lab = btnState(ls, a.label, m.busyText, an);
     else lab = hold ? holdInner(a.label) : esc(a.label);
     return '<button class="btn' + (a.sec ? ' alt' : '') + (a.danger || hold ? ' dng' : '') + (hold && !ls ? ' hold' : '') + (ls && mine ? ' ls-' + ls + (an ? ' an' : '') : '') + '" data-act="' + i + '"' + (m.busy || m.done ? ' disabled' : '') + '>' + lab + '</button>';
   }).join('');
-  if (m.busy && !m.done && m.runI !== undefined) acts += '<div class="bgnote">Можно закрыть окно — сохранение продолжится</div>';
   return '<div class="sheet' + (m.wide ? ' wide' : '') + '" data-a="close"><div>' + (m.x ? '<button type="button" class="mx" data-a="mclose" title="Закрыть">✕</button>' : '') + (m.prev ? '<button type="button" class="mback" data-a="mback">← Назад</button>' : '') + '<h3' + (m.sub ? ' style="margin-bottom:2px"' : '') + '>' + esc(m.title) + '</h3>' + (m.sub ? '<div class="msub">' + esc(m.sub) + '</div>' : '') + (m.note ? '<div class="msg">' + esc(m.note) + '</div>' : '') + f + (typeof m.html === 'function' ? m.html() : (m.html || '')) +
     (m.err ? '<div class="err" style="padding:8px 0">' + esc(m.err) + '</div>' : '') + acts + '</div></div>';
 }
@@ -852,7 +893,17 @@ function holdStart(b) {
   HOLD = { b: b, f: f };
   var a = f.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: HOLD_MS, easing: 'linear', fill: 'forwards' });
   HOLD.a = a; HOLD.lt = setTimeout(function () { b.classList.add('holding'); }, HOLD_LABEL_MS);
-  a.onfinish = function () { var i = Number(b.getAttribute('data-act')); clearTimeout(HOLD.lt); HOLD = null; if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning'); st.holdRender = false; if (st.m) runAction(i); else render(); };
+  a.onfinish = function () {
+    var act = b.getAttribute('data-act'), hk = b.getAttribute('data-hold'); clearTimeout(HOLD.lt); HOLD = null; st.holdRender = false;
+    if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning');
+    st.holdOk = true; // подтверждение уже дано удержанием — confirmDo не спрашивает
+    try { if (act !== null && st.m) runAction(Number(act)); else holdDo(hk); } finally { st.holdOk = false; st.holdP = null; }
+  };
+}
+function holdDo(hk) {
+  hk = String(hk || '');
+  if (/^drundo_/.test(hk)) { drClear(hk.slice(7)); render(); return; }
+  if (/^cx\|/.test(hk) && st.ctx) { var it = st.ctx.items[+hk.slice(3)]; st.ctx = null; if (it) { it.fn(); if (st.holdP) st.holdP.catch(function (e) { info('Не получилось', e.message); }); } render(); }
 }
 function holdStop() {
   var H0 = HOLD; if (!H0 || !H0.a) return; HOLD = null; clearTimeout(H0.lt); H0.b.classList.remove('holding');
@@ -862,10 +913,10 @@ function holdStop() {
   if (st.holdRender) { st.holdRender = false; setTimeout(render, rm ? 0 : p * HOLD_DRAIN_MS + 20); }
 }
 (function () {
-  var hb = function (e) { return e.target.closest && e.target.closest('.btn.hold'); };
+  var hb = function (e) { return e.target.closest && e.target.closest('.hold'); };
   document.addEventListener('pointerdown', function (e) { var b = hb(e); if (!b || b.disabled) return; e.preventDefault(); try { b.releasePointerCapture(e.pointerId); } catch (x) {} holdStart(b); });
   ['pointerup', 'pointercancel'].forEach(function (ev) { document.addEventListener(ev, holdStop, true); });
-  document.addEventListener('pointerout', function (e) { if (HOLD && e.target.closest && e.target.closest('.btn.hold') === HOLD.b && !(e.relatedTarget && HOLD.b.contains(e.relatedTarget))) holdStop(); }, true);
+  document.addEventListener('pointerout', function (e) { if (HOLD && e.target.closest && e.target.closest('.hold') === HOLD.b && !(e.relatedTarget && HOLD.b.contains(e.relatedTarget))) holdStop(); }, true);
   window.addEventListener('blur', holdStop);
   document.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { var b = document.activeElement; if (b && b.classList && b.classList.contains('hold')) { e.preventDefault(); holdStart(b); } } });
   document.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') holdStop(); });
@@ -873,21 +924,23 @@ function holdStop() {
 })();
 // Плашка сохранения справа внизу — одна на всё приложение: видна в любом разделе, пока что-то сохраняется.
 var SV_SKIP = ['login', 'login_setup', 'login_reset', 'logout', 'reg_request', 'pay_pdf', 'me'], SV_OK_MS = 1500, SV_ERR_MS = 3500;
-function svBegin(action) { if (SV_SKIP.indexOf(action) >= 0) return false; st.svN = (st.svN || 0) + 1; svSet(); return true; }
-function svEnd(ok) { st.svN = Math.max(0, (st.svN || 0) - 1); if (!ok) st.svErr = Date.now(); svSet(); }
+function svBegin(action) { if (SV_SKIP.indexOf(action) >= 0) return false; st.svN = (st.svN || 0) + 1; st.svCount = (st.svCount || 0) + 1; svSet(); return true; }
+function svEnd(ok) { st.svN = Math.max(0, (st.svN || 0) - 1); if (!ok) st.svErr = Date.now(); svSet(); setTimeout(render, 0); }
 function svSet() {
   var n = (st.svN || 0) + drPendN(), was = st.svS;
   st.svS = n ? 'load' : (was === 'load' ? (st.svErr && Date.now() - st.svErr < 1000 ? 'err' : 'ok') : was || '');
   if (!n && st.svS && st.svS !== was) { clearTimeout(st.svT); st.svT = setTimeout(function () { st.svS = ''; st.svErr = 0; render(); }, st.svS === 'ok' ? SV_OK_MS : SV_ERR_MS); }
   if (n) clearTimeout(st.svT);
 }
+function svPlace() { var p = document.querySelector('.svp'), b = document.querySelector('.dbar'); if (!p) return; p.style.bottom = b ? Math.round(window.innerHeight - b.getBoundingClientRect().top + 10) + 'px' : ''; }
 function svPill() {
   if (((st.svN || 0) + drPendN() > 0) !== (st.svS === 'load')) svSet(); // очередь табеля/графика опустела — показать «✓»
   var s = st.svS; if (!s) { st._svA = ''; return ''; }
   if (st.m && st.m.runI !== undefined && (st.m.busy || st.m.done)) return ''; // окно само показывает «Сохраняю…» на кнопке
   var an = st._svA !== s; st._svA = s;
-  var w = (st.drPend || []).some(function (x) { return x.wait; });
-  var inner = s === 'load' ? '<span class="bl1"><i class="spn"></i>Сохраняю…' + (w ? ' таблица занята, жду' : '') + '</span>' : s === 'ok' ? '<span class="bl2">' + SVG_OK + 'Сохранено</span>' : '<span class="bl2">⚠️ Не сохранилось</span>';
+  var w = st.svWait || (st.drPend || []).some(function (x) { return x.wait; });
+  var inner = s === 'load' ? '<span class="bl1"><i class="spn"></i>Сохраняю…' + (w ? ' таблица занята, жду' : '') + '</span>' : s === 'ok' ? '<span class="bl2">' + SVG_OK + 'Сохранено</span>' : '<span class="bl2">Не сохранилось</span>';
+  setTimeout(svPlace, 0);
   return '<div class="svp ls-' + s + (an ? ' an' : '') + '" role="status" aria-live="polite">' + inner + '</div>';
 }
 function keepVals() { if (!st.m) return; var v = values(); st.m.fields.forEach(function (x) { if (v[x.id] !== undefined) x.value = v[x.id]; }); }
@@ -905,9 +958,13 @@ function runAction(i) {
   var v = values();
   st.m.fields.forEach(function (x) { if (v[x.id] !== undefined) x.value = v[x.id]; });
   st.m.busy = true; st.m.err = '';
-  var res;
+  var res, sv0 = st.svCount || 0;
   try { res = a.run(v); } catch (e0) { res = Promise.reject(e0); }
+  if (st.holdP) { res = st.holdP; st.holdP = null; }
   if (st.m && st.m !== cur && !st.m.prev && !st.m.noBack) { cur.busy = false; st.m.prev = cur; } // из окна открыли другое — «← Назад» вернёт сюда
+  // пошло сохранение — окно закрывается сразу, итог в плашке справа внизу; ошибка — окно вернётся с введённым
+  var bg = !a.stay && st.m === cur && (st.svCount || 0) > sv0 && res && typeof res.then === 'function';
+  if (bg) { cur.busy = false; cur.runI = undefined; st.m = cur.closeAll ? null : (cur.prev || null); if (st.m) { st.m.busy = false; st.m.err = ''; } }
   render();
   var fin = function (keep) {
     cur.busy = false; cur.done = false; cur.runI = undefined;
@@ -916,11 +973,13 @@ function runAction(i) {
     render();
   };
   Promise.resolve(res).then(function (keep) {
-    if (st.m !== cur || res === undefined) { fin(keep); return; } // окно закрыли или открыли другое — итог в плашке справа внизу
-    cur.done = true; render(); // «✓ Сохранено» на кнопке, потом окно закрывается
+    if (bg) { render(); return; }
+    if (st.m !== cur || keep !== 'stay' || (st.svCount || 0) === sv0) { fin(keep); return; }
+    cur.done = true; render(); // окно остаётся (права, KPI) — «✓ Сохранено» на кнопке
     setTimeout(function () { fin(keep); }, BTN_OK_MS);
   }).catch(function (e) {
     cur.busy = false; cur.done = false; cur.runI = undefined;
+    if (bg && !st.m) { cur.err = e.message; st.m = cur; render(); return; }
     if (st.m !== cur) { if (st.m) toast('Не сохранилось: ' + e.message); else info('Не сохранилось', e.message); return; }
     st.m.err = e.message; render();
   });
@@ -1093,7 +1152,7 @@ function viewMy(d) {
 
 function viewTabel(d) {
   if (d.missing && monthCanMake()) return monthAuto();
-  if (d.missing) return '<div class="empty">Табеля за этот месяц нет.' + (isOwner() ? '<br>Он появится сам, или нажмите «📥 Весь месяц из iiko» в Настройках.' : '') + '</div>';
+  if (d.missing) return '<div class="empty">Табеля за этот месяц нет.' + (isOwner() ? '<br>Он появится сам, или нажмите «Весь месяц из iiko» в Настройках.' : '') + '</div>';
   var ui = d.ui || { hl: [5, 6], roleOrder: [], roleHidden: [], needs: {} }, cn = d.can || {}, i;
   var hid = ui.tabHidden || [], att = attOf(), showH = !!st.showHid, nHid = 0;
   var head = '<thead><tr><th class="nm">Сотрудник</th>';
@@ -1114,7 +1173,7 @@ function viewTabel(d) {
         if (c && di + 1 > ld) c = c[0] > 0 ? [c[0], c[1], 0] : null;
         if (c && c[0] > 0) shifts++;
         var need = c && !(c[0] > 0) && c[2] > 0 && !r.salary;
-        var inner = c ? (need ? '<span class="needh" title="Есть начисление, часы не проставлены">⏱</span>' : (c[0] || '')) : '';
+        var inner = c ? (need ? '<span class="needh" title="Есть начисление, часы не проставлены">' + ico('clock') + '</span>' : (c[0] || '')) : '';
         var ih = ia && ia.h[di] ? ia.h[di] : 0;
         if (ih) inner = (inner || '') + '<i class="ia' + (c && c[0] > 0 && Math.abs(c[0] - ih) <= 0.5 ? ' ok' : '') + '" title="iiko: ' + esc(ia.s[di] || '') + '">' + String(Math.round(ih * 10) / 10).replace('.', ',') + '</i>';
         var cls = c && !need && !(r.salary && !(c[0] > 0)) ? (SHIFTCLS[c[1]] || '') : 'nomark';
@@ -1170,43 +1229,43 @@ function viewSched(d) {
 function openSched(ri, day, x, y) {
   var row = st.data.rows[ri], cur = sCell(row, day - 1) || '';
   openCtx(x || 100, y || 100, [
-    { l: (cur === 'День' ? '✓ ' : '') + '☀️ День', fn: function () { schedSet(ri, day, 'День'); } },
-    { l: (cur === 'Ночь' ? '✓ ' : '') + '🌙 Ночь', fn: function () { schedSet(ri, day, 'Ночь'); } },
-    { l: (cur === 'Выходной' ? '✓ ' : '') + '🚫 Выходной', fn: function () { schedSet(ri, day, 'Выходной'); } },
-    { l: '🧽 Стереть', fn: function () { schedSet(ri, day, ''); } }
+    { l: (cur === 'День' ? '✓ ' : '') + 'День', fn: function () { schedSet(ri, day, 'День'); } },
+    { l: (cur === 'Ночь' ? '✓ ' : '') + 'Ночь', fn: function () { schedSet(ri, day, 'Ночь'); } },
+    { l: (cur === 'Выходной' ? '✓ ' : '') + 'Выходной', fn: function () { schedSet(ri, day, 'Выходной'); } },
+    { l: 'Стереть', fn: function () { schedSet(ri, day, ''); } }
   ]);
 }
 function ctxFor(t, x, y) {
   var p = t.getAttribute('data-ctx').split('|'), items = [], d = st.data;
   if (p[0] === 'cell' && d && d.can && d.can.edit) {
     var row = d.rows[+p[1]], day = +p[2], c = tCell(row, day - 1);
-    items.push({ l: '✏️ Поставить или изменить смену', fn: function () { openCell(+p[1], day); } });
-    if (c && c[0]) items.push({ l: '🗑 Убрать смену', danger: true, fn: function () { drPut('tabel', row.name, day, { hours: 0, shift: '' }); } });
-    if (tDirty(row, day - 1)) items.push({ l: '↩️ Вернуть как было', fn: function () { delete dr('tabel').ops[row.name + '|' + day]; render(); } });
+    items.push({ l: 'Поставить или изменить смену', fn: function () { openCell(+p[1], day); } });
+    if (c && c[0]) items.push({ l: 'Убрать смену', danger: true, fn: function () { drPut('tabel', row.name, day, { hours: 0, shift: '' }); } });
+    if (tDirty(row, day - 1)) items.push({ l: 'Вернуть как было', fn: function () { delete dr('tabel').ops[row.name + '|' + day]; render(); } });
   } else if (p[0] === 'sc' && d && d.can && d.can.edit) {
     var sr = +p[1], sd = +p[2];
-    items.push({ l: '☀️ День', fn: function () { schedSet(sr, sd, 'День'); } }, { l: '🌙 Ночь', fn: function () { schedSet(sr, sd, 'Ночь'); } }, { l: '🚫 Выходной', fn: function () { schedSet(sr, sd, 'Выходной'); } }, { l: '🧽 Стереть', fn: function () { schedSet(sr, sd, ''); } });
+    items.push({ l: 'День', fn: function () { schedSet(sr, sd, 'День'); } }, { l: 'Ночь', fn: function () { schedSet(sr, sd, 'Ночь'); } }, { l: 'Выходной', fn: function () { schedSet(sr, sd, 'Выходной'); } }, { l: 'Стереть', fn: function () { schedSet(sr, sd, ''); } });
   } else if (p[0] === 'semp' && d && d.can && d.can.edit) {
     var se = d.rows[+p[1]];
-    items.push({ l: '🧹 Очистить график на месяц', danger: true, fn: function () { se.cells.forEach(function (c, di) { if (sCell(se, di)) drPut('sched', se.name, di + 1, { shift: '' }); }); } });
+    items.push({ l: 'Очистить график на месяц', danger: true, fn: function () { se.cells.forEach(function (c, di) { if (sCell(se, di)) drPut('sched', se.name, di + 1, { shift: '' }); }); } });
   } else if (p[0] === 'emp' && d && d.rows) {
     var r = d.rows[+p[1]], hidL = (d.ui && d.ui.tabHidden) || [], isH = hidL.indexOf(nnm(r.name)) >= 0;
-    items.push({ l: '📅 Смены за месяц', fn: function () { showEmp(r.name); } });
-    if (isOwner()) items.push({ l: isH ? '👁 Вернуть в табель' : '🙈 Скрыть из табеля', fn: function () { var l = hidL.filter(function (x) { return x !== nnm(r.name); }); if (!isH) l.push(nnm(r.name)); d.ui.tabHidden = l; render(); saveUi({ tabHidden: l }); } });
-    if (d.can.edit) items.push({ l: '🧹 Убрать все смены за месяц', danger: true, fn: function () { confirmDo('Убрать все смены?', r.name + ': все смены за ' + MONTHS[st.month - 1].toLowerCase() + ' будут убраны из табеля.', 'Да, убрать', function () { return api('emp_clear', { name: r.name }).then(function () { load(); }); }); } });
-    if (d.can.people) items.push({ l: '🚪 Уволить', danger: true, fn: function () { fireEmp(r.name, r.role); } });
+    items.push({ l: 'Смены за месяц', fn: function () { showEmp(r.name); } });
+    if (isOwner()) items.push({ l: isH ? 'Вернуть в табель' : 'Скрыть из табеля', fn: function () { var l = hidL.filter(function (x) { return x !== nnm(r.name); }); if (!isH) l.push(nnm(r.name)); d.ui.tabHidden = l; render(); saveUi({ tabHidden: l }); } });
+    if (d.can.edit) items.push({ l: 'Убрать все смены за месяц', danger: true, fn: function () { confirmDo('Убрать все смены?', r.name + ': все смены за ' + MONTHS[st.month - 1].toLowerCase() + ' будут убраны из табеля.', 'Да, убрать', function () { return api('emp_clear', { name: r.name }).then(function () { load(); }); }); } });
+    if (d.can.people) items.push({ l: 'Уволить', danger: true, fn: function () { fireEmp(r.name, r.role); } });
   } else if (p[0] === 'role' && isOwner() && d && d.ui) {
     var role = p[1], ui = d.ui;
     var order = function () { var o = ui.roleOrder.slice(); d.rows.forEach(function (r) { if (o.indexOf(r.role) < 0) o.push(r.role); }); return o.sort(function (a, b) { var x = ui.roleOrder.indexOf(a), y = ui.roleOrder.indexOf(b); x = x < 0 ? 999 : x; y = y < 0 ? 999 : y; return x - y; }); };
     var move = function (n) { var o = order(), i = o.indexOf(role), j = i + n; if (j < 0 || j >= o.length) return; o.splice(j, 0, o.splice(i, 1)[0]); saveUi({ roleOrder: o }); };
     items.push({ l: '↑ Выше', fn: function () { move(-1); } }, { l: '↓ Ниже', fn: function () { move(1); } },
-      { l: '🙈 Скрыть блок', fn: function () { saveUi({ roleHidden: ui.roleHidden.concat([role]) }); } });
+      { l: 'Скрыть блок', fn: function () { saveUi({ roleHidden: ui.roleHidden.concat([role]) }); } });
   } else if (p[0] === 'stf' && d && d.items) {
     var it = d.items[+p[1]];
-    items.push({ l: '✏️ Изменить', fn: function () { openCfg(+p[1]); } });
+    items.push({ l: 'Изменить', fn: function () { openCfg(+p[1]); } });
     if (it.type === 'emp') {
       var fired = it.status === 'уволен';
-      items.push({ l: fired ? '↩️ Вернуть на работу' : '🚪 Уволить', danger: !fired, fn: function () { if (fired) unfireEmp(it.name); else fireEmp(it.name, it.role); } });
+      items.push({ l: fired ? 'Вернуть на работу' : 'Уволить', danger: !fired, fn: function () { if (fired) unfireEmp(it.name); else fireEmp(it.name, it.role); } });
     }
   }
   if (items.length) openCtx(x, y, items);
@@ -1232,7 +1291,7 @@ function showEmp(name, onlyDay) {
         var h = '<div class="pdhead">' + kvRow('Должность', esc(rn(d.role) || '—')) + kvRow('Часы', dd0 ? num(dd0.hours) + (dd0.shift ? ' · ' + esc(dd0.shift.toLowerCase()) : '') : '—') + (d.hidePay ? '' : kvRow('<b>Начислено за день</b>', '<b>' + rub(dd0 ? dd0.pay : 0) + '</b>')) + '</div>';
         if (di) h += '<div class="psec">' + onlyDay + ' ' + dow(d.year, d.month, onlyDay) + ' — как прошёл день</div><div class="pday">' +
           kvRow('Личные продажи', di.sales ? rub(di.sales) : '—') + kvRow('Из них наличные', di.sales ? rub(di.cash) + ' · <b style="color:' + okc(di.cashPct, 0.3, 0.2) + '">' + pc(di.cashPct) + '</b>' : '—') +
-          kvRow('Выручка заведения', di.fact ? rub(di.fact) : '—') + kvRow('План дня', di.plan ? rub(di.plan) + ' · <b style="color:' + okc(di.planPct, 1, 0.9) + '">' + pc(di.planPct) + '</b> · ' + (di.done ? '✅ выполнен' : '❌ не выполнен') : 'не задан') + '</div>';
+          kvRow('Выручка заведения', di.fact ? rub(di.fact) : '—') + kvRow('План дня', di.plan ? rub(di.plan) + ' · <b style="color:' + okc(di.planPct, 1, 0.9) + '">' + pc(di.planPct) + '</b> · ' + (di.done ? 'выполнен' : 'не выполнен') : 'не задан') + '</div>';
         if (dd0 && !d.hidePay) { var ls = String(dd0.note || '').split('\n').filter(function (l) { return l && !/^Итого:/.test(l); }); if (ls.length) h += '<div class="psec">Из чего сложилось</div><div class="pday"><div class="pdl">' + ls.map(function (l) { var k2 = l.lastIndexOf(' = '), c2 = l.indexOf(': '); if (k2 > 0 && l.length - k2 < 24) return '<div><span>' + esc(l.slice(0, k2)) + '</span><b>' + esc(l.slice(k2 + 3)) + '</b></div>'; if (c2 > 0 && l.length - c2 < 24) return '<div><span>' + esc(l.slice(0, c2)) + '</span><b>' + esc(l.slice(c2 + 2)) + '</b></div>'; return '<div><span>' + esc(l) + '</span></div>'; }).join('') + '</div></div>'; }
         if (!dd0) h += '<div class="empty">В этот день смены нет</div>';
         return h;
@@ -1242,7 +1301,7 @@ function showEmp(name, onlyDay) {
       if (bar) {
         h += '<div class="psec">Из iiko за месяц</div><div class="pday">' + kvRow('Личные продажи', rub(bar.sales)) + kvRow('Из них Н/Ф наличные', rub(bar.cash) + (bar.sales ? ' · ' + pc(bar.cash / bar.sales) : '')) + (bar.kitPct ? kvRow('Кухня 12–18 (личные)', rub(bar.kit) + ' → ' + pc(bar.kitPct) + ' = ' + rub(bar.kit * bar.kitPct)) : '') + (bar.dayPct ? kvRow('Дневные 12–18 без бара (личные)', rub(bar.day) + ' → ' + pc(bar.dayPct) + ' = ' + rub(bar.day * bar.dayPct)) : '') + kvRow('ТО склада Бар (всё заведение)', rub(x.barTO)) + '</div>';
       }
-      if (x.stores && x.stores.err) h += '<div class="msg" style="margin-top:8px">⚠️ Склады из iiko не выгрузились: ' + esc(x.stores.err) + '</div>';
+      if (x.stores && x.stores.err) h += '<div class="msg" style="margin-top:8px">Склады из iiko не выгрузились: ' + esc(x.stores.err) + '</div>';
       else if ((bar || mk) && !x.barTO) h += '<div class="msg" style="margin-top:8px">ТО склада Бар за месяц пока 0 — нажмите «План» → «Обновить из iiko».</div>';
       if (rt) {
         h += '<div class="psec">Рейтинг на геосервисах <span class="mut" style="font-weight:400">(Яндекс Карты, 2ГИС) — по итогам месяца</span></div><div class="pday"><div class="g2"><div>' + inp('rt_val', 'Рейтинг за месяц', rt.value || '', 'например 4,8') + '</div></div>' +
@@ -1267,7 +1326,7 @@ function showEmp(name, onlyDay) {
           (has('bc') ? kvRow('Себестоимость склада Бар', io.cost !== undefined ? rub(io.cost) + (io.sales ? ' · BC ' + pc(io.cost / io.sales) : '') : '—') : '') +
           (has('spoil') ? kvRow('Порча (склад Бар)', io.spoil !== undefined ? rub(io.spoil) : '—') : '') +
           (has('short') ? kvRow('Недостача (склад Бар)', io.short !== undefined ? rub(io.short) : '—') : '');
-        if (io.err) h += '<div class="msg" style="margin:8px 0">⚠️ Порча / недостача / себестоимость из iiko: ' + esc(io.err) + '</div>';
+        if (io.err) h += '<div class="msg" style="margin:8px 0">Порча / недостача / себестоимость из iiko: ' + esc(io.err) + '</div>';
         else if (!mk.iiko) h += '<div class="mut" style="font-size:13px;margin:6px 0">Порча, недостача и себестоимость подтянутся после «Обновить из iiko».</div>';
         h += '<div class="pdl">' + mk.items.map(function (it) { return '<div><span><b style="color:var(--fg)">' + esc(it.title) + ' ' + esc(it.value) + '</b> — ' + esc(it.detail) + (it.amnesty ? ' · амнистия ОД: снято ' + rub(it.amnesty) : '') + '</span>' + money(it.amount) + '</div>'; }).join('') + '<div><span><b style="color:var(--fg)">Итого KPI</b></span>' + money(mk.total) + '</div></div>';
         h += '<div class="psub">Амнистия ОД — снять вычет:</div><div class="chips">' + mk.has.map(function (k) { return '<label class="chk1 sm"><input type="checkbox" data-amn="' + k + '"' + (am[k] ? ' checked' : '') + (ed ? '' : ' disabled') + '>' + ({ bitrix: 'Битрикс', lc: 'LC', illiq: 'Неликвид', spoil: 'Порча', short: 'Недостача', bc: 'BC', fc: 'FC', loss: 'Потери' })[k] + '</label>'; }).join('') + '</div></div>';
@@ -1291,19 +1350,20 @@ function showEmp(name, onlyDay) {
       if (au && au.has) { body.audits = { fin: g('au_fin'), os: g('au_os'), video: g('au_video') }; body.auditAmnesty = !!(document.getElementById('au_amn') || {}).checked; }
       if (kp) { var sl = {}; [].forEach.call(document.querySelectorAll('[data-kp]'), function (e) { if (e.checked) sl[kp.items[+e.getAttribute('data-kp')].label] = 1; }); body.empOne = { key: kp.key, sel: sl }; }
       if (mk) { var a = {}; [].forEach.call(document.querySelectorAll('[data-amn]'), function (e) { if (e.checked) a[e.getAttribute('data-amn')] = true; }); body.mk = { key: mk.key, bitrix: g('mk_bitrix'), illiq: g('mk_illiq'), amn: a }; }
-      return api('kpi_save', body).then(function () { cache = {}; payFreshSoon(true, function () { if (st.m && st.m.title === name) showEmp(name, onlyDay); }); setTimeout(function () { showEmp(name, onlyDay); toast('✓ Сохранено — суммы пересчитываются, окно обновится само'); }, 0); return 'stay'; });
+      return api('kpi_save', body).then(function () { cache = {}; payFreshSoon(true, function () { if (st.m && st.m.title === name) showEmp(name, onlyDay); }); setTimeout(function () { showEmp(name, onlyDay); }, 0); return 'stay'; });
     } }, { label: 'Закрыть', sec: true }];
     render();
   }).catch(function (e) { if (st.m) { st.m.note = e.message; render(); } });
 }
 function confirmDo(title, note, label, fn) {
+  if (st.holdOk) { st.holdOk = false; var r; try { r = fn(); } catch (e) { r = Promise.reject(e); } st.holdP = Promise.resolve(r).then(function () {}); return; } // зажали «Удалить» — без вопросов
   openModal({ title: title, note: note, busyText: 'Выполняю…', closeAll: true, actions: [{ label: label, run: fn }, { label: 'Отмена', sec: true }] });
 }
 function openCtx(x, y, items) { st.ctx = { x: x, y: y, items: items }; render(); }
 function ctxHtml() {
   if (!st.ctx) return '';
   var c = st.ctx, left = Math.max(8, Math.min(c.x || 0, window.innerWidth - 250)), top = Math.max(8, Math.min(c.y || 0, window.innerHeight - c.items.length * 46 - 24));
-  return '<div class="ctxbg" data-a="ctxclose"></div><div class="ctx" style="left:' + left + 'px;top:' + top + 'px">' + c.items.map(function (it, i) { return '<button data-cx="' + i + '" class="' + (it.danger ? 'dg' : '') + '">' + esc(it.l) + '</button>'; }).join('') + '</div>';
+  return '<div class="ctxbg" data-a="ctxclose"></div><div class="ctx" style="left:' + left + 'px;top:' + top + 'px">' + c.items.map(function (it, i) { return it.danger && /убрать|очистить|удалить|стереть/i.test(it.l) ? '<button class="dg hold" data-hold="cx|' + i + '">' + holdInner(it.l) + '</button>' : '<button data-cx="' + i + '" class="' + (it.danger ? 'dg' : '') + '">' + esc(it.l) + '</button>'; }).join('') + '</div>';
 }
 function pad2(n) { return ('0' + n).slice(-2); }
 function openCell(ri, day) {
@@ -1338,7 +1398,7 @@ function openCell(ri, day) {
   openModal({
     title: row.name + ', ' + day + ' ' + MGEN[st.month - 1], sub: rn(row.role) + ' · ' + dept(row.role), x: true, cellDate: date, fields: fields, actions: acts,
     html: function () {
-      var h = ih ? '<div class="pday cpi"><div class="pdt"><span>🕒 По iiko: <b>' + String(ih).replace('.', ',') + ' ч</b> <span class="mut">' + esc(ia.s[day - 1] || '') + '</span></span>' + (cn.edit ? '<button type="button" class="btn alt inline" data-a="atttake" style="padding:6px 10px">Взять</button>' : '') + '</div></div>' : '';
+      var h = ih ? '<div class="pday cpi"><div class="pdt"><span>По iiko: <b>' + String(ih).replace('.', ',') + ' ч</b> <span class="mut">' + esc(ia.s[day - 1] || '') + '</span></span>' + (cn.edit ? '<button type="button" class="btn alt inline" data-a="atttake" style="padding:6px 10px">Взять</button>' : '') + '</div></div>' : '';
       if (!canPay) return h + (c && c[2] && day <= ld && cn.money ? '<div class="cpay"><span>Заработано за смену</span><b>' + rub(c[2]) + '</b></div>' : '');
       h += '<div class="cpay"><span>Заработано за смену' + (pi.manual ? ' — вписано вручную' : '') + '</span><b>' + (pi.pay ? rub(pi.pay) : (pi.loading ? '…' : '—')) + '</b></div>';
       var lines = String(pi.note || '').split('\n').filter(function (l) { return l && !/^Итого:/.test(l) && !/^Ручной/.test(l); });
@@ -1395,7 +1455,7 @@ function drBar(kind) {
   var n = drN(kind); if (!n) return '';
   var w = n % 10 === 1 && n % 100 !== 11 ? 'изменение' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'изменения' : 'изменений');
   return '<div class="dbar"><span><b>Не сохранено: ' + n + ' ' + w + '</b>' + (kind === 'sched' ? '<label class="dnt"><input type="checkbox" id="drnotify"' + (st.drNotify ? ' checked' : '') + '> сообщить сотрудникам</label>' : '') + '</span>' +
-    '<button class="btn alt inline" data-a="drundo_' + kind + '">Отменить</button><button class="btn inline" data-a="drsave_' + kind + '">💾 Сохранить</button>' + '</div>';
+    '<button class="btn alt inline hold" data-hold="drundo_' + kind + '">' + holdInner('Отменить') + '</button><button class="btn inline" data-a="drsave_' + kind + '">Сохранить</button>' + '</div>';
 }
 function drSave(kind) {
   var d = st.dr && st.dr[kind]; if (!d || !Object.keys(d.ops).length) return Promise.resolve();
@@ -1443,7 +1503,7 @@ function drSave(kind) {
 function drAsk(go) {
   var nt = drN('tabel'), ns = drN('sched');
   openModal({ title: 'Изменения не сохранены', note: (nt ? 'Табель: ' + nt + '. ' : '') + (ns ? 'График: ' + ns + '.' : '') + '\nСохранить перед тем, как уйти?',
-    actions: [{ label: '💾 Сохранить и перейти', run: function () { drSave('tabel'); drSave('sched'); setTimeout(go, 0); } },
+    actions: [{ label: 'Сохранить и перейти', run: function () { drSave('tabel'); drSave('sched'); setTimeout(go, 0); } },
       { label: 'Не сохранять', sec: true, danger: true, run: function () { drClear(); setTimeout(go, 0); } }, { label: 'Остаться', sec: true }] });
 }
 // Нужно людей в смену: ключ — должность из «Офферов», в графике должность бывает маленькими буквами.
@@ -1461,7 +1521,7 @@ function openSchedDay(day) {
   });
   if (!all) h = '<div class="empty">В графике на этот день никого нет.</div>';
   var acts = [];
-  if (isOwner() && d.pcal) acts.push({ label: red ? 'Снять отметку «выходной»' : '🎉 Отметить день как выходной', run: function () { dayRed(day); } });
+  if (isOwner() && d.pcal) acts.push({ label: red ? 'Снять отметку «выходной»' : 'Отметить день как выходной', run: function () { dayRed(day); } });
   acts.push({ label: 'Закрыть', sec: true });
   openModal({ title: day + ' ' + MONTHS_GEN[d.month - 1] + ', ' + DOW[w] + (holi ? ' · ' + holi : red ? ' · выходной' : ''), note: isOwner() && d.pcal ? 'Выходные (пятница, суббота, праздники) — в плане выручки такие дни больше в ' + String((d.pcal.k || 2)).replace('.', ',') + ' раза.' : '', html: '<div style="margin-bottom:6px">' + h + '</div>', actions: acts });
 }
@@ -1481,18 +1541,18 @@ function openAttCfg() {
       { id: 'early', label: 'Закрыл раньше :мин → конец с начала часа', type: 'number', value: c.early != null ? c.early : 45, half: true },
       { id: 'night', label: 'Смена ночная, если открыта с (час)', type: 'number', value: c.night != null ? c.night : 17, half: true }],
     busyText: 'Сохраняю…',
-    actions: [{ label: '💾 Сохранить', run: function (v) { return api('att_cfg_save', v).then(function (r) { if (st.data) st.data.attCfg = r; cache = {}; toast('✓ Правила сохранены'); }); } }] });
+    actions: [{ label: 'Сохранить', run: function (v) { return api('att_cfg_save', v).then(function (r) { if (st.data) st.data.attCfg = r; cache = {}; }); } }] });
 }
 function attTools(d) {
   var a = st.att && st.att.key === drKey() ? st.att : null;
   if (!(isOwner() || (d.can || {}).edit)) return '';
-  var cfgBtn = isOwner() ? '<button class="btn alt inline sm ibx" data-a="attcfg" title="Правила явок">⚙️<span class="ibl">Правила явок</span></button>' : '';
-  if (!a || !a.on) return '<div class="tools" style="margin:0 0 10px"><button class="btn alt inline sm ibx" data-a="atton" title="Явки iiko">🕒<span class="ibl">Явки iiko</span></button>' + cfgBtn + '</div>';
+  var cfgBtn = isOwner() ? '<button class="btn alt inline sm ibx" data-a="attcfg" title="Правила явок">' + ico('sliders') + '<span class="ibl">Правила явок</span></button>' : '';
+  if (!a || !a.on) return '<div class="tools" style="margin:0 0 10px"><button class="btn alt inline sm ibx" data-a="atton" title="Явки iiko">' + ico('clock') + '<span class="ibl">Явки iiko</span></button>' + cfgBtn + '</div>';
   if (a.loading) return '<div class="tools" style="margin:0 0 10px"><span class="mut">Загружаю явки из iiko…</span></div>';
   if (a.err) return '<div class="msg" style="margin:0 0 10px">Явки из iiko не загрузились: ' + esc(a.err) + ' <button type="button" class="lnk" data-a="atton">повторить</button> · <button type="button" class="lnk" data-a="attoff">скрыть</button></div>';
   var x = a.data || {}, n = 0, miss = 0, ld = d.lastDay == null ? d.days : d.lastDay;
   d.rows.forEach(function (r) { var ia = (x.people || {})[r.name]; if (!ia) return; ia.h.forEach(function (h, di) { if (!h) return; n++; var c = tCell(r, di); if (!(c && c[0] > 0) && di + 1 <= ld) miss++; }); });
-  return '<div class="atb"><div><b>🕒 Часы по iiko</b> <span class="mut">— серое число в ячейке; зелёное — совпадает с табелем</span><br><span class="mut" style="font-size:13px">Явок за месяц: ' + n + (miss ? ' · без часов в табеле: <b>' + miss + '</b>' : '') + (x.unknown && x.unknown.length ? ' · в iiko есть, в табеле не нашёл: ' + esc(x.unknown.join(', ')) : '') + '</span></div>' +
+  return '<div class="atb"><div><b>Часы по iiko</b> <span class="mut">— серое число в ячейке; зелёное — совпадает с табелем</span><br><span class="mut" style="font-size:13px">Явок за месяц: ' + n + (miss ? ' · без часов в табеле: <b>' + miss + '</b>' : '') + (x.unknown && x.unknown.length ? ' · в iiko есть, в табеле не нашёл: ' + esc(x.unknown.join(', ')) : '') + '</span></div>' +
     '<div class="tools" style="margin:0">' + (miss && (d.can || {}).edit ? '<button class="btn inline sm" data-a="attfill">Перенести в пустые (' + miss + ')</button>' : '') + cfgBtn + '<button class="btn alt inline sm" data-a="attoff">Скрыть</button></div></div>';
 }
 function attFill() {
@@ -1508,17 +1568,17 @@ function attFill() {
     });
   });
   render();
-  info('Перенесено в черновик: ' + n, 'Часы из iiko стоят в табеле с пунктирной рамкой. Округление по «⚙️ Правилам явок»: опоздал больше чем на 15 мин — начало со следующего часа, иначе с начала часа; закрыл смену в :45 и позже — до следующего часа, раньше — до начала часа. Проверьте и нажмите «💾 Сохранить» внизу.');
+  info('Перенесено в черновик: ' + n, 'Часы из iiko стоят в табеле с пунктирной рамкой. Округление по «Правилам явок»: опоздал больше чем на 15 мин — начало со следующего часа, иначе с начала часа; закрыл смену в :45 и позже — до следующего часа, раньше — до начала часа. Проверьте и нажмите «Сохранить» внизу.');
 }
 function offParams() {
   if (!st.offP) { st.offP = { loading: true }; api('settings').then(function (r) { st.offP = { items: r.items || [] }; render(); }).catch(function (e) { st.offP = { err: e.message }; render(); }); }
   if (isOwner() && !st.offA) { st.offA = { loading: true }; api('acc_list').then(function (r) { st.offA = { d: r }; render(); }).catch(function (e) { st.offA = { err: e.message }; render(); }); }
   var P = st.offP, A = st.offA || {}, out = '';
-  if (A.d) out += '<details class="fd" style="margin-top:12px"><summary>🔑 Права по должностям и логины</summary><div class="fdb">' + viewRolePerms(A.d) + '<div class="tools" style="margin-top:10px"><button class="btn alt inline" data-more="logins">Все логины</button></div></div></details>';
+  if (A.d) out += '<details class="fd" style="margin-top:12px"><summary>Права по должностям и логины</summary><div class="fdb">' + viewRolePerms(A.d) + '<div class="tools" style="margin-top:10px"><button class="btn alt inline" data-more="logins">Все логины</button></div></div></details>';
   if (P.err) out += '<div class="msg" style="margin-top:8px">Общие параметры не загрузились: ' + esc(P.err) + '</div>';
   else if (P.items) {
     var rows = P.items.map(function (it, i) { return it.type === 'param' && typeof it.row === 'number' ? '<div class="kv" data-opar="' + i + '" style="cursor:pointer"><span>' + esc(it.a) + '</span><b>' + esc(it.b) + ' ›</b></div>' : ''; }).join('');
-    if (rows) out += '<details class="fd" style="margin-top:12px"><summary>⚙️ Общие параметры</summary><div class="fdb">' + rows + '</div></details>';
+    if (rows) out += '<details class="fd" style="margin-top:12px"><summary>Общие параметры</summary><div class="fdb">' + rows + '</div></details>';
   }
   return out;
 }
@@ -1562,7 +1622,7 @@ function openRevDetail(k) {
     if (k !== 'pct' && k !== 'check') rows.push(kvRow('<b>Итого</b>', rub(tot)));
   }
   var cc = d.checkCfg || {}, how = k === 'check' ? '<div class="mut" style="font-size:12px;margin:8px 0 0">Средний чек = выручка ÷ (гости за столами + гости бара). ' + (cc.barTable ? 'Гости бара — гости за столом ' + esc(cc.barTable) + ' ÷ ' + String(cc.divisor || 2).replace('.', ',') + '.' : 'Гости бара — гости за столами ÷ ' + String(cc.divisor || 2).replace('.', ',') + ' (стол бара не задан).') + '</div>' : '';
-  if (k === 'check' && isOwner()) how += '<div style="text-align:right;margin-top:10px"><button type="button" class="lnk" data-a="checkcfg">⚙️ настройки</button></div>';
+  if (k === 'check' && isOwner()) how += '<div style="text-align:right;margin-top:10px"><button type="button" class="lnk" data-a="checkcfg">настройки</button></div>';
   openModal({ title: names[k] + ' · ' + MONTHS[st.month - 1].toLowerCase(), html: '<div style="margin-bottom:6px">' + (rows.length ? rows.join('') : '<div class="empty">Пока нет данных</div>') + how + '</div>', actions: [{ label: 'Закрыть', sec: true }] });
 }
 // Настройка среднего чека (только владелец): стол бара и на сколько делить его гостей.
@@ -1582,7 +1642,7 @@ function openCheckCfg() {
 }
 function viewRev(d) {
   if (d.missing && monthCanMake()) return monthAuto();
-  if (d.missing) return '<div class="empty">Нет листа «Информация» за этот месяц.<br>Он появится сам, или нажмите «📥 Весь месяц из iiko» в Настройках.</div>';
+  if (d.missing) return '<div class="empty">Нет листа «Информация» за этот месяц.<br>Он появится сам, или нажмите «Весь месяц из iiko» в Настройках.</div>';
   var t = d.totals, ptd = planToDate(d);
   var NOCLICK = ['fact', 'pct', 'bar']; // эти карточки — просто цифры, без окна
   var ck = function (k, l, v, s, c) { return NOCLICK.indexOf(k) >= 0 ? '<div>' + card(l, v, s, c) + '</div>' : '<div data-rd="' + k + '" style="cursor:pointer">' + card(l, v, s, c) + '</div>'; };
@@ -1688,7 +1748,7 @@ function openPlanMonth() {
       var P = st.pm, hasPast = false;
       for (var q = 0; q < d.days; q++) if (pmPast(d, q)) { hasPast = true; break; }
       var g = '<div class="pmtop"><label class="pmg"><span class="f">План на месяц, ₽</span><input id="pmgoal" type="text" inputmode="numeric" value="' + esc(pmNum(P.goal) ? num(pmNum(P.goal)) : '') + '" placeholder="10 500 000"></label>' +
-        '<button type="button" class="btn" data-a="pmsplit">⚖️ Раскидать по дням</button><button type="button" class="btn alt" data-a="pmfill">Заполнить пустые</button><button type="button" class="btn alt" data-a="pmclear" style="color:var(--red)">Стереть всё</button></div>' +
+        '<button type="button" class="btn" data-a="pmsplit">Раскидать по дням</button><button type="button" class="btn alt" data-a="pmfill">Заполнить пустые</button><button type="button" class="btn alt" data-a="pmclear" style="color:var(--red)">Стереть всё</button></div>' +
         (hasPast ? '<label class="lgr" style="margin:2px 0 8px;font-size:14px"><input type="checkbox" id="pmkeep"' + (P.keepPast ? ' checked' : '') + '> Не трогать прошедшие дни</label>' : '');
       g += '<div class="pmwk">' + weeksOf(d.days).map(function (days) {
         return '<div class="pmwb"><div class="pmwh">' + days[0] + (days.length > 1 ? '–' + days[days.length - 1] : '') + ' ' + MGEN[d.month - 1] + '</div>' + days.map(function (dd) {
@@ -1702,7 +1762,7 @@ function openPlanMonth() {
       g += '<div class="pmbot"><div class="mut" style="font-size:12px;line-height:1.5;flex:1">' + (hs.length ? hs.join(' · ') + '<br>' : '') + '«вых» — выходной: при «Раскидать» план дня больше в ' + esc(P.k || '2') + ' раза.</div><div id="pmfoot" class="pmfoot">' + pmFoot() + '</div></div>';
       return g;
     },
-    actions: [{ label: 'Сохранить план', run: function () { pmRead(); return api('plan_month', { values: st.pmv.map(function (x) { return String(pmNum(x) || ''); }), ov: st.pm.ov, cfg: { k: st.pm.k } }).then(function (r) { st.data = r; cache = {}; setTimeout(function () { toast('✓ План сохранён'); }, 0); }); } }] });
+    actions: [{ label: 'Сохранить план', run: function () { pmRead(); return api('plan_month', { values: st.pmv.map(function (x) { return String(pmNum(x) || ''); }), ov: st.pm.ov, cfg: { k: st.pm.k } }).then(function (r) { st.data = r; cache = {}; }); } }] });
 }
 function pmRead() { for (var i = 1; i <= st.pmv.length; i++) { var e = document.getElementById('pm' + i); if (e) st.pmv[i - 1] = e.value.trim(); } if (st.pm) { var g = document.getElementById('pmgoal'), kp = document.getElementById('pmkeep'); if (g) st.pm.goal = g.value.trim(); if (kp) st.pm.keepPast = kp.checked; } }
 function openWeekdays() {
@@ -1721,7 +1781,7 @@ function viewPayAll(d) {
   var p = d.pay || { rows: [], total: 0, hours: 0, byRole: [] }, h = '', io = d.iiko || {};
   if (p.err) h += '<div class="msg" style="margin-bottom:10px">Пересчёт не прошёл: ' + esc(p.err) + '</div>';
   var paid = p.rows.filter(function (r) { return r.total || r.hours; });
-  h += '<div class="grid cards">' + card('Начислено', rub(p.total), paid.length + ' из ' + p.rows.length + ' чел.', '#3BB273') + card('Выручка', rub(io.fact || p.fact || 0), (io.barTO || io.kitTO || io.svcTO ? 'Бар ' + rub(io.barTO || 0) + ' · Кухня ' + rub(io.kitTO || 0) + ' · Услуги ' + rub(io.svcTO || 0) : 'по складам — нет данных'), '#5B6CFF') + ((isOwner() || can('money')) ? '<div data-a="paytab_fot" style="cursor:pointer" title="Открыть ФОТ">' + card('ФОТ от выручки', fotToDate(p).rv ? pc(fotToDate(p).fot / fotToDate(p).rv) : '—', (fotToDate(p).part ? fotSub(fotToDate(p)) + ' · ' : '') + '📊 подробнее ›', '#FF8A3D') + '</div>' : card('ФОТ от выручки', p.fact ? pc(p.total / p.fact) : '—', '', '#FF8A3D')) + '</div>';
+  h += '<div class="grid cards">' + card('Начислено', rub(p.total), paid.length + ' из ' + p.rows.length + ' чел.', '#3BB273') + card('Выручка', rub(io.fact || p.fact || 0), (io.barTO || io.kitTO || io.svcTO ? 'Бар ' + rub(io.barTO || 0) + ' · Кухня ' + rub(io.kitTO || 0) + ' · Услуги ' + rub(io.svcTO || 0) : 'по складам — нет данных'), '#5B6CFF') + ((isOwner() || can('money')) ? '<div data-a="paytab_fot" style="cursor:pointer" title="Открыть ФОТ">' + card('ФОТ от выручки', fotToDate(p).rv ? pc(fotToDate(p).fot / fotToDate(p).rv) : '—', (fotToDate(p).part ? fotSub(fotToDate(p)) + ' · ' : '') + 'подробнее ›', '#FF8A3D') + '</div>' : card('ФОТ от выручки', p.fact ? pc(p.total / p.fact) : '—', '', '#FF8A3D')) + '</div>';
   var when = io.at ? new Date(io.at) : null;
   h += '<div class="tools" style="justify-content:flex-end;margin-top:8px">' + iikoBtn(when, io.err) + '</div>';
   if (!p.rows.length) return h + '<div class="empty">Сотрудников пока нет.<br>Добавьте их: Настройки → Сотрудники → «+ Сотрудник».</div>';
@@ -1792,7 +1852,7 @@ function viewPayDays(d) {
   return any ? h : '<div class="empty">Начислений пока нет.<br>Поставьте часы в табеле — зарплата посчитается сама.</div>';
 }
 function peopleTabs(cur) {
-  var t = [['cfg', 'Действующие сотрудники'], ['arch', '🗄 Архив']];
+  var t = [['cfg', 'Действующие сотрудники'], ['arch', 'Архив']];
   return '<div class="seg2" style="margin-bottom:12px">' + t.map(function (x) { return '<button data-a="ptab_' + x[0] + '" class="' + (cur === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
 }
 // Общие параметры (старый лист «Настройки») — теперь в «Офферах», не в «Сотрудниках».
@@ -1823,7 +1883,7 @@ function openFotRole(role) {
   openModal({ title: (isD ? role : rn(role)) + ' · ' + MONTHS[st.month - 1].toLowerCase(), html: '<div style="margin-bottom:6px">' + rows.join('') + '</div>', actions: [{ label: 'Закрыть', sec: true }] });
 }
 function viewFot(d) {
-  var avg = d.hours ? d.total / d.hours : 0, tabs0 = '<div class="tools" style="margin-bottom:12px">' + (st.tab === 'pay' ? '<button class="btn alt inline" data-a="paytab_wait">← Начисления</button>' : '') + '<button class="btn alt inline" data-a="fotpdf">📄 PDF-отчёт по ФОТ</button></div>';
+  var avg = d.hours ? d.total / d.hours : 0, tabs0 = '<div class="tools" style="margin-bottom:12px">' + (st.tab === 'pay' ? '<button class="btn alt inline" data-a="paytab_wait">← Начисления</button>' : '') + '<button class="btn alt inline" data-a="fotpdf">PDF-отчёт по ФОТ</button></div>';
   var pdfBtn = '';
   var h = tabs0 + '<div class="grid cards">' + card('ФОТ за месяц', rub(d.total), '', '#FF8A3D') + card('% от выручки', d.fact ? pc(d.pct) : '—', d.fact ? (d.td && d.td.part ? fotSub(d.td) + ' · выручка ' + rub(d.td.rev) : 'выручка ' + rub(d.fact)) : 'нет выручки', d.pct > 0.3 ? '#E5484D' : '#3BB273') + card('Часы', num(d.hours), '', '#5B6CFF') + '</div>';
   var _f = '<div class="chart"><div class="t">ФОТ по дням</div>' + chartBars(d.daily, { color: '#FF8A3D' }) + '</div>';
@@ -1851,7 +1911,7 @@ function openFotPdf() {
     actions: [{ label: 'Сегодня', run: function () { return fotPdf(t, t); } },
       { label: 'Текущий месяц', run: function () { return fotPdf(t.substr(0, 8) + '01', t); } },
       { label: 'Прошедший месяц', run: function () { return fotPdf(pm + '-01', pmEnd); } },
-      { label: '📅 Свой период', sec: true, run: function () { openCal({ mode: 'range', noPre: true, onPick: function (r) { fotPdf(r.from, r.to); } }); return 'stay'; } }] });
+      { label: 'Свой период', sec: true, run: function () { openCal({ mode: 'range', noPre: true, onPick: function (r) { fotPdf(r.from, r.to); } }); return 'stay'; } }] });
 }
 function fotPdf(from, to) {
   openModal({ title: 'Готовлю PDF…', busy: true });
@@ -1869,34 +1929,34 @@ function kpiSave() {
   var k = st.kpi, emp = {}, g = function (id) { var e = document.getElementById(id); return e ? e.value : undefined; };
   k.people.forEach(function (p) { var o = {}; p.items.forEach(function (it, j) { if (it.qty) o[it.label] = it.qty; }); if (Object.keys(o).length) emp[p.key] = o; });
   var body = { emp: emp }; if (k.hasRating) body.rating = g('kpi_rating'); if (k.hasAudit) body.audit = g('kpi_audit');
-  openModal({ title: 'Сохраняю и пересчитываю…', busy: true });
-  api('kpi_save', body).then(function (r) { r.key = kpiKey(); st.kpi = r; cache = {}; st.m = null; toast('✓ Сохранено — зарплата пересчитается за минуту'); payFreshSoon(true); })
+  st.m = null; render();
+  api('kpi_save', body).then(function (r) { r.key = kpiKey(); st.kpi = r; cache = {}; st.m = null; render(); payFreshSoon(true); })
     .catch(function (e) { st.m = null; info('Не получилось', e.message); });
 }
 function openRating() {
   openModal({ title: 'Загружаю…', busy: true });
   api('rating_get').then(function (r) {
-    openModal({ title: '⭐ Рейтинг за ' + MONTHS[st.month - 1].toLowerCase() + ' ' + st.year, note: 'Средний рейтинг на Яндекс Картах, 2ГИС и т.д. по итогам месяца. Премия по офферу «за смену» (например, Менеджер_ПЯТ): выше 4,9 и от 4,7 до 4,9 — суммы берутся из «Настроек». Начисляется к последней отработанной смене месяца. Сотрудникам на испытательном не начисляется. Пусто — без премии.',
+    openModal({ title: 'Рейтинг за ' + MONTHS[st.month - 1].toLowerCase() + ' ' + st.year, note: 'Средний рейтинг на Яндекс Картах, 2ГИС и т.д. по итогам месяца. Премия по офферу «за смену» (например, Менеджер_ПЯТ): выше 4,9 и от 4,7 до 4,9 — суммы берутся из «Настроек». Начисляется к последней отработанной смене месяца. Сотрудникам на испытательном не начисляется. Пусто — без премии.',
       fields: [{ id: 'rating', label: 'Рейтинг (например 4,8)', type: 'text', value: r.rating ? String(r.rating).replace('.', ',') : '' }],
-      actions: [{ label: 'Сохранить и пересчитать ЗП', run: function (v) { return api('rating_set', { rating: v.rating }).then(function (x) { info('Готово', 'Рейтинг ' + (x.rating ? String(x.rating).replace('.', ',') : 'убран') + '.' + (x.recalc === 'ok' ? ' Зарплата за месяц пересчитана.' : ' Пересчёт не прошёл: ' + x.recalc + '. Нажмите «📥 Весь месяц из iiko» в Настройках.')); cache = {}; return 'stay'; }); } }, { label: 'Отмена', sec: true }] });
+      actions: [{ label: 'Сохранить и пересчитать ЗП', run: function (v) { return api('rating_set', { rating: v.rating }).then(function (x) { info('Готово', 'Рейтинг ' + (x.rating ? String(x.rating).replace('.', ',') : 'убран') + '.' + (x.recalc === 'ok' ? ' Зарплата за месяц пересчитана.' : ' Пересчёт не прошёл: ' + x.recalc + '. Нажмите «Весь месяц из iiko» в Настройках.')); cache = {}; return 'stay'; }); } }, { label: 'Отмена', sec: true }] });
   }).catch(function (e) { st.m = null; info('Не получилось', e.message); });
 }
 
 // ───── Настройки ─────
 function viewMenu() {
   var groups = [
-    ['Люди', [['cfg', '👥', 'Сотрудники', 'Карточки, логин человека, увольнение и архив'], ['offers', '📋', 'Офферы', 'Должности, условия оплаты, права по должностям']]],
-    ['Подключения', [['ptypes', '💳', 'Типы оплат', 'Какие оплаты из iiko идут в выручку и что из них — наличные, безнал, бар'], ['look', '🎨', 'Дизайн', 'Цвета, названия разделов и должностей, порядок вкладок']]]
+    ['Люди', [['cfg', 'users', 'Сотрудники', 'Карточки, логин человека, увольнение и архив'], ['offers', 'doc', 'Офферы', 'Должности, условия оплаты, права по должностям']]],
+    ['Подключения', [['ptypes', 'card', 'Типы оплат', 'Какие оплаты из iiko идут в выручку и что из них — наличные, безнал, бар'], ['look', 'palette', 'Дизайн', 'Цвета, названия разделов и должностей, порядок вкладок']]]
   ];
   var verOk = st.me.ver === APP_VER;
-  return '<div class="verb' + (verOk ? '' : ' bad') + '" title="Версия приложения ' + APP_VER + ' · сервера ' + esc(st.me.ver || 'старая') + '"><i></i>' + '' + '</div>' + ((isOwner() || can('update')) ? '<button class="updb" data-more="updfull" title="Заново выгрузить из iiko все дни открытого месяца. ' + esc(updSub()) + '"><span>📥</span><b>Весь месяц из iiko</b><span class="mut">' + esc(MONTHS[st.month - 1].toLowerCase() + ' ' + st.year) + '</span></button>' : '') + groups.map(function (g) {
-    return '<div class="sec">' + g[0] + '</div><div class="list">' + g[1].map(function (x) { return '<button class="row" data-more="' + x[0] + '"><span style="font-size:24px">' + x[1] + '</span><span><b>' + x[2] + '</b><br><span class="mut">' + x[3] + '</span></span></button>'; }).join('') + '</div>';
-  }).join('') + '<div class="sec" style="margin-top:18px">Тема — только у вас</div><div class="chips">' + THEME_MODES.map(function (m) { return '<button data-a="mymode" data-m="' + m + '" class="' + (themeMode() === m ? 'on' : '') + '">' + THEME_ICON[m] + ' ' + THEME_NAME[m] + '</button>'; }).join('') + '</div>' +
-    '<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">' + (noTour() ? '' : '<button class="btn alt inline" style="padding:7px 12px;font-size:13px" data-more="tour">📘 Обучение</button>') + '<button class="btn alt inline" style="padding:7px 12px;font-size:13px" data-a="logout">🚪 Выйти</button></div>'
+  return '<div class="verb' + (verOk ? '' : ' bad') + '" title="Версия приложения ' + APP_VER + ' · сервера ' + esc(st.me.ver || 'старая') + '"><i></i>' + '' + '</div>' + ((isOwner() || can('update')) ? '<button class="updb" data-more="updfull" title="Заново выгрузить из iiko все дни открытого месяца. ' + esc(updSub()) + '"><span>' + ico('download') + '</span><b>Весь месяц из iiko</b><span class="mut">' + esc(MONTHS[st.month - 1].toLowerCase() + ' ' + st.year) + '</span></button>' : '') + groups.map(function (g) {
+    return '<div class="sec">' + g[0] + '</div><div class="list">' + g[1].map(function (x) { return '<button class="row" data-more="' + x[0] + '"><span class="rico">' + ico(x[1]) + '</span><span><b>' + x[2] + '</b><br><span class="mut">' + x[3] + '</span></span></button>'; }).join('') + '</div>';
+  }).join('') + '<div class="sec" style="margin-top:18px">Тема — только у вас</div><div class="chips">' + THEME_MODES.map(function (m) { return '<button data-a="mymode" data-m="' + m + '" class="' + (themeMode() === m ? 'on' : '') + '">' + ico(THEME_ICON[m]) + ' ' + THEME_NAME[m] + '</button>'; }).join('') + '</div>' +
+    '<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">' + (noTour() ? '' : '<button class="btn alt inline" style="padding:7px 12px;font-size:13px" data-more="tour">Обучение</button>') + '<button class="btn alt inline" style="padding:7px 12px;font-size:13px" data-a="logout">Выйти</button></div>'
 }
 function viewMore() {
   var items = navItems().slice(4);
-  return '<div class="list">' + items.map(function (k) { return '<button class="row" data-tab="' + k + '"><span style="font-size:24px">' + NAVLAB[k][0] + '</span><b>' + esc(lab(k)) + '</b></button>'; }).join('') + '</div>';
+  return '<div class="list">' + items.map(function (k) { return '<button class="row" data-tab="' + k + '"><span class="rico">' + ico(NAVLAB[k][0]) + '</span><b>' + esc(lab(k)) + '</b></button>'; }).join('') + '</div>';
 }
 function openClear() {
   openModal({ title: 'Очистка — ' + MONTHS[st.month - 1].toLowerCase() + ' ' + st.year + ', ' + venueName(), note: 'Выберите, что очистить. Формулы и оформление остаются, ручной ввод в выбранном стирается.',
@@ -1915,7 +1975,7 @@ function viewPtypes() {
   var p = st.pc; if (!p) return '';
   var h = '';
   if (p.error) h += '<div class="err">iiko: ' + esc(p.error) + '</div>';
-  h += '<div class="msg">Только про <b>выручку заведения</b>: типы оплат, которые были в iiko за последние ~45 дней, и в какую группу каждый идёт — Нал, Безнал, Бар (наличные для премий) или «Не в выручку» (например, бартер). Что считать в товарооборот сотрудникам — в «Офферах» у каждой должности («💳 Что считать в товарооборот»).</div><div class="sec">Типы оплат</div><div class="list">';
+  h += '<div class="msg">Только про <b>выручку заведения</b>: типы оплат, которые были в iiko за последние ~45 дней, и в какую группу каждый идёт — Нал, Безнал, Бар (наличные для премий) или «Не в выручку» (например, бартер). Что считать в товарооборот сотрудникам — в «Офферах» у каждой должности («Что считать в товарооборот»).</div><div class="sec">Типы оплат</div><div class="list">';
   p.types.forEach(function (t, i) {
     if (!t.seen) return; // в iiko за 45 дней не встречалась — не показываем
     var off = t.cat === 'Не считать';
@@ -1929,14 +1989,14 @@ function viewPtypes() {
 function savePtypes() {
   var p = st.pc, types = {};
   p.types.forEach(function (t) { types[t.name] = t.cat; });
-  openModal({ title: 'Сохраняю…', busy: true });
-  api('paycfg_save', { types: types }).then(function () { st.m = null; if (st.pc) st.pc.ok = 'Сохранено. Новые настройки действуют при следующем обновлении месяца и в отчётах.'; render(); })
+  st.m = null; render();
+  api('paycfg_save', { types: types }).then(function () { st.m = null; if (st.pc) st.pc.ok = 'Новые настройки действуют при следующем обновлении месяца и в отчётах.'; render(); })
     .catch(function (e) { st.m = null; if (st.pc) st.pc.ok = ''; info('Не сохранилось', e.message); });
 }
 
 function updSub() {
   var u = (st.me && st.me.autoUpd) || {}, t = 'Само: каждые 2 ч с 12:00 до 07:00';
-  if (u.at) t += u.ok ? '. Последний раз ' + u.at : (u.err === 'идёт обновление' ? '. Идёт обновление…' : '. ⚠️ ' + u.at + ' не удалось');
+  if (u.at) t += u.ok ? '. Последний раз ' + u.at : (u.err === 'идёт обновление' ? '. Идёт обновление…' : '. ' + u.at + ' не удалось');
   return t;
 }
 // Нет листов за прошлый/текущий месяц — создаём сами (табель, «ЗП», «Информация») и подтягиваем данные из iiko.
@@ -1952,7 +2012,7 @@ function monthAuto() {
     api('month_make').then(function (r) { st.mk[k] = { ok: true, r: r }; cache = {}; load(); }).catch(function (e) { st.mk[k] = { err: e.message }; render(); });
     s = 'run';
   }
-  if (s === 'run') return '<div class="empty">⏳ Листов за ' + esc(lbl.toLowerCase()) + ' не было — создаю их и подтягиваю данные из iiko.<br>Это до пары минут, не закрывайте приложение.</div>';
+  if (s === 'run') return '<div class="empty">Листов за ' + esc(lbl.toLowerCase()) + ' не было — создаю их и подтягиваю данные из iiko.<br>Это до пары минут, не закрывайте приложение.</div>';
   if (s.err) return '<div class="empty" style="color:var(--bad)">Не получилось создать листы за ' + esc(lbl.toLowerCase()) + ':<br>' + esc(s.err) + '<div class="tools" style="justify-content:center;margin-top:10px"><button class="btn inline" data-a="mkretry">Попробовать ещё раз</button></div></div>';
   return '<div class="empty">Листы за ' + esc(lbl.toLowerCase()) + ' созданы' + (s.r && s.r.updErr ? ', но данные из iiko не подтянулись: ' + esc(s.r.updErr) : '') + '.</div>';
 }
@@ -1991,9 +2051,9 @@ function ftabs(key, list, cur) {
 function viewCfg(d) {
   st.ft = st.ft || {};
   var tab = st.ft.cfg && st.ft.cfg !== 'cond' ? st.ft.cfg : 'emp';
-  var out = regBlock() + '<div class="tools"><button class="btn inline" data-a="empadd">+ Сотрудник</button>' + (isOwner() ? '<button class="btn alt inline" data-a="attppl">📥 Из явок iiko</button>' : '') + '</div>' +
+  var out = regBlock() + '<div class="tools"><button class="btn inline" data-a="empadd">+ Сотрудник</button>' + (isOwner() ? '<button class="btn alt inline" data-a="attppl">Из явок iiko</button>' : '') + '</div>' +
     '';
-  if (isOwner() && d.split === false) out += '<div class="msg" style="margin:8px 0">Сейчас условия и сотрудники лежат вместе на листе «Настройки». Можно разнести их: условия должностей — на лист <b>«Офферы»</b>, сотрудники — на лист <b>«Штат»</b> (у каждого заведения свои). Добавятся пустые блоки: Менеджер, Официант, Бармен, Бар-Менеджер, Повар, Шеф-Повар, Клининг, Хостес — каких ещё нет.<div class="tools" style="margin-top:8px"><button class="btn inline" data-a="cfgsplit">🗂 Разнести по листам (все заведения)</button></div></div>';
+  if (isOwner() && d.split === false) out += '<div class="msg" style="margin:8px 0">Сейчас условия и сотрудники лежат вместе на листе «Настройки». Можно разнести их: условия должностей — на лист <b>«Офферы»</b>, сотрудники — на лист <b>«Штат»</b> (у каждого заведения свои). Добавятся пустые блоки: Менеджер, Официант, Бармен, Бар-Менеджер, Повар, Шеф-Повар, Клининг, Хостес — каких ещё нет.<div class="tools" style="margin-top:8px"><button class="btn inline" data-a="cfgsplit">Разнести по листам (все заведения)</button></div></div>';
   out += '<div style="margin-top:14px">' + ftabs('cfg', [['emp', 'Все'], ['Бар', 'Бар'], ['Зал', 'Зал'], ['Кухня', 'Кухня']], tab) + '</div>';
   var only = DEPTS.indexOf(tab) >= 0 ? tab : '';
   var group = 'Общие', buf = '', emps = {}, order = [];
@@ -2043,21 +2103,18 @@ function viewArch(d) {
 }
 function openArch(i) {
   var x = st.data.fired[i];
-  if (!x.stats) { openModal({ title: x.name, note: 'Посчитаю, сколько отработал, по листам табеля и ЗП за последние 2 года. Это до минуты.', busyText: 'Считаю…', actions: [{ label: 'Посчитать', run: function () { return api('fired_calc', { name: x.name }).then(function (r) { st.data = r; cache = {}; st.m = null; render(); return 'stay'; }); } }, { label: '↩️ Вернуть на работу', sec: true, run: function () { unfireEmp(x.name); return 'stay'; } }].concat(archDelAct(x)).concat([{ label: 'Отмена', sec: true }]) }); return; }
+  if (!x.stats) { openModal({ title: x.name, note: 'Посчитаю, сколько отработал, по листам табеля и ЗП за последние 2 года. Это до минуты.', busyText: 'Считаю…', actions: [{ label: 'Посчитать', run: function () { return api('fired_calc', { name: x.name }).then(function (r) { st.data = r; cache = {}; st.m = null; render(); return 'stay'; }); } }, { label: 'Вернуть на работу', sec: true, run: function () { unfireEmp(x.name); return 'stay'; } }].concat(archDelAct(x)).concat([{ label: 'Отмена', sec: true }]) }); return; }
   var f = x.stats, rows = (f.months || []).map(function (m) { var p = m.ym.split('-'); return kvRow(MONTHS[+p[1] - 1] + ' ' + p[0] + '<br><span class="mut" style="font-size:12px">' + m.shifts + ' смен · ' + num(m.hours) + ' ч</span>', rub(m.pay)); });
   rows.push(kvRow('<b>Итого</b>', f.shifts + ' смен · ' + num(f.hours) + ' ч · <b>' + rub(f.pay) + '</b>'));
   openModal({ title: x.name, note: rn(x.role) + ' · ' + dept(x.role) + (f.from ? '\nРаботал: ' + ruDate(f.from) + ' – ' + ruDate(f.last || f.from) : '') + (x.date ? '\nУволен (последний день): ' + ruDate(x.date) : ''),
     html: '<div style="margin-bottom:6px">' + rows.join('') + '</div>',
-    actions: [{ label: '↩️ Вернуть на работу', run: function () { unfireEmp(x.name); return 'stay'; } }].concat(archDelAct(x)).concat([{ label: 'Закрыть', sec: true }]) });
+    actions: [{ label: 'Вернуть на работу', run: function () { unfireEmp(x.name); return 'stay'; } }].concat(archDelAct(x)).concat([{ label: 'Закрыть', sec: true }]) });
 }
 // Убрать человека из архива совсем (владелец): карточка, логины, строки с текущего месяца. Прошлые месяцы табеля и ЗП остаются.
 function archDelAct(x) {
   if (!isOwner()) return [];
-  return [{ label: '🗑 Удалить из архива', danger: true, sec: true, opens: true, run: function () {
-    openModal({ title: 'Удалить «' + x.name + '» из архива?', note: 'Человек пропадёт из архива и списков, логин удалится.', closeAll: true, busyText: 'Удаляю…',
-      fields: [{ id: 'full', label: 'Удалить полностью — не показывать и в прошлых месяцах табеля и зарплаты', type: 'check', value: true }],
-      actions: [{ label: 'Удалить', danger: true, run: function (v) { return api('fired_del', { name: x.name, full: !!v.full }).then(function (r) { st.data = r; cache = {}; snapDrop(); st.m = null; render(); toast('✓ Удалён' + (v.full ? ' полностью' : ' из архива')); return 'stay'; }); } }, { label: 'Отмена', sec: true }] });
-    return 'stay'; } }];
+  // зажали «Удалить из архива» — удаляется сразу и полностью (и из прошлых месяцев табеля и зарплаты)
+  return [{ label: 'Удалить из архива', danger: true, sec: true, closeAll: true, run: function () { return api('fired_del', { name: x.name, full: true }).then(function (r) { st.data = r; cache = {}; snapDrop(); }); } }];
 }
 // Карточки и логины подгружаются к списку сотрудников (одна вкладка вместо трёх).
 // Заявки на регистрацию из Telegram (новенькие). Видят те, кто может принимать людей на эти должности.
@@ -2080,7 +2137,7 @@ function regDecide(i, ok) {
   var opts = (st.reg.roles || [r.role]).map(function (x) { return { v: x, l: rn(x) }; });
   openModal({ title: 'Принять ' + r.name + '?', note: 'Появится в табеле, зарплате и графике. Входит в приложение через свой Telegram' + (r.username ? ' (' + r.username + ')' : '') + ' — без пароля.', busyText: 'Принимаю…',
     fields: [{ id: 'role', label: 'Должность', type: 'select', options: opts, value: r.role }],
-    actions: [{ label: '✅ Принять', run: function (v) { return api('reg_decide', { id: r.id, approve: true, role: v.role }).then(function (x) { st.reg.list = x.requests; cache = {}; st.ppl = null; snapDrop(); toast('✓ ' + r.name + ' принят(а)'); load(true); }); } }, { label: 'Отмена', sec: true }] });
+    actions: [{ label: 'Принять', run: function (v) { return api('reg_decide', { id: r.id, approve: true, role: v.role }).then(function (x) { st.reg.list = x.requests; cache = {}; st.ppl = null; snapDrop(); load(true); }); } }, { label: 'Отмена', sec: true }] });
 }
 function pplAux() {
   if (st.ppl && st.ppl.v === st.venue) return;
@@ -2095,10 +2152,10 @@ function openPerson(i) {
   var note = rn(it.role) + ' · ' + dept(it.role) + (card && card.phone ? '\nТелефон: ' + card.phone : '') + (card && card.tg ? '\nTelegram: ' + card.tg : '') + (card && card.probation ? '\nНа испытательном сроке' : '') +
     (isOwner() ? '\n' + (acc ? 'Логин: ' + acc.login + (acc.active ? '' : ' (вход выключен)') : (P.acc ? 'Логина нет' : '')) : '');
   var acts = [];
-  if (card) acts.push({ label: '📇 Карточка: контакты, испытательный', sec: true, run: function () { st.sr = P.staff; buildStaff(card.name); return 'stay'; } });
-  if (isOwner() && P.acc) acts.push({ label: acc ? '🔑 Логин и пароль' : '🔑 Создать логин', sec: true, run: function () { openAcc(acc ? acc.login : null, P.acc, it.name); return 'stay'; } });
-  acts.push({ label: '✏️ Имя', sec: true, run: function () { openCfg(i); return 'stay'; } });
-  acts.push({ label: '🚪 Уволить', sec: true, danger: true, run: function () { fireEmp(it.name, it.role); return 'stay'; } });
+  if (card) acts.push({ label: 'Карточка: контакты, испытательный', sec: true, run: function () { st.sr = P.staff; buildStaff(card.name); return 'stay'; } });
+  if (isOwner() && P.acc) acts.push({ label: acc ? 'Логин и пароль' : 'Создать логин', sec: true, run: function () { openAcc(acc ? acc.login : null, P.acc, it.name); return 'stay'; } });
+  acts.push({ label: 'Имя', sec: true, run: function () { openCfg(i); return 'stay'; } });
+  acts.push({ label: 'Уволить', sec: true, danger: true, run: function () { fireEmp(it.name, it.role); return 'stay'; } });
   acts.push({ label: 'Закрыть', sec: true });
   openModal({ title: it.name, note: note, actions: acts });
 }
@@ -2232,7 +2289,7 @@ function buildStaff(name) {
     if (r.canRights) { o2.probation = !!v.probation; o2.probSalary = v.probation ? v.probSalary : ''; }
     return api('staff_save', o2).then(function (res) { staffDone(res); });
   } }];
-  if (p && r.canRights) acts.push({ label: '🗑 Удалить сотрудника отовсюду', danger: true, sec: true, opens: true, run: function () { confirmDo('Удалить «' + p.name + '» отовсюду?', 'Уберу карточку, строки в табеле, ЗП и графике с текущего месяца, логин и привязку Telegram. Прошлые месяцы останутся как история. Отменить нельзя.', 'Удалить', function () { return api('emp_delete', { name: p.name }).then(function (res) { cache = {}; st.m = null; load(); info('Удалено', p.name + ': очищено мест — ' + res.removed.length); return 'stay'; }); }); return 'stay'; } });
+  if (p && r.canRights) acts.push({ label: 'Удалить сотрудника отовсюду', danger: true, sec: true, run: function () { confirmDo('Удалить «' + p.name + '» отовсюду?', 'Уберу карточку, строки в табеле, ЗП и графике с текущего месяца, логин и привязку Telegram. Прошлые месяцы останутся как история. Отменить нельзя.', 'Удалить', function () { return api('emp_delete', { name: p.name }).then(function (res) { cache = {}; st.m = null; load(); info('Удалено', p.name + ': очищено мест — ' + res.removed.length); return 'stay'; }); }); return 'stay'; } });
   acts.push({ label: 'Закрыть', sec: true });
   var m = {
     title: p ? p.name : 'Новый сотрудник', note: noteBits.join('\n'),
@@ -2265,11 +2322,11 @@ function viewOffers(d) {
     var sch = offSchemeHtml(ro, i), more = ro.rows.filter(function (p) { return !Object.keys(sch.used).some(function (k) { return offSlotRow(ro, k) === ro.rows.indexOf(p); }); });
     var vr = offVer(ro.name), nxt = offNextVer(d, ro.name);
     return '<div class="card' + (vr ? ' offv' : '') + '"><div class="offh"><b>' + esc(vr ? vr.base : ro.name) + (vr ? '<span class="ofdt">с ' + esc(ruDate(vr.from)) + '</span>' : nxt ? '<span class="ofdt old">до ' + esc(ruDate(nxt)) + '</span>' : '') + '</b>' +
-      '<button class="btn alt inline" data-of="sch|' + i + '">' + esc(OFF_SCH[offScheme(ro)][0]) + ' ▾</button><button class="btn alt inline" data-of="rdel|' + i + '" title="' + (vr ? 'Удалить условия с этой даты' : 'Удалить должность') + '">🗑</button></div>' +
+      '<button class="btn alt inline" data-of="sch|' + i + '">' + esc(OFF_SCH[offScheme(ro)][0]) + ' ▾</button><button class="btn alt inline" data-of="rdel|' + i + '" title="' + (vr ? 'Удалить условия с этой даты' : 'Удалить должность') + '">' + ico('trash') + '</button></div>' +
       sch.html +
-      (d.payTypes && offHasSales(ro) ? '<div class="kv" data-of="pt|' + i + '" style="cursor:pointer"><span>💳 Что считать в товарооборот<br><span class="mut" style="font-size:12px">' + esc(offPaySum(d, ro.name)) + '</span></span><b>›</b></div>' : '') +
+      (d.payTypes && offHasSales(ro) ? '<div class="kv" data-of="pt|' + i + '" style="cursor:pointer"><span>Что считать в товарооборот<br><span class="mut" style="font-size:12px">' + esc(offPaySum(d, ro.name)) + '</span></span><b>›</b></div>' : '') +
       '<details class="ofmore"' + (more.length && offScheme(ro) === 'salary' ? ' open' : '') + '><summary>Ещё условия' + (more.length ? ' · ' + more.length : '') + '</summary>' +
-      '<div class="tools" style="margin:6px 0">' + (ro.rows.length ? '<button class="btn alt inline sm" data-of="bulk|' + i + '">✏️ Все условия списком</button>' : '') + '<button class="btn alt inline sm" data-of="add|' + i + '">＋ Другое условие</button></div>' +
+      '<div class="tools" style="margin:6px 0">' + (ro.rows.length ? '<button class="btn alt inline sm" data-of="bulk|' + i + '">Все условия списком</button>' : '') + '<button class="btn alt inline sm" data-of="add|' + i + '">＋ Другое условие</button></div>' +
       (more.length ? (function () {
         var out = '', seen = {};
         ro.rows.forEach(function (p, j) {
@@ -2314,7 +2371,7 @@ function openOffParam(i, j) {
   openModal({ title: '＋ Условия · ' + ro.name, note: 'Найдите условие поиском, впишите сумму или процент — галочка поставится сама. Можно сразу несколько.', fields: offFromField(ro),
     html: function () {
       var ph = function (u) { return u === '%' || u === 'п' ? '%' : u === 'да' ? 'да / нет' : u === 'шт' ? 'число' : '₽'; };
-      var h = '<input id="offq" class="offq" type="search" placeholder="🔍 Поиск: ставка, план, нал, KPI…" value="' + esc(q) + '" autocomplete="off"><div class="opl">';
+      var h = '<input id="offq" class="offq" type="search" placeholder="Поиск: ставка, план, нал, KPI…" value="' + esc(q) + '" autocomplete="off"><div class="opl">';
       opts.forEach(function (o, k) {
         var s = sel[k] || {}, hide = q && (o.lab + ' ' + o.grp + ' ' + o.hint).toLowerCase().indexOf(q) < 0;
         h += '<div class="opr' + (s.on ? ' on' : '') + '" data-oq="' + esc((o.lab + ' ' + o.grp + ' ' + o.hint).toLowerCase()) + '"' + (hide ? ' style="display:none"' : '') + '><label><input type="checkbox" data-ock="' + k + '"' + (s.on ? ' checked' : '') + '><span><b>' + esc(o.lab) + '</b><br><span class="mut">' + esc(o.grp) + (o.hint ? ' · ' + esc(o.hint) : '') + '</span></span></label><input class="opv" data-ov="' + k + '" type="text" inputmode="decimal" placeholder="' + ph(o.u) + '" value="' + esc(s.v || '') + '" autocomplete="off"></div>';
@@ -2378,21 +2435,21 @@ var OFS = {
   aLow: [/аудит.*(ниже|менее|меньше)/, 'Аудит ниже 80% (руб за смену)', 'руб', 'Вычет за каждую смену, если среднее аудитов ниже 80%. Впишите со знаком минус, например -300']
 };
 var OFF_SCH = {
-  bar: ['🍸 Бармен: % от бара + минимум', [
+  bar: ['Бармен: % от бара + минимум', [
     ['Каждая смена:'], ['{bar} от бара за день — делится между барменами по часам'], ['+ премия за нал {c30} (нал больше 30% его продаж) или {c20} (больше 20%)'],
     ['+ {day} от его продаж 12–18 без бара'], ['Не меньше {min} за 12 ч{minH}'], ['Не больше {max} за 12 ч'], ['Сверху: {kit} от его продаж кухни 12–18']]],
-  waiter: ['🍽 Официант: часы + % продаж', [
+  waiter: ['Официант: часы + % продаж', [
     ['{rate} в час'], ['+ {planHi} от его продаж, если план дня выполнен, иначе {planLo}'], ['+ премия за нал {c30} (нал больше {th1}) или {c20} (больше {th2})'],
     ['+ {svc} сервисного сбора смены'], ['Не больше {cap} за 12 ч · по часам: {capProp} · сервис внутри: {svcIn}']]],
-  hourly: ['⏱ Почасовая + премии', [
+  hourly: ['Почасовая + премии', [
     ['{rate} в час · в «Усиление» {boost} в час'], ['+ {toWd} от выручки в будни, {toWe} в пт и сб'], ['+ за план дня: {p90} при 90%, {p100} при 100%'],
     ['+ премия за нал {c30} (больше 30%) или {c20} (больше 20%)'], ['+ {svc} сервисного сбора смены']]],
-  shift: ['📅 Ставка за смену', [
+  shift: ['Ставка за смену', [
     ['{shift} за смену 12 ч (меньше — по часам)'], ['+ {toWd} от выручки в будни, {toWe} в пт и сб'], ['+ за план дня: {p90} при 90%, {p100} при 100%'],
     ['+ премия за нал {c30} или {c20}'], ['+ {svc} сервисного сбора смены'], ['Не меньше {min}, не больше {max} за 12 ч'],
     ['Раз в месяц за рейтинг на геосервисах: {r49} выше 4,9, {r47} от 4,7 до 4,9'], ['Испытательный: оклад {prob} на {probN} смен']]],
-  fix: ['🧹 Фикс за смену', [['{dayS} за дневную смену, {nightS} за ночную — сколько бы часов ни было']]],
-  salary: ['💼 Оклад', [['Оклад {salary} в месяц — поровну на дни месяца'], ['Испытательный: {prob} в месяц']]]
+  fix: ['Фикс за смену', [['{dayS} за дневную смену, {nightS} за ночную — сколько бы часов ни было']]],
+  salary: ['Оклад', [['Оклад {salary} в месяц — поровну на дни месяца'], ['Испытательный: {prob} в месяц']]]
 };
 function offSlotRow(ro, k) { var sl = OFS[k]; for (var j = 0; j < ro.rows.length; j++) { var l = ro.rows[j][0].toLowerCase(); if (offGrp(l)) continue; if (sl[0].test(l) && !(sl[4] && sl[4].test(l))) return j; } return -1; }
 function offSchemeAuto(ro) {
@@ -2477,7 +2534,7 @@ function offHasSales(ro) { return /официант|бармен/i.test(ro.name)
 function openOffPay(i) {
   var d = st.data, ro = d.roles[i], pr = (d.payRole || {})[ro.name] || { excl: d.payGlob || [] };
   var on = d.payTypes.filter(function (t) { return (pr.excl || []).indexOf(t) < 0; });
-  openModal({ title: ro.name + ' · товарооборот', note: 'Отметьте типы оплат из iiko, которые идут в товарооборот этой должности (от него — проценты и премии). Например, официантам бартер не идёт, барменам — идёт. В выручку заведения это не влияет.\nПрименится при следующем обновлении из iiko; чтобы пересчитать прошлые дни — Настройки → «📥 Весь месяц из iiko».',
+  openModal({ title: ro.name + ' · товарооборот', note: 'Отметьте типы оплат из iiko, которые идут в товарооборот этой должности (от него — проценты и премии). Например, официантам бартер не идёт, барменам — идёт. В выручку заведения это не влияет.\nПрименится при следующем обновлении из iiko; чтобы пересчитать прошлые дни — Настройки → «Весь месяц из iiko».',
     fields: [{ id: 'on', label: 'Считать', type: 'checks', options: d.payTypes.map(function (t) { return { v: t, l: t }; }), value: on }],
     actions: [{ label: 'Сохранить', run: function (v) { var keep = v.on || []; return api('offer_paytypes', { role: ro.name, excl: d.payTypes.filter(function (t) { return keep.indexOf(t) < 0; }) }).then(function (r) { st.data = r; cache = {}; }); } }]
       .concat(pr.own ? [{ label: 'Сбросить: как в выручке', sec: true, run: function () { return api('offer_paytypes', { role: ro.name, reset: 1 }).then(function (r) { st.data = r; cache = {}; }); } }] : [])
@@ -2512,13 +2569,13 @@ function offNextVer(d, name) {
 }
 // «С какого числа действует» — в окнах добавления и изменения условий (не у карточек «с даты» — там уже своя дата).
 function offFromField(ro) { return offVer(ro.name) ? [] : [{ id: 'from', label: 'С какого числа действует (не выбрано — сразу, для всех дней)', type: 'date', value: '' }]; }
-function offFromMsg(r, from) { st.data = r; if (from) toast('✓ Новые условия действуют с ' + ruDate(from)); }
+function offFromMsg(r) { st.data = r; }
 function openOffVer(i) {
   var ro = st.data.roles[i], v = offVer(ro.name), base = v ? v.base : ro.name;
   openModal({ title: 'Новые условия с даты', sub: base,
     note: 'Скопирую текущие условия в новую карточку «' + base + ' с …». Поменяйте в ней то, что изменилось.\nДо выбранной даты зарплата считается по старым условиям, с этой даты — по новым. Месяц пересчитается сам.',
     fields: [{ id: 'from', label: 'Действуют с даты', type: 'date', value: (st.me && st.me.today) || '' }],
-    actions: [{ label: 'Создать', run: function (x) { if (!x.from) throw new Error('Выберите дату.'); return api('offers_save', { op: 'role_ver', role: ro.name, from: x.from }).then(function (r) { st.data = r; toast('✓ Условия с ' + ruDate(x.from) + ' — новая карточка'); }); } }, { label: 'Отмена', sec: true }] });
+    actions: [{ label: 'Создать', run: function (x) { if (!x.from) throw new Error('Выберите дату.'); return api('offers_save', { op: 'role_ver', role: ro.name, from: x.from }).then(function (r) { st.data = r; }); } }, { label: 'Отмена', sec: true }] });
 }
 function offAct(s) {
   var p = s.split('|'), d = st.data, i = +p[1];
@@ -2541,7 +2598,7 @@ function viewVen(d) {
   return '<div class="card"><div class="kv"><span>Адрес iiko</span><b>' + (v.hasIiko ? esc(v.iikoUrl.replace(/^https?:\/\//, '')) : 'не указан') + '</b></div>' +
     '<div class="kv"><span>Логин</span><b>' + esc(v.iikoLogin || '—') + '</b></div>' +
     '<div class="kv"><span>Связь</span><b style="color:' + (v.hasIiko ? 'var(--ok)' : 'var(--red)') + '">' + (v.hasIiko ? 'подключено' : 'нет доступа к iiko') + '</b></div>' +
-    '<div class="tools" style="margin-top:10px"><button class="btn inline" data-ven="' + i + '">✏️ Изменить подключение</button></div></div>';
+    '<div class="tools" style="margin-top:10px"><button class="btn inline" data-ven="' + i + '">Изменить подключение</button></div></div>';
 }
 
 function openVenIiko(i) {
@@ -2581,7 +2638,7 @@ function openRolePerm(role, dd) {
   openModal({ title: 'Права должности «' + role + '»', note: 'Всё отмеченное получат все сотрудники этой должности. Отдельному человеку можно добавить права в его карточке.',
     fields: [{ id: 'scope', label: 'Чьи смены и зарплату видит, кому ставит часы (себя — всегда)', type: 'checks', options: [{ v: '*', l: 'Все сотрудники заведения' }].concat((d.roles || []).filter(function (r) { return r !== role; }).map(function (r) { return { v: r, l: r }; })), value: ((d.roleScope || {})[role] || []) },
       { id: 'perms', label: 'Какие разделы открыты', type: 'checks', options: permOpts(d), value: cur }],
-    actions: [{ label: 'Сохранить', run: function (v) { var rp = Object.assign({}, d.rolePerms || {}), rs = {}; rp[role] = v.perms; rs[role] = v.scope; return api('ui_save', { rolePerms: rp, roleScope: rs }).then(function () { cache = {}; if (dd) st.offA = null; else load(true); toast('✓ Права сохранены'); return 'stay'; }); } }, { label: 'Закрыть', sec: true }] });
+    actions: [{ label: 'Сохранить', run: function (v) { var rp = Object.assign({}, d.rolePerms || {}), rs = {}; rp[role] = v.perms; rs[role] = v.scope; return api('ui_save', { rolePerms: rp, roleScope: rs }).then(function () { cache = {}; if (dd) st.offA = null; else load(true); return 'stay'; }); }, stay: true }, { label: 'Закрыть', sec: true }] });
 }
 function viewRolePerms(d) {
   if (!d.roles || !d.roles.length) return '';
@@ -2667,7 +2724,7 @@ function renderLogin() {
       '<button class="btn" data-lg="setup" style="margin-top:14px"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'Создаю…' : 'Создать и войти') + '</button>';
   } else {
     h += '<div class="lgs">Заходи, налью</div>' + (L.info.hasAccounts ? '' : '<div class="msg" style="margin-bottom:10px">Входы ещё не настроены. Владелец должен открыть приложение первым и создать свой вход.</div>') +
-      '<label class="f">Погоняло</label><input id="lg_login" autocomplete="username" autocapitalize="none" value="' + esc(L.login || '') + '"><label class="f">Пароль</label><div class="pww"><input id="lg_pass" type="password" autocomplete="current-password"><button type="button" class="pweye" aria-label="Показать пароль, пока держите" title="Зажмите — покажу пароль">👁</button></div>' +
+      '<label class="f">Погоняло</label><input id="lg_login" autocomplete="username" autocapitalize="none" value="' + esc(L.login || '') + '"><label class="f">Пароль</label><div class="pww"><input id="lg_pass" type="password" autocomplete="current-password"><button type="button" class="pweye" aria-label="Показать пароль, пока держите" title="Зажмите — покажу пароль">' + ico('eye') + '</button></div>' +
       '<label class="lgr"><input type="checkbox" id="lg_rem"' + (L.remember ? ' checked' : '') + '> Запомнить меня</label>' + err + okm +
       '<button class="btn" data-lg="go" style="margin-top:14px"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'Вхожу…' : 'Войти') + '</button>' +
       '<button class="lgb" data-lg="reset">Забыли пароль?</button>' +
@@ -2686,7 +2743,7 @@ function regCard(L) {
   var R0 = L.reg, err = L.err ? '<div class="err" style="margin:10px 0 0">' + esc(L.err) + '</div>' : '', h = '<div class="lgw2"><div class="lgc lgd' + (L.shown ? '' : ' lgin') + '"><div class="lgt2">Гига-Жекич</div>';
   L.shown = true;
   if (!R0) return h + '<div class="lgs">Секунду…</div></div></div>';
-  if (R0.pending) return h + '<div class="lgs">Заявка отправлена 🍻</div><div class="mut" style="color:#C9A98A;line-height:1.45">' + esc(R0.pending.name) + ' — ' + esc(rn(R0.pending.role)) + '.<br>Как только управляющий одобрит, придёт сообщение в Telegram — откройте приложение снова.</div>' + err +
+  if (R0.pending) return h + '<div class="lgs">Заявка отправлена </div><div class="mut" style="color:#C9A98A;line-height:1.45">' + esc(R0.pending.name) + ' — ' + esc(rn(R0.pending.role)) + '.<br>Как только управляющий одобрит, придёт сообщение в Telegram — откройте приложение снова.</div>' + err +
     '<button class="btn" data-lg="regcheck" style="margin-top:14px">Проверить ещё раз</button><button class="lgsw" data-lg="pwd">Я управляющий — войти по погонялу</button></div></div>';
   var vs = R0.venues || [], v0 = L.regVenue || (vs[0] && vs[0].id) || '', roles = (R0.roles || {})[v0] || [];
   h += '<div class="lgs">Новенький? Подайте заявку</div>' +
@@ -2750,7 +2807,7 @@ function viewLogins(d) {
   Object.keys(by).forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
   order.forEach(function (k) {
     h += '<div class="sec">' + esc(k === '*' ? (one ? 'Владельцы' : 'Владельцы · все заведения') : k === '_' ? 'Сотрудники' : accVName(d, k)) + ' · ' + by[k].length + '</div><div class="list">' + by[k].map(function (a) {
-      return '<button class="row" data-acc="' + esc(a.login) + '"><span><b>' + esc(a.employee || a.login) + '</b><br><span class="mut">логин ' + esc(a.login) + (a.mail ? ' · ' + esc(a.mail) : '') + '</span></span><span class="r">' + (a.tg ? '<span title="Входит через Telegram без пароля">📱</span> ' : '') + (a.active ? '' : '<span class="pill bad">выключен</span>') + '</span></button>';
+      return '<button class="row" data-acc="' + esc(a.login) + '"><span><b>' + esc(a.employee || a.login) + '</b><br><span class="mut">логин ' + esc(a.login) + (a.mail ? ' · ' + esc(a.mail) : '') + '</span></span><span class="r">' + (a.tg ? '<span title="Входит через Telegram без пароля">' + ico('phone') + '</span> ' : '') + (a.active ? '' : '<span class="pill bad">выключен</span>') + '</span></button>';
     }).join('') + '</div>';
   });
   h += viewRolePerms(d);
@@ -2760,17 +2817,17 @@ function openAcc(login, dd, emp) {
   var d = dd || st.data, a = login ? d.accounts.filter(function (x) { return x.login === login; })[0] : null;
   var put = function (r) { if (dd) { if (st.ppl) st.ppl.acc = r; } else st.data = r; };
   var vopts = d.venues.map(function (v) { return { v: v.id, l: v.name }; });
-  openModal({ title: a ? 'Логин ' + a.login : 'Новый логин', sub: a && a.level === 'владелец' ? '👑 Владелец — видит все заведения' : '',
+  openModal({ title: a ? 'Логин ' + a.login : 'Новый логин', sub: a && a.level === 'владелец' ? 'Владелец — видит все заведения' : '',
     fields: [{ id: 'login', label: 'Логин', type: 'text', value: a ? a.login : '' },
       { id: 'pw', label: a ? 'Новый пароль (пусто — оставить прежний)' : 'Пароль', type: 'text', value: '' },
       { id: 'mail', label: 'Почта (пришлём туда логин и пароль)', type: 'text', value: a ? a.mail : '' },
       { id: 'venue', label: 'Заведение', type: 'select', options: vopts, value: a && a.venue !== '*' ? a.venue : (st.venue || (vopts[0] && vopts[0].v) || ''), showIf: function () { return !(a && a.level === 'владелец'); } },
       { id: 'emp', label: 'Сотрудник (ФИО как в табеле — для должности и личной зарплаты)', type: 'text', value: a ? a.employee : (emp || '') },
       { id: 'active', label: 'Вход разрешён', type: 'check', value: a ? a.active : true },
-      { id: 'tgoff', label: '📱 Telegram привязан — входит без пароля. Отвязать (выйдет на всех устройствах)', type: 'check', value: false, showIf: function () { return !!(a && a.tg); } },
-      { id: 'nohours', label: '🚫 Запретить ставить часы в табеле (смотреть табель можно)', type: 'check', value: !!(a && a.noHours), showIf: function () { return !(a && a.level === 'владелец'); } }],
+      { id: 'tgoff', label: 'Telegram привязан — входит без пароля. Отвязать (выйдет на всех устройствах)', type: 'check', value: false, showIf: function () { return !!(a && a.tg); } },
+      { id: 'nohours', label: 'Запретить ставить часы в табеле (смотреть табель можно)', type: 'check', value: !!(a && a.noHours), showIf: function () { return !(a && a.level === 'владелец'); } }],
     actions: [{ label: 'Сохранить', run: function (v) { return api('acc_save', { orig: a ? a.login : '', login: v.login, password: v.pw, level: a ? a.level : 'сотрудник', venue: v.venue, employee: v.emp, active: !!v.active, email: v.mail, noHours: !!v.nohours, tgUnbind: !!v.tgoff }).then(function (r) { if (r.newsess) sessSet(r.newsess, true); put(r); cache = {}; }); } }]
-      .concat(a ? [{ label: 'Удалить логин', danger: true, opens: true, run: function () { confirmDo('Удалить логин «' + a.login + '»?', 'Человек больше не сможет войти под ним.', 'Удалить', function () { return api('acc_del', { login: a.login }).then(function (r) { put(r); cache = {}; }); }); return 'stay'; } }] : []) });
+      .concat(a ? [{ label: 'Удалить логин', danger: true, run: function () { confirmDo('Удалить логин «' + a.login + '»?', 'Человек больше не сможет войти под ним.', 'Удалить', function () { return api('acc_del', { login: a.login }).then(function (r) { put(r); cache = {}; }); }); return 'stay'; } }] : []) });
 }
 
 // ───── проверка iiko ─────
@@ -2794,8 +2851,8 @@ function viewReps(d) {
 function repAct(a) {
   st.rmsg = '';
   if (a === 'save') {
-    openModal({ title: 'Сохраняю…', busy: true });
-    api('paymsg_save', { on: st.pm.on, hour: st.pm.hour }).then(function (r) { st.m = null; st.data = r; cache = {}; st.pm = JSON.parse(JSON.stringify(r.paymsg)); st.rmsg = 'Сохранено.'; render(); })
+    st.m = null; render();
+    api('paymsg_save', { on: st.pm.on, hour: st.pm.hour }).then(function (r) { st.m = null; st.data = r; cache = {}; st.pm = JSON.parse(JSON.stringify(r.paymsg)); st.rmsg = ''; render(); })
       .catch(function (e) { st.m = null; info('Не получилось', e.message); });
     return;
   }
@@ -2809,28 +2866,28 @@ function viewLook(d) {
   var h = '';
   // оформление
   var th = k.theme, cur = THEMES.glass;
-  h += fold('🎨 Оформление', '<div class="sub2">Выберите светлую, тёмную или фирменную тему «Евгенич» — после «Сохранить» она будет у всех сотрудников.</div><div class="chips"><button data-lx="mode|light" class="' + (th.mode === 'dark' || th.mode === 'brand' ? '' : 'on') + '">☀️ Светлая</button><button data-lx="mode|dark" class="' + (th.mode === 'dark' ? 'on' : '') + '">🌙 Тёмная</button><button data-lx="mode|brand" class="' + (th.mode === 'brand' ? 'on' : '') + '">🍸 Евгенич</button></div>' +
+  h += fold('Оформление', '<div class="sub2">Выберите светлую, тёмную или фирменную тему «Евгенич» — после «Сохранить» она будет у всех сотрудников.</div><div class="chips"><button data-lx="mode|light" class="' + (th.mode === 'dark' || th.mode === 'brand' ? '' : 'on') + '">Светлая</button><button data-lx="mode|dark" class="' + (th.mode === 'dark' ? 'on' : '') + '">Тёмная</button><button data-lx="mode|brand" class="' + (th.mode === 'brand' ? 'on' : '') + '">Евгенич</button></div>' +
     '<div class="sec">Цвета</div><div class="clr">' + [['ind', 'Кнопки и акцент', cur.ind], ['ok', 'Хорошо (план выполнен)', '#34C759'], ['bad', 'Плохо (план не выполнен)', '#FF3B30'], ['day', 'Смена «День»', '#FBE6A2'], ['night', 'Смена «Ночь»', '#C9BDEE']].map(function (c) {
       return '<div><label>' + c[1] + '</label><input type="color" data-th="' + c[0] + '" value="' + (th[c[0]] || c[2]) + '"></div>'; }).join('') + '</div><div class="tools" style="margin-top:12px"><button class="btn alt inline" data-lx="threset|0">Сбросить цвета</button></div>', true);
   // названия вкладок
   var keys = ['tabel', 'sched', 'rev', 'pay', 'dash', 'my', 'people', 'set'].filter(navAvail);
-  h += fold('✏️ Названия разделов', '<div class="sub2">Впишите своё название — оно появится в меню и заголовках. Пусто — стандартное.</div><div class="nmg">' + keys.map(function (x) {
-    return '<div><label class="f" style="margin-top:0">' + NAVLAB[x][0] + ' ' + NAVLAB[x][1] + '</label><input type="text" maxlength="24" data-lb="' + x + '" value="' + esc(k.labels[x] || '') + '" placeholder="' + esc(NAVLAB[x][1]) + '"></div>'; }).join('') + '</div>');
-  h += fold('🏷 Названия должностей', '<div class="sub2">Название и цвет должности в приложении. Таблица не меняется.</div>' + (d.roles.length ? '<div class="nmg">' + d.roles.map(function (r) {
+  h += fold('Названия разделов', '<div class="sub2">Впишите своё название — оно появится в меню и заголовках. Пусто — стандартное.</div><div class="nmg">' + keys.map(function (x) {
+    return '<div><label class="f" style="margin-top:0">' + ico(NAVLAB[x][0]) + ' ' + NAVLAB[x][1] + '</label><input type="text" maxlength="24" data-lb="' + x + '" value="' + esc(k.labels[x] || '') + '" placeholder="' + esc(NAVLAB[x][1]) + '"></div>'; }).join('') + '</div>');
+  h += fold('Названия должностей', '<div class="sub2">Название и цвет должности в приложении. Таблица не меняется.</div>' + (d.roles.length ? '<div class="nmg">' + d.roles.map(function (r) {
     return '<div class="rnrow"><input type="color" data-rcl="' + esc(r) + '" value="' + (k.rc[r] || rcol(r)) + '"><div><label class="f" style="margin-top:0">' + esc(r) + '</label><input type="text" maxlength="30" data-rnm="' + esc(r) + '" value="' + esc(k.rn[r] || '') + '" placeholder="' + esc(rn(r)) + '"></div></div>'; }).join('') + '</div>' : '<div class="empty">Должностей пока нет</div>'));
-  h += fold('🔴 Подсветка дней в табеле', '<div class="chips">' + WDORD.map(function (w) { return '<button data-lx="hl|' + w + '" class="' + (k.hl.indexOf(w) >= 0 ? 'on' : '') + '">' + WD[w] + '</button>'; }).join('') + '</div>');
-  h += fold('👥 Сколько людей нужно в смену', '<div class="sub2">В «Графике» под блоком должности появится красная строка «Не хватает». Пусто или 0 — не проверять.</div>' + (d.roles.length ? d.roles.map(function (role) {
+  h += fold('Подсветка дней в табеле', '<div class="chips">' + WDORD.map(function (w) { return '<button data-lx="hl|' + w + '" class="' + (k.hl.indexOf(w) >= 0 ? 'on' : '') + '">' + WD[w] + '</button>'; }).join('') + '</div>');
+  h += fold('Сколько людей нужно в смену', '<div class="sub2">В «Графике» под блоком должности появится красная строка «Не хватает». Пусто или 0 — не проверять.</div>' + (d.roles.length ? d.roles.map(function (role) {
     var n = k.needs[role] || [0, 0, 0, 0, 0, 0, 0];
     return '<div class="card" style="margin-bottom:10px;box-shadow:none;border:1px solid var(--line)"><b style="text-transform:capitalize">' + esc(rn(role)) + '</b><div class="ned">' + WDORD.map(function (w) { return '<div><label>' + WD[w] + '</label><input type="number" inputmode="numeric" min="0" max="99" data-need="' + esc(role) + '|' + w + '" value="' + (n[w] || '') + '" placeholder="0"></div>'; }).join('') + '</div></div>';
   }).join('') : '<div class="empty">Должностей пока нет</div>'));
-  h += fold('↕️ Порядок и скрытие должностей', '<div class="sub2">↑ ↓ — порядок строк в Табеле и Графике. 👁 / 🙈 — показывать или прятать <b>всех людей этой должности</b> в Табеле и Графике. На зарплату не влияет, в сводке дня они учитываются. Скрыть одного человека — в Табеле правой кнопкой (на телефоне долгим нажатием) по имени.</div>' + k.roleOrder.map(function (r, i) {
+  h += fold('Порядок и скрытие должностей', '<div class="sub2">↑ ↓ — порядок строк в Табеле и Графике. Глаз — показывать или прятать <b>всех людей этой должности</b> в Табеле и Графике. На зарплату не влияет, в сводке дня они учитываются. Скрыть одного человека — в Табеле правой кнопкой (на телефоне долгим нажатием) по имени.</div>' + k.roleOrder.map(function (r, i) {
     var off = k.roleHidden.indexOf(r) >= 0;
-    return '<div class="ord' + (off ? ' off' : '') + '"><b style="text-transform:capitalize">' + esc(rn(r)) + ' <span class="mut" style="font-weight:400;text-transform:none">· ' + dept(r) + '</span></b><button data-lx="rup|' + i + '">↑</button><button data-lx="rdn|' + i + '">↓</button><button data-lx="rhide|' + esc(r) + '">' + (off ? '🙈' : '👁') + '</button></div>';
+    return '<div class="ord' + (off ? ' off' : '') + '"><b style="text-transform:capitalize">' + esc(rn(r)) + ' <span class="mut" style="font-weight:400;text-transform:none">· ' + dept(r) + '</span></b><button data-lx="rup|' + i + '">↑</button><button data-lx="rdn|' + i + '">↓</button><button data-lx="rhide|' + esc(r) + '">' + ico(off ? 'eyeoff' : 'eye') + '</button></div>';
   }).join('') || '<div class="empty">Должностей пока нет</div>');
-  h += fold('🧭 Порядок и видимость вкладок', '<div class="sub2">Что именно доступно человеку, зависит ещё и от его прав.</div>' + k.navOrder.map(function (n, i) {
+  h += fold('Порядок и видимость вкладок', '<div class="sub2">Что именно доступно человеку, зависит ещё и от его прав.</div>' + k.navOrder.map(function (n, i) {
     if (!navAvail(n)) return '';
     var off = k.navHidden.indexOf(n) >= 0;
-    return '<div class="ord' + (off ? ' off' : '') + '"><span style="font-size:20px">' + NAVLAB[n][0] + '</span><b>' + esc(k.labels[n] || NAVLAB[n][1]) + '</b><button data-lx="nup|' + i + '">↑</button><button data-lx="ndn|' + i + '">↓</button><button data-lx="nhide|' + n + '">' + (off ? '🙈' : '👁') + '</button></div>';
+    return '<div class="ord' + (off ? ' off' : '') + '"><span class="rico">' + ico(NAVLAB[n][0]) + '</span><b>' + esc(k.labels[n] || NAVLAB[n][1]) + '</b><button data-lx="nup|' + i + '">↑</button><button data-lx="ndn|' + i + '">↓</button><button data-lx="nhide|' + n + '">' + ico(off ? 'eyeoff' : 'eye') + '</button></div>';
   }).join(''));
   return h + (k.msg ? '<div class="msg" style="background:#D7F2E3;margin-top:12px">' + esc(k.msg) + '</div>' : '') + '<button class="btn" data-lx="save|0" style="max-width:420px;margin-top:14px">Сохранить</button>';
 }
@@ -2845,7 +2902,7 @@ function lookAct(a, x) {
   else if (a === 'threset') { k.theme = { preset: 'glass', mode: k.theme && k.theme.mode }; applyTheme(k.theme); }
   else if (a === 'save') {
     var labels = {}, rnm = {}; Object.keys(k.labels).forEach(function (z) { if (k.labels[z]) labels[z] = k.labels[z]; }); Object.keys(k.rn).forEach(function (z) { if (k.rn[z]) rnm[z] = k.rn[z]; });
-    openModal({ title: 'Сохраняю…', busy: true });
+    st.m = null; render();
     api('ui_save', { ui: { hl: k.hl, needs: k.needs, roleOrder: k.roleOrder, roleHidden: k.roleHidden }, nav: Object.assign({}, nav0(), { order: k.navOrder, hidden: k.navHidden, labels: labels, rn: rnm, rc: k.rc, theme: k.theme }) }).then(function (r) { st.m = null; st.me.nav = r.nav; applyTheme(); st.data = r; k.msg = 'Сохранено.'; render(); })
       .catch(function (e) { st.m = null; info('Не сохранилось', e.message); }); return;
   }
@@ -2856,7 +2913,7 @@ function lookAct(a, x) {
 var NAVBASE = ['tabel', 'sched', 'rev', 'pay', 'dash'];
 // Раздел есть в приложении сейчас? «Сводка» — только у владельца нескольких заведений.
 function navAvail(k) { return k !== 'dash' || (isOwner() && st.venues.length > 1); }
-var NAVLAB = { tabel: ['🗓', 'Табель'], sched: ['📋', 'График'], rev: ['📈', 'План'], pay: ['💰', 'Зарплата'], dash: ['📊', 'Сводка'], my: ['🕒', 'Мои смены'], people: ['👥', 'Сотрудники'], set: ['⚙️', 'Настройки'], more: ['⋯', 'Ещё'] };
+var NAVLAB = { tabel: ['table', 'Табель'], sched: ['cal', 'График'], rev: ['trend', 'План'], pay: ['wallet', 'Зарплата'], dash: ['chart', 'Сводка'], my: ['clock', 'Мои смены'], people: ['users', 'Сотрудники'], set: ['sliders', 'Настройки'], more: ['more', 'Ещё'] };
 var NAVPERM = { tabel: 'tabel', sched: 'sched', rev: 'rev', pay: 'pay' };
 function navItems() {
   var nav = st.me.nav || { order: [], hidden: [] }, ord = nav.order.filter(function (k) { return NAVBASE.indexOf(k) >= 0; }), t = [];
@@ -2880,8 +2937,8 @@ function navHtml() {
   var items = navItems(); if (items.length < 2) return { side: '', tabs: '' };
   var cur = st.tab, bar = items.length > 5 ? items.slice(0, 4).concat(['more']) : items;
   var onMore = cur === 'more' || (items.length > 5 && items.slice(4).indexOf(cur) >= 0);
-  var side = '<div class="sdh"><h2>Гига-Жекич</h2><button class="sdt" data-a="sidetog" title="Свернуть или развернуть меню"><i>‹</i></button></div><i class="sdp"></i>' + vpickHtml() + items.map(function (k, i) { return '<button data-tab="' + k + '" class="' + (cur === k ? 'on' : '') + '" style="--i:' + i + '" title="' + esc(lab(k)) + '"><span class="ic">' + NAVLAB[k][0] + '</span><span class="lb">' + esc(lab(k)) + '</span></button>'; }).join('') ;
-  var tabs = '<div class="tabs">' + bar.map(function (k) { return '<button data-tab="' + k + '" class="' + ((k === 'more' ? onMore : cur === k) ? 'on' : '') + '"><i>' + NAVLAB[k][0] + '</i>' + esc(lab(k)) + '</button>'; }).join('') + '</div>';
+  var side = '<div class="sdh"><h2>Гига-Жекич</h2><button class="sdt" data-a="sidetog" title="Свернуть или развернуть меню"><i>‹</i></button></div><i class="sdp"></i>' + vpickHtml() + items.map(function (k, i) { return '<button data-tab="' + k + '" class="' + (cur === k ? 'on' : '') + '" style="--i:' + i + '" title="' + esc(lab(k)) + '"><span class="ic">' + ico(NAVLAB[k][0]) + '</span><span class="lb">' + esc(lab(k)) + '</span></button>'; }).join('') ;
+  var tabs = '<div class="tabs">' + bar.map(function (k) { return '<button data-tab="' + k + '" class="' + ((k === 'more' ? onMore : cur === k) ? 'on' : '') + '"><i>' + ico(NAVLAB[k][0]) + '</i>' + esc(lab(k)) + '</button>'; }).join('') + '</div>';
   return { side: side, tabs: tabs };
 }
 // Подсветка выбранного раздела в меню — отдельный «пилюля»-фон, переезжает к нажатому пункту на пружине.
@@ -2946,7 +3003,7 @@ function render() {
   st.mTitle0 = st.m ? st.m.title : null;
   if (shTop && st.m && st.m.title === shTitle) { var sh2 = tabsEl.querySelector('.sheet>div'); if (sh2) sh2.scrollTop = shTop; }
   if (tabsFolds.length) tabsEl.querySelectorAll('details.fd').forEach(function (d) { var s = d.querySelector('summary'); if (s && tabsFolds.indexOf(s.textContent) >= 0) d.open = true; });
-  var vsel = '<button class="thbtn" data-a="thmode" title="Тема: ' + THEME_NAME[themeMode()] + '. Нажмите — ' + THEME_NAME[themeNext()] + '">' + THEME_ICON[themeNext()] + '</button>';
+  var vsel = '<button class="thbtn" data-a="thmode" title="Тема: ' + THEME_NAME[themeMode()] + '. Нажмите — ' + THEME_NAME[themeNext()] + '">' + ico(THEME_ICON[themeNext()]) + '</button>';
   var sub = (st.tab === 'set' && st.sub) ? '<button class="btn alt inline" data-a="up">← Настройки</button>' : '';
   var top = '<div class="top">' + sub + '<h1>' + esc(titleOf(v)) + '<div class="mut" style="font-weight:400">' + esc(whoLine()) + (st.refreshing && st.refreshKey === curKey() ? ' <span class="rfr">обновляю…</span>' : '') + '</div></h1>' + vsel + '</div>';
   var monthly = ['my', 'rev', 'wait', 'fot', 'tabel', 'sched', 'dash'].indexOf(v) >= 0;
@@ -2955,7 +3012,7 @@ function render() {
   if (v === 'menu') body = viewMenu();
   else if (v === 'more') body = viewMore();
   else if (st.loading) body = '<div class="inl"><i></i><span>Загрузка…</span></div>'; // внутри приложения — без бармена (бармен только перед входом)
-  else if (st.err) body = '<div class="err">' + esc(st.err) + '<div class="tools" style="margin-top:10px"><button class="btn inline" data-a="retry">↻ Повторить</button></div></div>';
+  else if (st.err) body = '<div class="err">' + esc(st.err) + '<div class="tools" style="margin-top:10px"><button class="btn inline" data-a="retry">Повторить</button></div></div>';
   else if (v === 'ptypes') body = viewPtypes();
   else if (!st.data) body = '';
   else try { body = ({ arch: viewArch, dash: viewDash, my: viewMy, tabel: viewTabel, sched: viewSched, staff: viewStaff, fot: viewFot, rev: viewRev, wait: viewWait, logins: viewLogins, offers: viewOffers, reps: viewReps, look: viewLook, cfg: viewCfg, acc: viewAcc, ven: viewVen })[v](st.data); } catch (eV) { body = '<div class="err">Не получилось показать экран: ' + esc(eV.message || eV) + '</div>'; }
@@ -2963,7 +3020,7 @@ function render() {
   var tw = app.querySelector('.tw'); if (tw) scroll = [tw.scrollLeft, tw.scrollTop];
   var foldsOpen = [];
   app.querySelectorAll('details.fd').forEach(function (d) { if (d.open) { var s = d.querySelector('summary'); if (s) foldsOpen.push(s.textContent); } });
-  if (st.data && st.data.payStale && PAY_VIEWS.indexOf(v) >= 0 && !st.loading) body = '<div class="msg">⏳ Суммы зарплаты пересчитываются после правок табеля — обновятся сами через минуту.</div>' + body;
+  if (st.data && st.data.payStale && PAY_VIEWS.indexOf(v) >= 0 && !st.loading) body = '<div class="msg">Суммы зарплаты пересчитываются после правок табеля — обновятся сами через минуту.</div>' + body;
   app.innerHTML = top + (monthly ? '<div class="bar"><button data-a="prev">‹</button><b>' + MONTHS[st.month - 1] + ' ' + st.year + '</b><button data-a="next">›</button></div>' : '') + segb + body;
   if (foldsOpen.length) app.querySelectorAll('details.fd').forEach(function (d) { var s = d.querySelector('summary'); if (s && foldsOpen.indexOf(s.textContent) >= 0) d.open = true; });
   var tw2 = app.querySelector('.tw'); if (tw2 && scroll) { tw2.scrollLeft = scroll[0]; tw2.scrollTop = scroll[1]; }
@@ -3049,7 +3106,6 @@ document.addEventListener('click', function (e) {
     drAsk(function () { document.body.appendChild(cl); cl.click(); cl.remove(); }); return;
   }
   if (/^drsave_/.test(a || '')) { drSave(a.slice(7)).catch(function () {}); return; }
-  if (/^drundo_/.test(a || '')) { confirmDo('Отменить изменения?', 'Всё, что вы поменяли и не сохранили, вернётся как было.', 'Да, отменить', function () { drClear(a.slice(7)); }); return; }
   if (a === 'atton') { attLoad(); return; }
   if (a === 'attoff') { st.att = null; render(); return; }
   if (a === 'attfill') { attFill(); return; }
@@ -3147,16 +3203,16 @@ document.addEventListener('click', function (e) {
 // ───── обучение для новых: интерактивное ─────
 // Шаг: [кому, заголовок, текст, вкладка, что подсветить, что сделать самому]
 var TOUR = [
-  ['all', '👋 Добро пожаловать', 'Это приложение считает зарплату сотрудников «Евгенич». Продажи подтягиваются из iiko сами, часы ставятся в табеле.\nЯ буду переключать разделы и подсвечивать нужное — пробуйте прямо по ходу, окно подсказки не мешает.', '', '', ''],
-  ['tabel', '🗓 Табель', 'Фактические часы за месяц по блокам Бар / Зал / Кухня.\n• Нажмите на ячейку — поставьте часы. Изменения копятся (пунктирная рамка), сохраняются кнопкой «💾 Сохранить» внизу — одним разом.\n• «Всего смен» справа — сколько смен человек отработал за месяц.\n• ⏱ — есть продажи в iiko, а часы не проставлены. «🕒 Часы по iiko» — сверка с кассой.\n• Нажмите на число дня — кто работал и сколько заработал.\n• Правая кнопка мыши (на телефоне — долгое нажатие) по имени — скрыть из табеля, смены за месяц. Окна закрываются крестиком или смахиванием вниз.', 'tabel', '[data-cell]', 'Нажмите на любую ячейку — откроется окно, где ставятся часы. Можно закрыть, ничего не меняя.'],
-  ['tabel', '📅 Месяц', 'Стрелками переключается месяц — так же во всех разделах.', 'tabel', '.bar', 'Нажмите ‹ и потом › — вернётесь в текущий месяц.'],
-  ['sched', '📋 График', 'Расписание смен на месяц вперёд. Нажмите на ячейку — выберите День, Ночь или Выходной. В конце — «💾 Сохранить» внизу. Нажмите на число — кто выходит в этот день, там же «Отметить день как выходной». Фактические часы — в «Табеле».', 'sched', '[data-sc]', 'Нажмите на ячейку графика и посмотрите, какие смены можно выбрать.'],
-  ['rev', '📈 План', 'План выручки на каждый день — от него зависят премии. Нажмите на карточку «План», чтобы вписать план на месяц и раскидать его по дням; на остальные карточки — разбивка по дням.', 'rev', '[data-rd]', 'Нажмите на карточку «ФОТ» или «Факт».'],
-  ['pay', '💰 Зарплата', 'Начисления по блокам Бар / Зал / Кухня и по дням. Нажмите на человека — его зарплата по дням с расшифровкой. «Обновить из iiko» подтягивает продажи за сегодня.', 'pay', '', ''],
-  ['owner', '📊 Сводка', 'ФОТ и выручка по всем заведениям сразу.', 'dash', '', ''],
-  ['my', '🕒 Мои смены', 'Ваши смены, часы и начисления за месяц.', 'my', '', ''],
-  ['owner', '⚙️ Настройки', '«Сотрудники» — все люди по блокам Бар / Зал / Кухня: карточка, логин, увольнение; уволенные — во вкладке «Архив». «Офферы» — должности и условия оплаты. Кнопка «📥 Весь месяц из iiko» сверху — перевыгрузить весь месяц.', 'set', '[data-more="cfg"]', 'Откройте «Сотрудники».'],
-  ['all', '✅ Готово', 'Обучение можно пройти снова: Настройки → «Обучение».', '', '[data-more="tour"]', '']
+  ['all', 'Добро пожаловать', 'Это приложение считает зарплату сотрудников «Евгенич». Продажи подтягиваются из iiko сами, часы ставятся в табеле.\nЯ буду переключать разделы и подсвечивать нужное — пробуйте прямо по ходу, окно подсказки не мешает.', '', '', ''],
+  ['tabel', 'Табель', 'Фактические часы за месяц по блокам Бар / Зал / Кухня.\n• Нажмите на ячейку — поставьте часы. Изменения копятся (пунктирная рамка), сохраняются кнопкой «Сохранить» внизу — одним разом.\n• «Всего смен» справа — сколько смен человек отработал за месяц.\n• — есть продажи в iiko, а часы не проставлены. «Часы по iiko» — сверка с кассой.\n• Нажмите на число дня — кто работал и сколько заработал.\n• Правая кнопка мыши (на телефоне — долгое нажатие) по имени — скрыть из табеля, смены за месяц. Окна закрываются крестиком или смахиванием вниз.', 'tabel', '[data-cell]', 'Нажмите на любую ячейку — откроется окно, где ставятся часы. Можно закрыть, ничего не меняя.'],
+  ['tabel', 'Месяц', 'Стрелками переключается месяц — так же во всех разделах.', 'tabel', '.bar', 'Нажмите ‹ и потом › — вернётесь в текущий месяц.'],
+  ['sched', 'График', 'Расписание смен на месяц вперёд. Нажмите на ячейку — выберите День, Ночь или Выходной. В конце — «Сохранить» внизу. Нажмите на число — кто выходит в этот день, там же «Отметить день как выходной». Фактические часы — в «Табеле».', 'sched', '[data-sc]', 'Нажмите на ячейку графика и посмотрите, какие смены можно выбрать.'],
+  ['rev', 'План', 'План выручки на каждый день — от него зависят премии. Нажмите на карточку «План», чтобы вписать план на месяц и раскидать его по дням; на остальные карточки — разбивка по дням.', 'rev', '[data-rd]', 'Нажмите на карточку «ФОТ» или «Факт».'],
+  ['pay', 'Зарплата', 'Начисления по блокам Бар / Зал / Кухня и по дням. Нажмите на человека — его зарплата по дням с расшифровкой. «Обновить из iiko» подтягивает продажи за сегодня.', 'pay', '', ''],
+  ['owner', 'Сводка', 'ФОТ и выручка по всем заведениям сразу.', 'dash', '', ''],
+  ['my', 'Мои смены', 'Ваши смены, часы и начисления за месяц.', 'my', '', ''],
+  ['owner', 'Настройки', '«Сотрудники» — все люди по блокам Бар / Зал / Кухня: карточка, логин, увольнение; уволенные — во вкладке «Архив». «Офферы» — должности и условия оплаты. Кнопка «Весь месяц из iiko» сверху — перевыгрузить весь месяц.', 'set', '[data-more="cfg"]', 'Откройте «Сотрудники».'],
+  ['all', 'Готово', 'Обучение можно пройти снова: Настройки → «Обучение».', '', '[data-more="tour"]', '']
 ];
 function tourSteps() {
   var items = navItems();
@@ -3241,7 +3297,7 @@ function boot() {
     snapPut('me', { me: me, venues: st.venues });
     if (inTg() && lsGet('gj_sess')) { lsSet('gj_sess', ''); st.sess = ''; st.sessMem = ''; } // в Telegram вход по Telegram — старый ключ с устройства убираем
     load(); if (!lsGet(tourKey()) && !noTour()) setTimeout(startTour, 600);
-  }).catch(function (e) { if (!st.login) { if (st.me && st.data) toast('⚠️ ' + e.message); else { st.err = e.message; render(); } } });
+  }).catch(function (e) { if (!st.login) { if (st.me && st.data) toast('' + e.message); else { st.err = e.message; render(); } } });
   render();
 }
 st.sess = sessGet(); st.venue = lsGet('gj_venue') || '';
