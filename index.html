@@ -277,6 +277,28 @@ details.cb>summary::before{content:'📈 '}
 .cpay{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;margin-top:10px;border-top:1px solid var(--line);font-size:15px}.cpay b{font-size:18px;font-variant-numeric:tabular-nums}
 .cpi{margin-top:10px}.cpd{box-shadow:none;border:1px solid var(--line);margin:4px 0 10px}
 .rfr{color:var(--ind);font-size:12px;animation:rfp 1.2s ease-in-out infinite}@keyframes rfp{50%{opacity:.35}}
+.bl0,.bl1,.bl2{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.an .bl1,.an .bl2{animation:lsIn var(--d-lbl,.35s) var(--e-lbl,cubic-bezier(.23,1,.32,1)) both}
+@keyframes lsIn{from{opacity:0;transform:translateY(10px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+.spn{width:16px;height:16px;border-radius:50%;border:2.2px solid currentColor;border-right-color:transparent;animation:spn .7s linear infinite;flex:none}
+@keyframes spn{to{transform:rotate(360deg)}}
+.okc path{stroke-dasharray:16;stroke-dashoffset:0}.an .okc path{animation:okDraw .3s .1s cubic-bezier(.23,1,.32,1) both}
+@keyframes okDraw{from{stroke-dashoffset:16}}
+.btn.ls-load{opacity:1!important}.btn.ls-ok{background:var(--ok,#3BB273)!important;color:#fff!important;opacity:1!important}
+.btn.ls-ok.an{animation:lsPop var(--d-pop,.45s) var(--e-pop,cubic-bezier(.23,1,.32,1)) both}
+@keyframes lsPop{from{transform:scale(.96)}to{transform:none}}
+.bgnote{font-size:12.5px;color:var(--mut);text-align:center;margin-top:8px}
+.btn.hold{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:background-color .15s ease-out,color .15s ease-out}
+.btn.hold,html .btn.hold{background:color-mix(in srgb,var(--bad,#E5484D) 14%,transparent)!important;color:var(--bad,#E5484D)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad,#E5484D) 35%,transparent)!important}
+.btn.hold .hfill{position:absolute;inset:0;background:var(--bad,#E5484D);opacity:.3;clip-path:inset(0 100% 0 0);pointer-events:none}
+.btn.hold .bl0{position:relative}.btn.hold .hl1{display:none}.btn.hold.holding .hl0{display:none}.btn.hold.holding .hl1{display:inline-flex;animation:lsIn .2s cubic-bezier(.23,1,.32,1) both}
+.btn.dng.ls-load,.btn.dng.ls-ok{background:var(--bad,#E5484D)!important;color:#fff!important}
+.svp{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:31;display:flex;align-items:center;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;background:var(--sheetbg,#fff);color:var(--fg);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);pointer-events:none}
+.svp.an{animation:svIn var(--d-pop,.45s) var(--e-pop,cubic-bezier(.23,1,.32,1)) both}
+@keyframes svIn{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+.svp.ls-ok{background:var(--ok,#3BB273);color:#fff;border-color:transparent}.svp.ls-err{background:var(--bad,#E5484D);color:#fff;border-color:transparent}
+@media(max-width:759px){.svp{bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.an .bl1,.an .bl2,.svp.an,.btn.ls-ok.an,.an .okc path{animation:none}}
 .dpend{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:29;background:var(--sheetbg,#fff);color:var(--fg);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;background:#1C1C1E;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.25);animation:tIn .2s ease-out}
 @keyframes tIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -537,6 +559,7 @@ var NET_RETRIES = 2, NET_RETRY_MS = 1500;
 function api1(action, extra) {
   var write = READS.indexOf(action) < 0;
   if (write) { cache = {}; snapDrop(); }
+  var svOn = write && svBegin(action);
   var body = Object.assign({ action: action, initData: tg ? tg.initData : '', sess: st.sess || '', year: st.year, month: st.month, venue: st.venue }, extra || {});
   // обрыв связи (Google на секунду не ответил, например сразу после выкатки) — ещё 2 попытки, потом ошибка
   var send = function (left) {
@@ -547,13 +570,15 @@ function api1(action, extra) {
   return send(write ? 0 : NET_RETRIES) // запись не повторяем: могла дойти до сервера — иначе задвоится
     .then(function (j) { if (!j.ok) { var er = String(j.error || 'Ошибка'); if (er.indexOf('AUTH:') === 0) { sessClear(); showLogin(er.slice(5)); throw new Error(er.slice(5)); } throw new Error(er); }
       if (write && st.me) { st.prefetched = ''; setTimeout(prefetch, 800); } // данные поменялись — соседние экраны заново в фоне
-      return j.data; });
+      if (svOn) { svOn = false; svEnd(true); }
+      return j.data; })
+    .catch(function (e) { if (svOn) { svOn = false; svEnd(false); } throw e; });
 }
 function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0); }
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-03k';
+var APP_VER = '2026-12-03l';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -600,7 +625,7 @@ function setVenue(id) { st.venue = id; load(); }
 // ───── оформление, названия ─────
 // Пружины. Значения — из примеров DesignBookmark (Command button, Sidebar collapse): жёсткость k, затухание c, масса m.
 // Движение пружины считаем один раз и отдаём в CSS как кривую linear() + длительность: --e-<имя>, --d-<имя>.
-var SPRINGS = { press: [520, 34, 0.6], open: [300, 28, 1], soft: [260, 24, 1], pill: [380, 28, 1], lbl: [300, 26, 1], arrow: [300, 22, 1], fade: [420, 32, 1] };
+var SPRINGS = { press: [520, 34, 0.6], open: [300, 28, 1], soft: [260, 24, 1], pill: [380, 28, 1], lbl: [300, 26, 1], arrow: [300, 22, 1], fade: [420, 32, 1], pop: [520, 16, 1] };
 function springCss(k, c, m) {
   var x = 0, v = 0, dt = 1 / 600, t = 0, pts = [0], next = 1 / 60;
   while (t < 2) { var a = (-k * (x - 1) - c * v) / m; v += a * dt; x += v * dt; t += dt; if (t >= next) { pts.push(Math.round(x * 1000) / 1000); next += 1 / 60; } if (t > 0.1 && Math.abs(1 - x) < 0.001 && Math.abs(v) < 0.01) break; }
@@ -705,7 +730,7 @@ function fold(title, html, open) { return '<details class="fd"' + (open ? ' open
 function ruDate(s) { return s ? s.substr(8, 2) + '.' + s.substr(5, 2) + '.' + s.substr(0, 4) : ''; }
 function openCal(o) {
   var base = (o.mode === 'one' ? o.value : o.from) || o.base || st.me.today;
-  st.cal = { mode: o.mode, y: +base.substr(0, 4), m: +base.substr(5, 2), from: o.from || '', to: o.to || '', value: o.value || '', pend: '', onPick: o.onPick, clear: !!o.clear, view: o.view || '' };
+  st.cal = { noPre: !!o.noPre, mode: o.mode, y: +base.substr(0, 4), m: +base.substr(5, 2), from: o.from || '', to: o.to || '', value: o.value || '', pend: '', onPick: o.onPick, clear: !!o.clear, view: o.view || '' };
   render();
 }
 function calHtml() {
@@ -731,7 +756,8 @@ function calHtml() {
     h += '<button class="' + cl + '" data-cal="d|' + ymd + '">' + d + '</button>';
   }
   var foot = '';
-  if (c.mode === 'range') foot = [['today', 'Сегодня'], ['yday', 'Вчера'], ['week', '7 дней'], ['month', 'Этот месяц'], ['pmonth', 'Прошлый месяц']].map(function (x) { return '<button data-cal="pre|' + x[0] + '">' + x[1] + '</button>'; }).join('');
+  if (c.mode === 'range' && c.noPre) foot = '';
+  else if (c.mode === 'range') foot = [['today', 'Сегодня'], ['yday', 'Вчера'], ['week', '7 дней'], ['month', 'Этот месяц'], ['pmonth', 'Прошлый месяц']].map(function (x) { return '<button data-cal="pre|' + x[0] + '">' + x[1] + '</button>'; }).join('');
   else foot = '<button data-cal="today">Сегодня</button>' + (c.clear ? '<button data-cal="clear">Очистить</button>' : '');
   foot += '<button data-cal="close" style="margin-left:auto">Отмена</button>';
   return '<div class="calbg" data-cal="bg"><div class="cal"><div class="hd"><button data-cal="prev">‹</button><b class="ttl" data-cal="ttl">' + MONTHS[c.m - 1] + ' ' + c.y + ' ▾</b><button data-cal="next">›</button></div><div class="gr">' + h + '</div>' +
@@ -799,9 +825,70 @@ function modalHtml() {
     if (!x.half) hc = 0;
     return x.half ? '<div class="fhalf' + (hc++ % 2 ? ' r' : '') + '"><label class="f">' + esc(x.label) + '</label>' + inp + '</div>' : '<label class="f">' + esc(x.label) + '</label>' + inp;
   }).join('');
-  var acts = m.actions.map(function (a, i) { return '<button class="btn' + (a.sec ? ' alt' : '') + (a.danger ? ' dng' : '') + '" data-act="' + i + '"' + (m.busy ? ' disabled' : '') + '>' + (m.busy && !a.sec ? esc(m.busyText || 'Выполняю…') : esc(a.label)) + '</button>'; }).join('');
+  var ls = m.done ? 'ok' : m.busy ? 'load' : '', an = m._ls !== ls; m._ls = ls;
+  var acts = m.actions.map(function (a, i) {
+    var hold = a.run && !a.opens && (a.hold || /^(🗑\s*)?(удалить|стереть|убрать)/i.test(a.label));
+    var mine = m.runI === undefined ? !a.sec : m.runI === i, lab;
+    if (ls && mine) lab = btnState(ls, a.label, m.busyText, an);
+    else lab = hold ? holdInner(a.label) : esc(a.label);
+    return '<button class="btn' + (a.sec ? ' alt' : '') + (a.danger || hold ? ' dng' : '') + (hold && !ls ? ' hold' : '') + (ls && mine ? ' ls-' + ls + (an ? ' an' : '') : '') + '" data-act="' + i + '"' + (m.busy || m.done ? ' disabled' : '') + '>' + lab + '</button>';
+  }).join('');
+  if (m.busy && !m.done && m.runI !== undefined) acts += '<div class="bgnote">Можно закрыть окно — сохранение продолжится</div>';
   return '<div class="sheet' + (m.wide ? ' wide' : '') + '" data-a="close"><div>' + (m.x ? '<button type="button" class="mx" data-a="mclose" title="Закрыть">✕</button>' : '') + (m.prev ? '<button type="button" class="mback" data-a="mback">← Назад</button>' : '') + '<h3' + (m.sub ? ' style="margin-bottom:2px"' : '') + '>' + esc(m.title) + '</h3>' + (m.sub ? '<div class="msub">' + esc(m.sub) + '</div>' : '') + (m.note ? '<div class="msg">' + esc(m.note) + '</div>' : '') + f + (typeof m.html === 'function' ? m.html() : (m.html || '')) +
     (m.err ? '<div class="err" style="padding:8px 0">' + esc(m.err) + '</div>' : '') + acts + '</div></div>';
+}
+// «Сохраняю…» → «✓ Сохранено» (по мотивам Loading to success): подпись уезжает вверх, новая приходит снизу на пружине.
+function verbOf(label) { var l = String(label || '').toLowerCase(); return /удал|стер|убра/.test(l) ? ['Удаляю…', 'Удалено'] : /сохран|ок$|готово|применить|записать/.test(l) ? ['Сохраняю…', 'Сохранено'] : /отправ|принять|отклон/.test(l) ? ['Отправляю…', 'Готово'] : ['Выполняю…', 'Готово']; }
+var SVG_OK = '<svg class="okc" viewBox="0 0 16 16" width="18" height="18"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function btnState(ls, label, busyText, an) {
+  var v = verbOf(label);
+  return ls === 'ok' ? '<span class="bl2">' + SVG_OK + esc(v[1]) + '</span>' : '<span class="bl1"><i class="spn"></i>' + esc(busyText && busyText !== 'Выполняю…' ? busyText : v[0]) + '</span>';
+}
+// Удаление удержанием (по мотивам Hold button, KokonutUI): держите 1,2 с — заливка слева направо; отпустили раньше — стекает назад.
+function holdInner(label) { return '<span class="hfill" aria-hidden="true"></span><span class="bl0 hl0">' + esc(label) + '</span><span class="bl0 hl1">Держите…</span>'; }
+var HOLD_MS = 1200, HOLD_DRAIN_MS = 300, HOLD_LABEL_MS = 150, HOLD = null;
+function holdStart(b) {
+  var f = b.querySelector('.hfill'); if (!f || HOLD) return;
+  HOLD = { b: b, f: f };
+  var a = f.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: HOLD_MS, easing: 'linear', fill: 'forwards' });
+  HOLD.a = a; HOLD.lt = setTimeout(function () { b.classList.add('holding'); }, HOLD_LABEL_MS);
+  a.onfinish = function () { var i = Number(b.getAttribute('data-act')); clearTimeout(HOLD.lt); HOLD = null; if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning'); st.holdRender = false; if (st.m) runAction(i); else render(); };
+}
+function holdStop() {
+  var H0 = HOLD; if (!H0 || !H0.a) return; HOLD = null; clearTimeout(H0.lt); H0.b.classList.remove('holding');
+  var p = Math.min(1, (H0.a.currentTime || 0) / HOLD_MS); H0.a.cancel();
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  H0.f.animate([{ clipPath: 'inset(0 ' + (1 - p) * 100 + '% 0 0)' }, { clipPath: 'inset(0 100% 0 0)' }], { duration: rm ? 0 : p * HOLD_DRAIN_MS, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' });
+  if (st.holdRender) { st.holdRender = false; setTimeout(render, rm ? 0 : p * HOLD_DRAIN_MS + 20); }
+}
+(function () {
+  var hb = function (e) { return e.target.closest && e.target.closest('.btn.hold'); };
+  document.addEventListener('pointerdown', function (e) { var b = hb(e); if (!b || b.disabled) return; e.preventDefault(); try { b.releasePointerCapture(e.pointerId); } catch (x) {} holdStart(b); });
+  ['pointerup', 'pointercancel'].forEach(function (ev) { document.addEventListener(ev, holdStop, true); });
+  document.addEventListener('pointerout', function (e) { if (HOLD && e.target.closest && e.target.closest('.btn.hold') === HOLD.b && !(e.relatedTarget && HOLD.b.contains(e.relatedTarget))) holdStop(); }, true);
+  window.addEventListener('blur', holdStop);
+  document.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { var b = document.activeElement; if (b && b.classList && b.classList.contains('hold')) { e.preventDefault(); holdStart(b); } } });
+  document.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') holdStop(); });
+  document.addEventListener('contextmenu', function (e) { if (hb(e)) e.preventDefault(); });
+})();
+// Плашка сохранения справа внизу — одна на всё приложение: видна в любом разделе, пока что-то сохраняется.
+var SV_SKIP = ['login', 'login_setup', 'login_reset', 'logout', 'reg_request', 'pay_pdf', 'me'], SV_OK_MS = 1500, SV_ERR_MS = 3500;
+function svBegin(action) { if (SV_SKIP.indexOf(action) >= 0) return false; st.svN = (st.svN || 0) + 1; svSet(); return true; }
+function svEnd(ok) { st.svN = Math.max(0, (st.svN || 0) - 1); if (!ok) st.svErr = Date.now(); svSet(); }
+function svSet() {
+  var n = (st.svN || 0) + drPendN(), was = st.svS;
+  st.svS = n ? 'load' : (was === 'load' ? (st.svErr && Date.now() - st.svErr < 1000 ? 'err' : 'ok') : was || '');
+  if (!n && st.svS && st.svS !== was) { clearTimeout(st.svT); st.svT = setTimeout(function () { st.svS = ''; st.svErr = 0; render(); }, st.svS === 'ok' ? SV_OK_MS : SV_ERR_MS); }
+  if (n) clearTimeout(st.svT);
+}
+function svPill() {
+  if (((st.svN || 0) + drPendN() > 0) !== (st.svS === 'load')) svSet(); // очередь табеля/графика опустела — показать «✓»
+  var s = st.svS; if (!s) { st._svA = ''; return ''; }
+  if (st.m && st.m.runI !== undefined && (st.m.busy || st.m.done)) return ''; // окно само показывает «Сохраняю…» на кнопке
+  var an = st._svA !== s; st._svA = s;
+  var w = (st.drPend || []).some(function (x) { return x.wait; });
+  var inner = s === 'load' ? '<span class="bl1"><i class="spn"></i>Сохраняю…' + (w ? ' таблица занята, жду' : '') + '</span>' : s === 'ok' ? '<span class="bl2">' + SVG_OK + 'Сохранено</span>' : '<span class="bl2">⚠️ Не сохранилось</span>';
+  return '<div class="svp ls-' + s + (an ? ' an' : '') + '" role="status" aria-live="polite">' + inner + '</div>';
 }
 function keepVals() { if (!st.m) return; var v = values(); st.m.fields.forEach(function (x) { if (v[x.id] !== undefined) x.value = v[x.id]; }); }
 function values() {
@@ -811,8 +898,9 @@ function values() {
     var el = document.getElementById('f_' + x.id); v[x.id] = el ? (x.type === 'check' ? el.checked : el.value) : x.value; });
   return v;
 }
+var BTN_OK_MS = 650;
 function runAction(i) {
-  var a = st.m.actions[i], cur = st.m;
+  var a = st.m.actions[i], cur = st.m; cur.runI = i;
   if (!a.run) { if (cur.prev) modalBack(); else closeModal(); return; }
   var v = values();
   st.m.fields.forEach(function (x) { if (v[x.id] !== undefined) x.value = v[x.id]; });
@@ -821,10 +909,21 @@ function runAction(i) {
   try { res = a.run(v); } catch (e0) { res = Promise.reject(e0); }
   if (st.m && st.m !== cur && !st.m.prev && !st.m.noBack) { cur.busy = false; st.m.prev = cur; } // из окна открыли другое — «← Назад» вернёт сюда
   render();
+  var fin = function (keep) {
+    cur.busy = false; cur.done = false; cur.runI = undefined;
+    if (keep === 'stay') { render(); return; }
+    if (st.m === cur) { st.m = cur.closeAll ? null : (cur.prev || null); if (st.m) { st.m.busy = false; st.m.err = ''; } }
+    render();
+  };
   Promise.resolve(res).then(function (keep) {
-    if (keep === 'stay') { if (st.m) st.m.busy = false; render(); }
-    else { if (!st.m || st.m === cur) { st.m = cur.closeAll ? null : (cur.prev || null); if (st.m) { st.m.busy = false; st.m.err = ''; } } render(); }
-  }).catch(function (e) { if (!st.m) return; st.m.busy = false; st.m.err = e.message; render(); });
+    if (st.m !== cur || res === undefined) { fin(keep); return; } // окно закрыли или открыли другое — итог в плашке справа внизу
+    cur.done = true; render(); // «✓ Сохранено» на кнопке, потом окно закрывается
+    setTimeout(function () { fin(keep); }, BTN_OK_MS);
+  }).catch(function (e) {
+    cur.busy = false; cur.done = false; cur.runI = undefined;
+    if (st.m !== cur) { if (st.m) toast('Не сохранилось: ' + e.message); else info('Не сохранилось', e.message); return; }
+    st.m.err = e.message; render();
+  });
 }
 
 // ───── графики ─────
@@ -958,10 +1057,10 @@ function card(l, v, s, c) { return '<div class="card k" style="--c:' + (c || '#5
 
 // ───── сводка ─────
 function viewDash(d) {
-  var tot = { fact: 0, plan: 0, fot: 0, pf: 0 };
-  d.venues.forEach(function (v) { if (v.ok && !v.missing) { tot.fact += v.fact || 0; tot.plan += v.plan || 0; if (v.plan) tot.pf += v.fact || 0; } if (v.ok) tot.fot += v.fot || 0; });
+  var tot = { fact: 0, plan: 0, fot: 0, pf: 0, ft: 0, rt: 0 };
+  d.venues.forEach(function (v) { if (v.ok && !v.missing) { tot.fact += v.fact || 0; tot.plan += v.plan || 0; if (v.plan) tot.pf += v.fact || 0; } if (v.ok) { tot.fot += v.fot || 0; var td = fotToDate({ td: v.td, total: v.fot, fact: v.fact }); tot.ft += td.fot || 0; tot.rt += td.rv || 0; } });
   var h = '<div class="grid cards">' + card('Выручка', rub(tot.fact), 'по всем заведениям', '#5B6CFF') + card('План', rub(tot.plan), tot.plan ? 'выполнено ' + pc(tot.pf / tot.plan) : 'план не задан', '#12B5A6') +
-    card('ФОТ', rub(tot.fot), tot.fact ? pc(tot.fot / tot.fact) + ' от выручки' : '', '#FF8A3D') + '</div>';
+    card('ФОТ', rub(tot.fot), tot.rt ? pc(tot.ft / tot.rt) + ' от выручки (за прошедшие дни)' : '', '#FF8A3D') + '</div>';
   h += '<div class="sec">Заведения</div><div class="list">';
   d.venues.forEach(function (v) {
     if (!v.ok) { h += '<div class="row"><span><b>' + esc(v.name) + '</b><br><span class="mut">' + esc(v.error) + '</span></span></div>'; return; }
@@ -1282,7 +1381,6 @@ function drOp(kind, name, day) {
 }
 function drPendN() { var n = 0; (st.drPend || []).forEach(function (x) { n += Object.keys(x.ops).length; }); return n; }
 var DR_RETRY_MAX = 4, DR_RETRY_MS = 20000;
-function drPendHtml() { var vk = view() === 'tabel' ? 'tabel' : view() === 'sched' ? 'sched' : ''; if (vk && drN(vk)) return ''; /* плашка черновика на экране — «Сохраняю…» внутри неё */ var n = drPendN(), w = (st.drPend || []).some(function (x) { return x.wait; }); return n ? '<div class="dpend">⏳ Сохраняю…' + (w ? ' таблица занята, жду' : '') + '</div>' : ''; }
 // Ячейка табеля с учётом черновика: [часы, смена, деньги] и комментарий
 function tCell(r, di) {
   var c = r.cells[di], op = drOp('tabel', r.name, di + 1);
@@ -1297,7 +1395,7 @@ function drBar(kind) {
   var n = drN(kind); if (!n) return '';
   var w = n % 10 === 1 && n % 100 !== 11 ? 'изменение' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'изменения' : 'изменений');
   return '<div class="dbar"><span><b>Не сохранено: ' + n + ' ' + w + '</b>' + (kind === 'sched' ? '<label class="dnt"><input type="checkbox" id="drnotify"' + (st.drNotify ? ' checked' : '') + '> сообщить сотрудникам</label>' : '') + '</span>' +
-    '<button class="btn alt inline" data-a="drundo_' + kind + '">Отменить</button><button class="btn inline" data-a="drsave_' + kind + '">💾 Сохранить</button>' + (drPendN() ? '<div class="dsv">⏳ Сохраняю…</div>' : '') + '</div>';
+    '<button class="btn alt inline" data-a="drundo_' + kind + '">Отменить</button><button class="btn inline" data-a="drsave_' + kind + '">💾 Сохранить</button>' + '</div>';
 }
 function drSave(kind) {
   var d = st.dr && st.dr[kind]; if (!d || !Object.keys(d.ops).length) return Promise.resolve();
@@ -1328,7 +1426,6 @@ function drSave(kind) {
     cache = {};
     if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(r.errors && r.errors.length ? 'warning' : 'success');
     if (r.errors && r.errors.length) info('Сохранено не всё', (kind === 'tabel' ? 'Табель' : 'График') + ': сохранено ' + r.saved + '. Не получилось:\n' + r.errors.join('\n'));
-    else toast('✓ ' + (kind === 'tabel' ? 'Табель' : 'График') + ' сохранён');
     if (same) load(true); else render(); // суммы подтянутся тихо
   }, function (e) {
     st.drPend = (st.drPend || []).filter(function (x) { return x !== pend; });
@@ -1452,7 +1549,8 @@ function openRevDetail(k) {
   if (k === 'fot') {
     var fd = {}; (d.fotByRole || []).forEach(function (r) { fd[dept(r.role)] = (fd[dept(r.role)] || 0) + r.total; });
     DEPTS.forEach(function (k) { if (fd[k] !== undefined) rows.push(kvRow(esc(k), rub(fd[k]) + (d.fot ? ' · ' + pc(fd[k] / d.fot) : ''))); });
-    rows.push(kvRow('<b>Итого</b>', rub(d.fot || 0) + (d.totals.fact ? ' · ' + pc(d.fot / d.totals.fact) + ' от выручки' : ''), d.totals.fact ? okc(-d.fot / d.totals.fact, -0.3) : ''));
+    var _td = d.fotTD && d.fotTD.rev ? d.fotTD.fot / d.fotTD.rev : (d.totals.fact ? d.fot / d.totals.fact : 0);
+    rows.push(kvRow('<b>Итого</b>', rub(d.fot || 0) + (d.totals.fact ? ' · ' + pc(_td) + ' от выручки' + (d.fotTD && d.fotTD.part ? ' ' + fotSub(d.fotTD) : '') : ''), d.totals.fact ? okc(-_td, -0.3) : ''));
   } else {
     var arr = { fact: d.fact, plan: d.plan, pct: d.pct, check: d.check, bar: d.bar }[k] || [], tot = 0;
     for (var i = 0; i < d.days; i++) {
@@ -1489,7 +1587,7 @@ function viewRev(d) {
   var NOCLICK = ['fact', 'pct', 'bar']; // эти карточки — просто цифры, без окна
   var ck = function (k, l, v, s, c) { return NOCLICK.indexOf(k) >= 0 ? '<div>' + card(l, v, s, c) + '</div>' : '<div data-rd="' + k + '" style="cursor:pointer">' + card(l, v, s, c) + '</div>'; };
   var h = '<div class="grid cards">' + ck('fact', 'Факт', rub(t.fact), t.plan ? pc(t.fact / t.plan) + ' от плана месяца' : '', '#5B6CFF') + ck('plan', 'План', rub(t.plan), '', '#12B5A6') + ck('pct', 'Выполнение на сегодня', ptd.plan ? pc(ptd.fact / ptd.plan) : '—', ptd.plan ? 'к плану прошедших дней · ' + rub(ptd.plan) : 'ещё нет выручки', ptd.plan && ptd.fact >= ptd.plan ? '#3BB273' : '#FF8A3D') +
-    ck('check', 'Средний чек', rub(t.check), '', '#F5B83D') + ck('bar', 'Н/Ф Наличные', rub(t.bar), t.fact ? pc(t.bar / t.fact) + ' от выручки' : '', '#7A5BFF') + (d.fot !== undefined ? ck('fot', 'ФОТ', rub(d.fot), t.fact ? pc(d.fot / t.fact) + ' от выручки' : '', '#E5484D') : '') + '</div>';
+    ck('check', 'Средний чек', rub(t.check), '', '#F5B83D') + ck('bar', 'Н/Ф Наличные', rub(t.bar), t.fact ? pc(t.bar / t.fact) + ' от выручки' : '', '#7A5BFF') + (d.fot !== undefined ? ck('fot', 'ФОТ', rub(d.fot), (d.fotTD && d.fotTD.rev ? pc(d.fotTD.fot / d.fotTD.rev) : t.fact ? pc(d.fot / t.fact) : '') + (t.fact ? ' от выручки' + (d.fotTD && d.fotTD.part ? ' ' + fotSub(d.fotTD) : '') : ''), '#E5484D') : '') + '</div>';
   var pc0 = d.pcal || {};
   h += '<div class="wkcols">' + weeksOf(d.days).map(function (days) {
     var f = 0, pl = 0; days.forEach(function (x) { f += d.fact[x - 1] || 0; pl += d.plan[x - 1] || 0; });
@@ -1623,7 +1721,7 @@ function viewPayAll(d) {
   var p = d.pay || { rows: [], total: 0, hours: 0, byRole: [] }, h = '', io = d.iiko || {};
   if (p.err) h += '<div class="msg" style="margin-bottom:10px">Пересчёт не прошёл: ' + esc(p.err) + '</div>';
   var paid = p.rows.filter(function (r) { return r.total || r.hours; });
-  h += '<div class="grid cards">' + card('Начислено', rub(p.total), paid.length + ' из ' + p.rows.length + ' чел.', '#3BB273') + card('Выручка', rub(io.fact || p.fact || 0), (io.barTO || io.kitTO || io.svcTO ? 'Бар ' + rub(io.barTO || 0) + ' · Кухня ' + rub(io.kitTO || 0) + ' · Услуги ' + rub(io.svcTO || 0) : 'по складам — нет данных'), '#5B6CFF') + ((isOwner() || can('money')) ? '<div data-a="paytab_fot" style="cursor:pointer" title="Открыть ФОТ">' + card('ФОТ от выручки', fotToDate(p).rv ? pc(fotToDate(p).fot / fotToDate(p).rv) : '—', (fotToDate(p).part ? 'по ' + fotToDate(p).last + ' число · ' : '') + '📊 подробнее ›', '#FF8A3D') + '</div>' : card('ФОТ от выручки', p.fact ? pc(p.total / p.fact) : '—', '', '#FF8A3D')) + '</div>';
+  h += '<div class="grid cards">' + card('Начислено', rub(p.total), paid.length + ' из ' + p.rows.length + ' чел.', '#3BB273') + card('Выручка', rub(io.fact || p.fact || 0), (io.barTO || io.kitTO || io.svcTO ? 'Бар ' + rub(io.barTO || 0) + ' · Кухня ' + rub(io.kitTO || 0) + ' · Услуги ' + rub(io.svcTO || 0) : 'по складам — нет данных'), '#5B6CFF') + ((isOwner() || can('money')) ? '<div data-a="paytab_fot" style="cursor:pointer" title="Открыть ФОТ">' + card('ФОТ от выручки', fotToDate(p).rv ? pc(fotToDate(p).fot / fotToDate(p).rv) : '—', (fotToDate(p).part ? fotSub(fotToDate(p)) + ' · ' : '') + '📊 подробнее ›', '#FF8A3D') + '</div>' : card('ФОТ от выручки', p.fact ? pc(p.total / p.fact) : '—', '', '#FF8A3D')) + '</div>';
   var when = io.at ? new Date(io.at) : null;
   h += '<div class="tools" style="justify-content:flex-end;margin-top:8px">' + iikoBtn(when, io.err) + '</div>';
   if (!p.rows.length) return h + '<div class="empty">Сотрудников пока нет.<br>Добавьте их: Настройки → Сотрудники → «+ Сотрудник».</div>';
@@ -1666,7 +1764,9 @@ function openAudits() {
     actions: [{ label: 'Сохранить и пересчитать', run: function (v) { return api('kpi_save', { audits: { fin: v.fin, os: v.os, video: v.video }, auditAmnesty: !!v.amn }).then(function () { cache = {}; load(); payFreshSoon(true); }); } }, { label: 'Отмена', sec: true }] });
 }
 // ФОТ к выручке за дни, которые уже были (с выручкой): оклад расписан на весь месяц вперёд, иначе процент раздут.
+function fotSub(td) { return td.part ? 'за 1–' + td.last + ' число' : ''; }
 function fotToDate(p) {
+  if (p && p.td) return { fot: p.td.fot, rv: p.td.rev, part: p.td.part, last: p.td.last };
   var fd = p.fact_daily || [], dl = p.daily || [], last = 0, fot = 0, rv = 0;
   fd.forEach(function (x, i) { if (Number(x) > 0) last = i + 1; });
   if (!last || !dl.length) return { fot: p.total || 0, rv: p.fact || 0, part: false };
@@ -1725,7 +1825,7 @@ function openFotRole(role) {
 function viewFot(d) {
   var avg = d.hours ? d.total / d.hours : 0, tabs0 = '<div class="tools" style="margin-bottom:12px">' + (st.tab === 'pay' ? '<button class="btn alt inline" data-a="paytab_wait">← Начисления</button>' : '') + '<button class="btn alt inline" data-a="fotpdf">📄 PDF-отчёт по ФОТ</button></div>';
   var pdfBtn = '';
-  var h = tabs0 + '<div class="grid cards">' + card('ФОТ за месяц', rub(d.total), '', '#FF8A3D') + card('% от выручки', d.fact ? pc(d.pct) : '—', d.fact ? 'выручка ' + rub(d.fact) : 'нет выручки', d.pct > 0.3 ? '#E5484D' : '#3BB273') + card('Часы', num(d.hours), '', '#5B6CFF') + '</div>';
+  var h = tabs0 + '<div class="grid cards">' + card('ФОТ за месяц', rub(d.total), '', '#FF8A3D') + card('% от выручки', d.fact ? pc(d.pct) : '—', d.fact ? (d.td && d.td.part ? fotSub(d.td) + ' · выручка ' + rub(d.td.rev) : 'выручка ' + rub(d.fact)) : 'нет выручки', d.pct > 0.3 ? '#E5484D' : '#3BB273') + card('Часы', num(d.hours), '', '#5B6CFF') + '</div>';
   var _f = '<div class="chart"><div class="t">ФОТ по дням</div>' + chartBars(d.daily, { color: '#FF8A3D' }) + '</div>';
   var dp = d.daily.map(function (x, i) { return d.fact_daily[i] > 0 ? x / d.fact_daily[i] * 100 : 0; });
   _f += '<div class="chart"><div class="t">ФОТ в % от выручки по дням</div>' + chartBars(dp, { color: function (i) { return dp[i] > 30 ? '#E5484D' : '#3BB273'; } }) + '</div>';
@@ -1745,13 +1845,13 @@ function viewFot(d) {
 }
 function openFotPdf() {
   var t = st.me.today;
-  openModal({ title: 'PDF-отчёт по ФОТ', note: 'Соберу начисления за период и пришлю PDF-файл вам в личные сообщения бота.',
-    fields: [{ id: 'from', label: 'С даты', type: 'date', value: t }, { id: 'to', label: 'По дату', type: 'date', value: t }],
-    actions: [{ label: 'Смена (сегодня)', run: function () { return fotPdf(t, t); } },
-      { label: 'Неделя', run: function () { return fotPdf(ymdAdd(t, -6), t); } },
-      { label: 'Этот месяц', run: function () { return fotPdf(t.substr(0, 8) + '01', t); } },
-      { label: 'Свой период', run: function (v) { if (!v.from || !v.to) { info('Период', 'Заполните обе даты.'); return 'stay'; } return fotPdf(v.from, v.to); } },
-      { label: 'Отмена', sec: true }] });
+  var y = +t.substr(0, 4), m = +t.substr(5, 2) - 1; if (m < 1) { m = 12; y--; }
+  var pm = y + '-' + ('0' + m).slice(-2), pmEnd = pm + '-' + ('0' + new Date(y, m, 0).getDate()).slice(-2);
+  openModal({ title: 'PDF-отчёт по ФОТ', note: 'За какой период? Пришлю PDF вам в личные сообщения бота.',
+    actions: [{ label: 'Сегодня', run: function () { return fotPdf(t, t); } },
+      { label: 'Текущий месяц', run: function () { return fotPdf(t.substr(0, 8) + '01', t); } },
+      { label: 'Прошедший месяц', run: function () { return fotPdf(pm + '-01', pmEnd); } },
+      { label: '📅 Свой период', sec: true, run: function () { openCal({ mode: 'range', noPre: true, onPick: function (r) { fotPdf(r.from, r.to); } }); return 'stay'; } }] });
 }
 function fotPdf(from, to) {
   openModal({ title: 'Готовлю PDF…', busy: true });
@@ -1953,7 +2053,7 @@ function openArch(i) {
 // Убрать человека из архива совсем (владелец): карточка, логины, строки с текущего месяца. Прошлые месяцы табеля и ЗП остаются.
 function archDelAct(x) {
   if (!isOwner()) return [];
-  return [{ label: '🗑 Удалить из архива', danger: true, sec: true, run: function () {
+  return [{ label: '🗑 Удалить из архива', danger: true, sec: true, opens: true, run: function () {
     openModal({ title: 'Удалить «' + x.name + '» из архива?', note: 'Человек пропадёт из архива и списков, логин удалится.', closeAll: true, busyText: 'Удаляю…',
       fields: [{ id: 'full', label: 'Удалить полностью — не показывать и в прошлых месяцах табеля и зарплаты', type: 'check', value: true }],
       actions: [{ label: 'Удалить', danger: true, run: function (v) { return api('fired_del', { name: x.name, full: !!v.full }).then(function (r) { st.data = r; cache = {}; snapDrop(); st.m = null; render(); toast('✓ Удалён' + (v.full ? ' полностью' : ' из архива')); return 'stay'; }); } }, { label: 'Отмена', sec: true }] });
@@ -2132,7 +2232,7 @@ function buildStaff(name) {
     if (r.canRights) { o2.probation = !!v.probation; o2.probSalary = v.probation ? v.probSalary : ''; }
     return api('staff_save', o2).then(function (res) { staffDone(res); });
   } }];
-  if (p && r.canRights) acts.push({ label: '🗑 Удалить сотрудника отовсюду', danger: true, sec: true, run: function () { confirmDo('Удалить «' + p.name + '» отовсюду?', 'Уберу карточку, строки в табеле, ЗП и графике с текущего месяца, логин и привязку Telegram. Прошлые месяцы останутся как история. Отменить нельзя.', 'Удалить', function () { return api('emp_delete', { name: p.name }).then(function (res) { cache = {}; st.m = null; load(); info('Удалено', p.name + ': очищено мест — ' + res.removed.length); return 'stay'; }); }); return 'stay'; } });
+  if (p && r.canRights) acts.push({ label: '🗑 Удалить сотрудника отовсюду', danger: true, sec: true, opens: true, run: function () { confirmDo('Удалить «' + p.name + '» отовсюду?', 'Уберу карточку, строки в табеле, ЗП и графике с текущего месяца, логин и привязку Telegram. Прошлые месяцы останутся как история. Отменить нельзя.', 'Удалить', function () { return api('emp_delete', { name: p.name }).then(function (res) { cache = {}; st.m = null; load(); info('Удалено', p.name + ': очищено мест — ' + res.removed.length); return 'stay'; }); }); return 'stay'; } });
   acts.push({ label: 'Закрыть', sec: true });
   var m = {
     title: p ? p.name : 'Новый сотрудник', note: noteBits.join('\n'),
@@ -2670,7 +2770,7 @@ function openAcc(login, dd, emp) {
       { id: 'tgoff', label: '📱 Telegram привязан — входит без пароля. Отвязать (выйдет на всех устройствах)', type: 'check', value: false, showIf: function () { return !!(a && a.tg); } },
       { id: 'nohours', label: '🚫 Запретить ставить часы в табеле (смотреть табель можно)', type: 'check', value: !!(a && a.noHours), showIf: function () { return !(a && a.level === 'владелец'); } }],
     actions: [{ label: 'Сохранить', run: function (v) { return api('acc_save', { orig: a ? a.login : '', login: v.login, password: v.pw, level: a ? a.level : 'сотрудник', venue: v.venue, employee: v.emp, active: !!v.active, email: v.mail, noHours: !!v.nohours, tgUnbind: !!v.tgoff }).then(function (r) { if (r.newsess) sessSet(r.newsess, true); put(r); cache = {}; }); } }]
-      .concat(a ? [{ label: 'Удалить логин', danger: true, run: function () { confirmDo('Удалить логин «' + a.login + '»?', 'Человек больше не сможет войти под ним.', 'Удалить', function () { return api('acc_del', { login: a.login }).then(function (r) { put(r); cache = {}; }); }); return 'stay'; } }] : []) });
+      .concat(a ? [{ label: 'Удалить логин', danger: true, opens: true, run: function () { confirmDo('Удалить логин «' + a.login + '»?', 'Человек больше не сможет войти под ним.', 'Удалить', function () { return api('acc_del', { login: a.login }).then(function (r) { put(r); cache = {}; }); }); return 'stay'; } }] : []) });
 }
 
 // ───── проверка iiko ─────
@@ -2828,6 +2928,7 @@ function titleOf(v) { var m = { wait: 'pay', tabel: 'tabel', sched: 'sched', rev
 var TITLES = { dash: 'Сводка', my: 'Мои смены', sched: 'График смен', staff: 'Сотрудники', tabel: 'Табель', rev: 'План', wait: 'Зарплата', fot: 'Зарплата', logins: 'Сотрудники', arch: 'Сотрудники', offers: 'Офферы', more: 'Ещё', menu: 'Настройки', cfg: 'Сотрудники', acc: 'Доступ и права', ven: 'Подключение iiko', ptypes: 'Типы оплат', reps: 'Зарплата в личку', look: 'Дизайн' };
 
 function render() {
+  if (HOLD) { st.holdRender = true; return; } // держат кнопку удаления — перерисуем, когда отпустят
   if (st.login) { renderLogin(); return; }
   if (!st.me) { app.innerHTML = st.err ? '<div class="err">' + esc(st.err) + '</div>' : (st.sess || inTg() ? miniLoader() : barLoader()); return; } // вошёл (обновил страницу) — маленькое окошко; бармен во весь экран — только перед входом
   sceneOff(); var sd0 = document.getElementById('side'); if (sd0 && sd0.style.display === 'none') sd0.style.display = '';
@@ -2841,7 +2942,7 @@ function render() {
   var tabsEl = document.getElementById('tabs'), tabsFolds = [];
   tabsEl.querySelectorAll('details.fd').forEach(function (d) { if (d.open) { var s = d.querySelector('summary'); if (s) tabsFolds.push(s.textContent); } });
   var shEl = tabsEl.querySelector('.sheet>div'), shTop = shEl ? shEl.scrollTop : 0, shTitle = st.mTitle0;
-  tabsEl.innerHTML = nav.tabs + modalHtml() + ctxHtml() + calHtml() + (st.toast ? '<div class="toast">' + esc(st.toast) + '</div>' : '') + drPendHtml();
+  tabsEl.innerHTML = nav.tabs + modalHtml() + ctxHtml() + calHtml() + (st.toast ? '<div class="toast">' + esc(st.toast) + '</div>' : '') + svPill();
   st.mTitle0 = st.m ? st.m.title : null;
   if (shTop && st.m && st.m.title === shTitle) { var sh2 = tabsEl.querySelector('.sheet>div'); if (sh2) sh2.scrollTop = shTop; }
   if (tabsFolds.length) tabsEl.querySelectorAll('details.fd').forEach(function (d) { var s = d.querySelector('summary'); if (s && tabsFolds.indexOf(s.textContent) >= 0) d.open = true; });
@@ -2963,7 +3064,7 @@ document.addEventListener('click', function (e) {
   if (a === 'accadd') { openAcc(''); return; }
   if (t.hasAttribute('data-cx')) { var it = st.ctx.items[Number(t.getAttribute('data-cx'))]; st.ctx = null; render(); it.fn(); return; }
   if (a === 'ctxclose') { st.ctx = null; render(); return; }
-  if (t.hasAttribute('data-act')) { runAction(Number(t.getAttribute('data-act'))); return; }
+  if (t.hasAttribute('data-act')) { if (t.classList.contains('hold')) return; runAction(Number(t.getAttribute('data-act'))); return; }
   if (t.hasAttribute('data-cal')) { var cp = t.getAttribute('data-cal'), cq = cp.indexOf('|'); if (cp === 'bg') { if (e.target !== t) return; cp = 'close'; cq = -1; } calAct(cq < 0 ? cp : cp.substr(0, cq), cq < 0 ? '' : cp.substr(cq + 1)); return; }
   if (t.hasAttribute('data-dp')) { pickDate(t.getAttribute('data-dp')); return; }
   if (t.hasAttribute('data-sf')) { st.sr = st.data; buildStaff(st.data.staff[Number(t.getAttribute('data-sf'))].name); return; }
@@ -2983,8 +3084,8 @@ document.addEventListener('click', function (e) {
     st.m.fields.forEach(function (x) { if (vals[x.id] !== undefined) x.value = vals[x.id]; if (x.id === p[0]) { x.value = p[1]; x.open = false; } });
     render(); return;
   }
-  if (a === 'close') { if (e.target === t && !st.m.busy) closeModal(); return; }
-  if (a === 'mclose') { if (st.m && !st.m.busy) closeModal(); return; }
+  if (a === 'close') { if (e.target === t) closeModal(); return; }
+  if (a === 'mclose') { if (st.m) closeModal(); return; }
   if (a === 'attcfg') { openAttCfg(); return; }
   if (a === 'mback') { if (st.m && !st.m.busy) modalBack(); return; }
   if (t.hasAttribute('data-rx')) { var rx = t.getAttribute('data-rx'), i = rx.indexOf('|'); repAct(rx.substr(0, i), rx.substr(i + 1)); return; }
