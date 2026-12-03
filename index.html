@@ -126,6 +126,10 @@ html.gbrand .tb th,html.gbrand .tb td.nm{background:rgba(40,25,17,.92)}
 .bl .tw{animation:blTw 1.8s infinite}.bl .tw:nth-child(2n){animation-delay:.6s}.bl .tw:nth-child(3n){animation-delay:1.2s}
 @media (prefers-reduced-motion:reduce){.bl *{animation:none!important}}
 .inl{min-height:calc(100vh - 220px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--mut);font-size:15px}.inl i{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ind);animation:inlSp .8s linear infinite}@keyframes inlSp{to{transform:rotate(360deg)}}
+.thk svg{width:150px;height:auto;transform-origin:50% 100%;animation:thkSway 3.2s ease-in-out infinite}.thk .thkt{font-weight:600;color:var(--fg);opacity:.85}
+.thk .evg-bub{transform-box:fill-box;transform-origin:0 100%;animation:thkBub 3.2s ease-in-out infinite}.thk .evg-dot{animation:thkDot 1.2s ease-in-out infinite}.thk .evg-dot:nth-of-type(4){animation-delay:.2s}.thk .evg-dot:nth-of-type(5){animation-delay:.4s}
+@keyframes thkSway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}@keyframes thkBub{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes thkDot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.thk svg,.thk .evg-bub{animation:none}.thk .evg-dot{animation-duration:2.4s}}
 .blm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:900;display:flex;align-items:center;gap:12px;padding:14px 22px 14px 14px;border-radius:20px;background:var(--sheetbg,#fff);color:var(--fg);border:1px solid var(--line);box-shadow:0 16px 44px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);animation:blmIn .35s var(--e-pill,ease-out)}.blm b{font-size:15px}.blm .bld{display:flex;gap:5px;margin-top:6px}.blm .bld i{width:6px;height:6px;border-radius:50%;background:var(--ind,#2fb3a0);animation:bld 1.2s infinite ease-in-out}.blm .bld i:nth-child(2){animation-delay:.15s}.blm .bld i:nth-child(3){animation-delay:.3s}.blmi{width:52px;height:66px;flex:none}.blmi svg{width:100%;height:100%}@keyframes blmIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%)}}
 .bscene{position:fixed;inset:0;z-index:890;background:#120b07;overflow:hidden;transition:opacity .45s ease}.bscene.out{opacity:0}
 .bscene svg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -190,6 +194,7 @@ table.tb{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%
 .tb td.d button{background:var(--day);color:#1C1C1E!important}.tb td.n button{background:var(--night);color:#1C1C1E!important}.tb td.u button{background:var(--boost);color:#1C1C1E!important}.tb td.d button *,.tb td.n button *,.tb td.u button *{color:#1C1C1E!important}
 .tb td button small{display:block;color:rgba(27,36,55,.65);font-size:10px}
 .tb td.nomark button{background:none}
+.tb td .stm{display:block;font-size:9px;font-weight:600;line-height:1;opacity:.8;letter-spacing:-.2px}
 .tb td.d,.tb td.n,.tb td.u{padding:3px;background:none}.tb td.d>div,.tb td.n>div,.tb td.u>div{border-radius:6px;height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.tb td.d>div{background:var(--day);color:#1C1C1E}.tb td.n>div{background:var(--night);color:#1C1C1E}.tb td.u>div{background:var(--boost);color:#1C1C1E}.tb td.o{padding:3px;background:none}.tb td.o button,.tb td.o>div{border-radius:6px;border:1.5px dashed var(--bad);color:var(--bad)!important;font-weight:700;background:color-mix(in srgb,var(--bad) 10%,transparent)}.tb td.o>div{height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.tb td.d button,.tb td.n button,.tb td.u button{border-radius:6px}
 .sheet{position:fixed;inset:0;background:rgba(20,28,48,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
 .sheet>div{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom))}
@@ -304,9 +309,16 @@ details.cb>summary::before{content:none}
 @keyframes fadeOnly{from{opacity:0}}
 .ord .eyb{width:auto!important;padding:0 10px!important;display:inline-flex;align-items:center;gap:6px;font-size:12px}.ord .eyb.off{opacity:.45}
 .tb td .pln{opacity:.45;font-weight:600;border:1px dashed currentColor;border-radius:6px;padding:0 4px}
-.nedg{display:grid;grid-template-columns:1fr 84px 84px;gap:8px 10px;align-items:center;margin-top:10px}.nedg input{text-align:center;padding:10px}.nedg .mut{font-size:12px;text-align:center}
+.nedg.stg{grid-template-columns:1fr 130px;max-width:420px}.nedg{display:grid;grid-template-columns:1fr 84px 84px;gap:8px 10px;align-items:center;margin-top:10px}.nedg input{text-align:center;padding:10px}.nedg .mut{font-size:12px;text-align:center}
 .dpend{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:29;background:var(--sheetbg,#fff);color:var(--fg);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;background:#1C1C1E;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.25);}
+.nst{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top) + var(--tgtop,0px));width:min(380px,calc(100vw - 24px));transform:translateX(-50%);z-index:1200;transition:height 300ms cubic-bezier(.23,1,.32,1)}
+.nst:empty{display:none}
+.ntc{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-start;gap:10px;padding:12px 10px 12px 14px;border-radius:16px;background:var(--sheetbg,#fff);color:var(--fg);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.16);overflow:hidden;cursor:pointer;transform-origin:50% 0;transition:transform 300ms cubic-bezier(.23,1,.32,1),opacity 200ms ease,height 300ms cubic-bezier(.23,1,.32,1);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.ntc.back>*{opacity:0;transition:opacity 150ms ease}.ntc>*{transition:opacity 200ms ease 60ms}
+.ntd{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--ind)}.ntc.ok .ntd{background:var(--ok)}.ntc.bad .ntd{background:var(--bad)}
+.ntb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.3}.ntb b{font-weight:650}.ntb span{color:var(--mut);font-size:13px;white-space:pre-line}
+.ntx{flex:none;width:26px;height:26px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:18px;line-height:1;cursor:pointer}.ntx:hover{background:var(--line)}
+@media (prefers-reduced-motion: reduce){.nst,.ntc{transition:opacity 150ms ease}}
 @keyframes tIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
 .pmbt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:12px 0 14px}.pmbt .btn{font-size:14px;padding:11px 8px;margin:0}
 @media(max-width:520px){.pmbt{grid-template-columns:1fr 1fr}.pmbt .btn:first-child{grid-column:1/-1}}
@@ -525,6 +537,7 @@ function applySafe() {
   var a = tg.safeAreaInset || {}, c = tg.contentSafeAreaInset || {}, t = (a.top || 0) + (c.top || 0);
   if (!t && tg.isFullscreen) t = 76;
   document.body.style.paddingTop = t ? t + 'px' : '';
+  document.documentElement.style.setProperty('--tgtop', (t || 0) + 'px');
 }
 if (tg) { try { ['safeAreaChanged', 'contentSafeAreaChanged', 'fullscreenChanged', 'viewportChanged'].forEach(function (ev) { tg.onEvent && tg.onEvent(ev, applySafe); }); } catch (e) {} document.addEventListener('DOMContentLoaded', applySafe); setTimeout(applySafe, 300); setTimeout(applySafe, 1500); }
 var MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
@@ -585,7 +598,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-03o';
+var APP_VER = '2026-12-03p';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -619,7 +632,7 @@ function initLocal() {
   if (t === 'look') {
     var ord = d.roles.slice().sort(roleCmp(d.ui));
     var no = d.nav.order.filter(function (k) { return NAVBASE.indexOf(k) >= 0; }); NAVBASE.forEach(function (k) { if (no.indexOf(k) < 0) no.push(k); });
-    var nv = d.nav || {}; st.lk = { labels: Object.assign({}, nv.labels || {}), rn: Object.assign({}, nv.rn || {}), rc: Object.assign({}, nv.rc || {}), theme: Object.assign({}, nv.theme || {}), hl: d.ui.hl.slice(), needs: (function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { var v = needNorm(o[k]); if (v) r[k] = v; }); return r; })(JSON.parse(JSON.stringify(d.ui.needs))), roleOrder: ord, roleHidden: d.ui.roleHidden.slice(), roleHiddenS: (d.ui.roleHiddenS || []).slice(), navOrder: no, navHidden: d.nav.hidden.slice(), msg: '' };
+    var nv = d.nav || {}; st.lk = { labels: Object.assign({}, nv.labels || {}), rn: Object.assign({}, nv.rn || {}), rc: Object.assign({}, nv.rc || {}), theme: Object.assign({}, nv.theme || {}), hl: d.ui.hl.slice(), shiftTime: Object.assign({ d: '', n: '' }, d.ui.shiftTime || {}), needs: (function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { var v = needNorm(o[k]); if (v) r[k] = v; }); return r; })(JSON.parse(JSON.stringify(d.ui.needs))), roleOrder: ord, roleHidden: d.ui.roleHidden.slice(), roleHiddenS: (d.ui.roleHiddenS || []).slice(), navOrder: no, navHidden: d.nav.hidden.slice(), msg: '' };
   }
 }
 function shiftMonth(delta) {
@@ -1025,6 +1038,7 @@ var BL_TXT = ['Евгенич смешивает данные…', 'Считае
 // Евгенич — общий персонаж (по фото): чёрная кепка-тракер, тёмные волосы до плеч, борода, светлый кардиган с чёрным узором.
 // pose: 'lean' — облокотился на стойку, 'point' — показывает рукой, 'polish' — протирает бокал. uid — уникальный префикс id.
 function evgSvg(pose, uid) {
+  var th = pose === 'think', px = th ? 2.4 : 0, py = th ? -2.2 : 0; // думает — глаза вверх-вправо, бровь поднята
   var u = uid || 'e', skin = '#e8b089', hair = '#3a281d', card = '#eee6d6', ink = '#1b1b1b';
   var pat = '<pattern id="' + u + 'p" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="' + card + '"/><rect x="5" y="5" width="3.2" height="3.2" fill="' + ink + '"/></pattern>' +
     '<pattern id="' + u + 'z" width="24" height="14" patternUnits="userSpaceOnUse"><rect width="24" height="14" fill="' + card + '"/><path d="M0 11 L6 3 L12 11 L18 3 L24 11" stroke="' + ink + '" stroke-width="2.4" fill="none"/></pattern>' +
@@ -1036,9 +1050,9 @@ function evgSvg(pose, uid) {
     '<path d="M68 92 Q70 128 100 131 Q130 128 132 92 Q127 113 100 117 Q73 113 68 92Z" fill="' + hair + '" opacity=".9"/>' +
     '<path d="M85 105 Q100 98 115 105 Q108 109 100 107 Q92 109 85 105Z" fill="' + hair + '"/>' +
     '<path d="M88 110 Q100 120 112 110 Q100 116 88 110Z" fill="#4a1e14"/>' +
-    '<path d="M80 78 Q87 72 95 76 M105 76 Q113 72 120 78" stroke="' + hair + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+    '<path d="' + (th ? 'M80 75 Q87 67 95 72 M105 77 Q113 75 120 78' : 'M80 78 Q87 72 95 76 M105 76 Q113 72 120 78') + '" stroke="' + hair + '" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
     '<g class="evg-eyes"><ellipse class="evg-blink" cx="88" cy="88" rx="5.2" ry="3.8" fill="#fff"/><ellipse class="evg-blink" cx="112" cy="88" rx="5.2" ry="3.8" fill="#fff"/>' +
-    '<circle id="' + u + 'pl" cx="88" cy="88.4" r="2.6" fill="#2a1a12"/><circle id="' + u + 'pr" cx="112" cy="88.4" r="2.6" fill="#2a1a12"/>' +
+    '<circle id="' + u + 'pl" cx="' + (88 + px) + '" cy="' + (88.4 + py) + '" r="2.6" fill="#2a1a12"/><circle id="' + u + 'pr" cx="' + (112 + px) + '" cy="' + (88.4 + py) + '" r="2.6" fill="#2a1a12"/>' +
     '<path d="M82 86 Q88 82 94 86 M106 86 Q112 82 118 86" stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>' +
     '<circle cx="78" cy="100" r="5" fill="#f08f7a" opacity=".25"/><circle cx="122" cy="100" r="5" fill="#f08f7a" opacity=".25"/>' +
     '<path d="M68 70 Q60 92 66 108 Q70 92 74 80Z M132 70 Q140 92 134 108 Q130 92 126 80Z" fill="' + hair + '"/>';
@@ -1050,6 +1064,12 @@ function evgSvg(pose, uid) {
   else if (pose === 'polish') arms = '<path d="M40 178 Q34 210 72 214" stroke="url(#' + u + 'p)" stroke-width="24" fill="none" stroke-linecap="round"/><circle cx="78" cy="213" r="9" fill="' + skin + '"/>' +
     '<g transform="translate(86 186)"><path d="M-14 -24 h28 l-4 30 h-20z" fill="#bfe9ff" opacity=".35" stroke="#fff" stroke-opacity=".85" stroke-width="2"/><path d="M-11 -6 h22 l-2 12 h-18z" fill="#e8a33a" opacity=".85"/><rect x="-2" y="6" width="4" height="12" fill="#fff" opacity=".8"/><rect x="-9" y="17" width="18" height="3" rx="1.5" fill="#fff" opacity=".8"/></g>' +
     '<g class="evg-rag"><path d="M160 178 Q166 210 112 200" stroke="url(#' + u + 'p)" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M96 190 q16 -8 26 4 q-6 12 -26 6z" fill="#f4efe6"/><circle cx="110" cy="198" r="8" fill="' + skin + '"/></g>';
+  else if (th) arms = // одна рука поперёк, другой подпёр подбородок, указательный палец у щеки
+    '<path d="M164 176 Q172 212 124 208 Q92 206 64 206" stroke="url(#' + u + 'p)" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M164 176 Q172 212 124 208 Q92 206 64 206" stroke="' + ink + '" stroke-opacity=".1" stroke-width="24" fill="none" stroke-linecap="round"/>' +
+    '<path d="M40 176 Q40 214 62 206 Q80 198 86 142" stroke="url(#' + u + 'p)" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 176 Q40 214 62 206 Q80 198 86 142" stroke="' + ink + '" stroke-opacity=".08" stroke-width="22" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="88" cy="130" r="10" fill="' + skin + '"/><path d="M84 124 Q80 112 76 104" stroke="' + skin + '" stroke-width="5.5" fill="none" stroke-linecap="round"/>' +
+    '<g class="evg-bub"><circle cx="140" cy="56" r="3.2" fill="#fff" opacity=".9"/><circle cx="151" cy="43" r="5" fill="#fff" opacity=".9"/><ellipse cx="174" cy="22" rx="24" ry="15" fill="#fff"/>' +
+    '<circle class="evg-dot" cx="164" cy="22" r="3" fill="#2a1a12"/><circle class="evg-dot" cx="174" cy="22" r="3" fill="#2a1a12"/><circle class="evg-dot" cx="184" cy="22" r="3" fill="#2a1a12"/></g>';
   else arms = '<path d="M36 176 Q14 214 40 232 H86" stroke="url(#' + u + 'p)" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M164 176 Q186 214 160 232 H114" stroke="url(#' + u + 'p)" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="92" cy="232" rx="13" ry="8" fill="' + skin + '"/><ellipse cx="108" cy="232" rx="13" ry="8" fill="' + skin + '"/>';
   return '<defs>' + pat + '</defs>' + hairBack + body + head + cap + arms;
 }
@@ -1100,11 +1120,15 @@ window.addEventListener('pointermove', function (ev) {
   var sv = el.querySelector('svg'); if (sv) sv.style.transform = 'translate(' + (-nx * 16) + 'px,' + (-ny * 10) + 'px)';
 });
 function miniLoader() { sceneOff(); return '<div class="blm" role="status" aria-live="polite"><div class="blmi"><svg viewBox="40 20 120 140" aria-hidden="true">' + evgSvg('lean', 'mn') + '</svg></div><div><b>Загрузка…</b><div class="bld"><i></i><i></i><i></i></div></div></div>'; }
+// Внутри приложения, пока грузится экран: Евгенич думает (рука у подбородка, облачко с точками).
+var THINK_TXT = ['Жекич думает…', 'Считает смены…', 'Сверяется с iiko…', 'Листает таблицу…'];
+function thinkLoader() { return '<div class="inl thk" role="status" aria-live="polite"><svg viewBox="22 -2 178 200" aria-hidden="true">' + evgSvg('think', 'tk') + '</svg><span class="thkt">' + THINK_TXT[0] + '</span></div>'; }
 function barLoader() {
   sceneOn(); var side = document.getElementById('side'); if (side) side.style.display = 'none';
   return '<div class="bsl" role="status" aria-live="polite"><b class="blt">' + BL_TXT[Math.floor(Date.now() / 2600) % BL_TXT.length] + '</b><div class="bld"><i></i><i></i><i></i></div></div>';
 }
 // пока идёт загрузка — подпись под барменом меняется
+setInterval(function () { var el = document.querySelector('.thkt'); if (el) el.textContent = THINK_TXT[Math.floor(Date.now() / 2200) % THINK_TXT.length]; }, 2200);
 setInterval(function () { var el = document.querySelector('.bsl .blt'); if (el) el.textContent = BL_TXT[Math.floor(Date.now() / 2600) % BL_TXT.length]; }, 2600);
 function iikoBtn(at, err) {
   if (!(isOwner() || can('update'))) return '';
@@ -1142,7 +1166,7 @@ function viewDash(d) {
 // ───── мои смены ─────
 function viewMy(d) {
   var h = '<div class="grid cards">' + (d.hidePay ? '' : card('Заработано', rub(d.total), '', '#3BB273')) + card('Смен', d.days.length, d.hours + ' ч', '#5B6CFF') + (d.hidePay ? '' : card('Ставка в среднем', d.hours ? rub(d.total / d.hours) + '/ч' : '—', '', '#FF8A3D')) + '</div>';
-  var ph = (d.plan && d.plan.length) ? '<div class="sec">Мой график на месяц</div><div class="chips">' + d.plan.map(function (x) { return '<button style="cursor:default" class="' + (SHIFTCLS[x.shift] === 'n' ? '' : '') + '">' + x.day + ' ' + dow(d.year, d.month, x.day) + ' · ' + esc(x.shift.toLowerCase()) + '</button>'; }).join('') + '</div>' : '';
+  var ph = (d.plan && d.plan.length) ? '<div class="sec">Мой график на месяц</div><div class="chips">' + d.plan.map(function (x) { return '<button style="cursor:default" class="' + (SHIFTCLS[x.shift] === 'n' ? '' : '') + '">' + x.day + ' ' + dow(d.year, d.month, x.day) + ' · ' + esc(x.shift.toLowerCase() + (x.time ? ' с ' + x.time : '')) + '</button>'; }).join('') + '</div>' : '';
   if (!d.days.length) return h + ph + '<div class="empty">В этом месяце смен пока нет</div>';
   return h + ph + '<div class="sec">Смены</div><div class="list">' + d.days.map(function (x) {
     return '<button class="row" data-note="' + x.day + '" style="align-items:flex-start"><span class="dot ' + (SHIFTCLS[x.shift] || '') + '"></span><span style="flex:1"><b>' + x.day + ' ' + dow(d.year, d.month, x.day) + '</b><br><span class="mut">' +
@@ -1213,7 +1237,7 @@ function viewSched(d) {
       body += '<tr><td class="nm" data-ctx="semp|' + ri + '" title="' + esc(r.name + ' · ' + rn(r.role)) + '"><b>' + esc(tnm(r.name)) + '</b></td>' + r.cells.map(function (c0, di) {
         var c = sCell(r, di);
         if (isWork(c)) cnt[di][c === 'Ночь' ? 1 : 0]++;
-        var inner = c ? SHL[c] : '';
+        var tm = isWork(c) ? sTime(r, di) : '', inner = c ? SHL[c] + (tm ? '<span class="stm">' + esc(tm) + '</span>' : '') : '';
         return '<td class="' + (c ? (SHIFTCLS[c] || '') : 'nomark') + (sDirty(r, di) ? ' drf' : '') + '"' + (cn.edit ? ' data-ctx="sc|' + ri + '|' + (di + 1) + '"' : '') + '>' + (cn.edit ? '<button data-sc="' + ri + '|' + (di + 1) + '">' + inner + '</button>' : '<div style="padding:2px">' + inner + '</div>') + '</td>';
       }).join('') + '</tr>';
     });
@@ -1235,14 +1259,25 @@ function viewSched(d) {
   return '<div class="tw"><table class="tb">' + head + body + '</tbody></table></div>' + drBar('sched');
 }
 // Нажатие на ячейку графика: пусто → День → Ночь → пусто. Сохраняется кнопкой «Сохранить».
-function openSched(ri, day, x, y) {
-  var row = st.data.rows[ri], cur = sCell(row, day - 1) || '';
-  openCtx(x || 100, y || 100, [
-    { l: (cur === 'День' ? '✓ ' : '') + 'День', fn: function () { schedSet(ri, day, 'День'); } },
-    { l: (cur === 'Ночь' ? '✓ ' : '') + 'Ночь', fn: function () { schedSet(ri, day, 'Ночь'); } },
+function openSched(ri, day, x, y) { openCtx(x || 100, y || 100, schedItems(ri, day)); }
+function schedItems(ri, day) {
+  var row = st.data.rows[ri], cur = sCell(row, day - 1) || '', own = sTime(row, day - 1), ui = st.data.ui, mk = function (v) { var t = shiftAt(v, '', ui); return (cur === v && !own ? '✓ ' : '') + v + (t ? ' · ' + t : ''); };
+  return [
+    { l: mk('День'), fn: function () { schedSet(ri, day, 'День'); } },
+    { l: mk('Ночь'), fn: function () { schedSet(ri, day, 'Ночь'); } },
+    { l: (own ? '✓ Своё время · ' + own : 'Своё время…'), fn: function () { openSchedTime(ri, day); } },
     { l: (cur === 'Выходной' ? '✓ ' : '') + 'Выходной', fn: function () { schedSet(ri, day, 'Выходной'); } },
     { l: 'Стереть', fn: function () { schedSet(ri, day, ''); } }
-  ]);
+  ];
+}
+// «Своё время»: человек приходит не к общему времени смены, а к своему (например, к 14:00).
+function openSchedTime(ri, day) {
+  var row = st.data.rows[ri], cur = sCell(row, day - 1), d = st.data;
+  openModal({ title: 'Своё время', sub: row.name + ' · ' + day + ' ' + MONTHS_GEN[d.month - 1],
+    note: 'Ко скольки человек должен прийти в этот день. Общее время смен — в «Настройки → Отображение → Время смен».',
+    fields: [{ id: 'sh', label: 'Смена', type: 'chips', options: ['День', 'Ночь'], value: cur === 'Ночь' ? 'Ночь' : 'День', half: true },
+      { id: 't', label: 'Прийти к', type: 'time', value: sTime(row, day - 1) || shiftAt(cur === 'Ночь' ? 'Ночь' : 'День', '', d.ui) || '', half: true }],
+    actions: [{ label: 'Поставить', run: function (v) { if (!/^\d{1,2}:\d{2}$/.test(v.t || '')) throw new Error('Укажите время, например 14:00.'); schedSet(ri, day, v.sh || 'День', v.t); } }] });
 }
 function ctxFor(t, x, y) {
   var p = t.getAttribute('data-ctx').split('|'), items = [], d = st.data;
@@ -1253,7 +1288,7 @@ function ctxFor(t, x, y) {
     if (tDirty(row, day - 1)) items.push({ l: 'Вернуть как было', fn: function () { delete dr('tabel').ops[row.name + '|' + day]; render(); } });
   } else if (p[0] === 'sc' && d && d.can && d.can.edit) {
     var sr = +p[1], sd = +p[2];
-    items.push({ l: 'День', fn: function () { schedSet(sr, sd, 'День'); } }, { l: 'Ночь', fn: function () { schedSet(sr, sd, 'Ночь'); } }, { l: 'Выходной', fn: function () { schedSet(sr, sd, 'Выходной'); } }, { l: 'Стереть', fn: function () { schedSet(sr, sd, ''); } });
+    items = items.concat(schedItems(sr, sd));
   } else if (p[0] === 'semp' && d && d.can && d.can.edit) {
     var se = d.rows[+p[1]];
     items.push({ l: 'Очистить график на месяц', danger: true, fn: function () { se.cells.forEach(function (c, di) { if (sCell(se, di)) drPut('sched', se.name, di + 1, { shift: '' }); }); } });
@@ -1471,6 +1506,10 @@ function tCell(r, di) {
 function tNote(r, di) { var op = drOp('tabel', r.name, di + 1); return op && op.note !== undefined ? op.note : (r.notes && r.notes[di]) || ''; }
 function tDirty(r, di) { return !!(st.dr && st.dr.tabel && st.dr.tabel.key === drKey() && st.dr.tabel.ops[r.name + '|' + (di + 1)]); }
 function sCell(r, di) { var op = drOp('sched', r.name, di + 1); return op ? op.shift : r.cells[di]; }
+// Своё время прихода в ячейке графика ('' — общее время смены из «Отображения»).
+function sTime(r, di) { var op = drOp('sched', r.name, di + 1); return op ? (op.time || '') : ((r.times && r.times[di]) || ''); }
+// Во сколько приходить: своё время, иначе общее (день / ночь).
+function shiftAt(c, own, ui) { var t = (ui && ui.shiftTime) || {}; return own || (c === 'Ночь' ? t.n : c === 'День' ? t.d : '') || ''; }
 function sDirty(r, di) { return !!(st.dr && st.dr.sched && st.dr.sched.key === drKey() && st.dr.sched.ops[r.name + '|' + (di + 1)]); }
 function drBar(kind) {
   var n = drN(kind); if (!n) return '';
@@ -1500,7 +1539,7 @@ function drSave(kind) {
     var sd = st.data, same = sd && sd.rows && drKey() === pend.key && view() === (kind === 'tabel' ? 'tabel' : 'sched');
     if (same) ops.forEach(function (o) {
       var row = sd.rows.filter(function (x) { return x.name === o.name; })[0]; if (!row) return;
-      if (kind === 'sched') { row.cells[o.day - 1] = o.shift || ''; return; }
+      if (kind === 'sched') { row.cells[o.day - 1] = o.shift || ''; if (o.time || row.times) { if (!row.times) row.times = row.cells.map(function () { return ''; }); row.times[o.day - 1] = o.time || ''; } return; }
       if (o.hours !== undefined) { var old = row.cells[o.day - 1]; row.cells[o.day - 1] = o.hours > 0 ? [o.hours, o.shift, old ? old[2] : 0] : (old && old[2] ? ['', '', old[2]] : null); }
       if (o.note !== undefined) { if (!row.notes) row.notes = row.cells.map(function () { return ''; }); row.notes[o.day - 1] = o.note; }
     });
@@ -1534,14 +1573,14 @@ function needNorm(v) {
   return { wd: [Number((v.wd || [])[0]) || 0, Number((v.wd || [])[1]) || 0], we: [Number((v.we || [])[0]) || 0, Number((v.we || [])[1]) || 0] };
 }
 function needOf(needs, role) { var k = String(role || '').toLowerCase(), r = null; Object.keys(needs || {}).forEach(function (x) { var xl = x.toLowerCase(); if (xl === k || (k === 'официант' && xl.indexOf('официант') === 0)) r = needs[x]; }); return r; }
-function schedSet(ri, day, sh) { var row = st.data.rows[ri]; if (sh === (row.cells[day - 1] || '')) { delete dr('sched').ops[row.name + '|' + day]; render(); } else drPut('sched', row.name, day, { shift: sh }); }
+function schedSet(ri, day, sh, tm) { var row = st.data.rows[ri]; tm = isWork(sh) ? (tm || '') : ''; if (sh === (row.cells[day - 1] || '') && tm === ((row.times && row.times[day - 1]) || '')) { delete dr('sched').ops[row.name + '|' + day]; render(); } else drPut('sched', row.name, day, { shift: sh, time: tm }); }
 // График: нажали на число — кто выходит; владелец отмечает день выходным (в плане такие дни считаются с коэффициентом).
 function openSchedDay(day) {
   var d = st.data, ui = d.ui || {}, w = new Date(d.year, d.month - 1, day).getDay(), red = d.pcal && d.pcal.red ? !!d.pcal.red[day - 1] : false, holi = d.pcal && d.pcal.holi ? d.pcal.holi[day - 1] : '';
   var h = '', all = 0;
   deptGroups(d.rows, ui).forEach(function (g) {
     var rows = [];
-    g.idx.forEach(function (ri) { var r = d.rows[ri], c = sCell(r, day - 1); if (isWork(c)) rows.push(kvRow('<b>' + esc(r.name) + '</b><br><span class="mut" style="font-size:12px">' + esc(rn(r.role)) + '</span>', esc(String(c).toLowerCase()))); });
+    g.idx.forEach(function (ri) { var r = d.rows[ri], c = sCell(r, day - 1); if (isWork(c)) { var at = shiftAt(c, sTime(r, day - 1), ui); rows.push(kvRow('<b>' + esc(r.name) + '</b><br><span class="mut" style="font-size:12px">' + esc(rn(r.role)) + '</span>', esc(String(c).toLowerCase() + (at ? ' с ' + at : '')))); } });
     if (!rows.length) return; all += rows.length;
     h += '<div class="sec" style="margin-top:12px">' + esc(g.name) + ' · ' + rows.length + ' чел.</div>' + rows.join('');
   });
@@ -1623,7 +1662,51 @@ function prefetch() {
     setTimeout(function () { if (cache[key]) return; api(x[1]).then(function (d) { cachePut(key, d); snapPut(key, d); }).catch(function () {}); }, 400 + i * 300);
   });
 }
-function toast(msg) { st.toast = msg; render(); clearTimeout(st.toastT); st.toastT = setTimeout(function () { st.toast = ''; render(); }, 2200); }
+function toast(msg) { notify(msg, '', '', NOTE_SHORT_MS); }
+// ───── уведомления стопкой (по мотивам Kokonut UI «Notification stack») ─────
+// Сверху экрана, не закрывают работу: новое ложится сверху, старые выглядывают снизу карточкой поменьше.
+// Наведи мышь или нажми — стопка раскрывается списком. Сами пропадают через 5 с (пока раскрыта — ждут).
+var NOTE_MS = 5000, NOTE_SHORT_MS = 2600, NOTE_MAX = 4, NOTE_PEEK = 3, NOTE_GAP = 8;
+var NT = { list: [], open: false, el: null, id: 0 };
+function notify(title, text, kind, ms) {
+  if (!NT.el) { NT.el = document.createElement('div'); NT.el.className = 'nst'; NT.el.setAttribute('role', 'status'); NT.el.setAttribute('aria-live', 'polite'); document.body.appendChild(NT.el);
+    NT.el.addEventListener('mouseenter', function () { ntOpen(true); }); NT.el.addEventListener('mouseleave', function () { ntOpen(false); });
+    NT.el.addEventListener('click', function (e) { var x = e.target.closest('[data-ntx]'); if (x) { ntDrop(+x.getAttribute('data-ntx')); return; } ntOpen(!NT.open); }); }
+  var n = { id: ++NT.id, ms: ms || NOTE_MS, t0: Date.now() }, el = document.createElement('div');
+  el.className = 'ntc' + (kind ? ' ' + kind : '');
+  el.innerHTML = '<i class="ntd"></i><div class="ntb"><b>' + esc(title) + '</b>' + (text ? '<span>' + esc(text) + '</span>' : '') + '</div><button class="ntx" data-ntx="' + n.id + '" aria-label="Закрыть">×</button>';
+  n.el = el; NT.el.appendChild(el); NT.list.unshift(n);
+  while (NT.list.length > NOTE_MAX) ntDrop(NT.list[NT.list.length - 1].id, true);
+  el.style.opacity = '0'; el.style.transform = 'translateY(-110%) scale(.96)';
+  requestAnimationFrame(function () { requestAnimationFrame(ntLayout); });
+  ntTimer(n);
+  if (tg && tg.HapticFeedback) try { tg.HapticFeedback.notificationOccurred(kind === 'bad' ? 'error' : 'success'); } catch (e) {}
+}
+function ntTimer(n) { clearTimeout(n.tm); n.tm = setTimeout(function () { if (NT.open) { ntTimer(n); return; } ntDrop(n.id); }, n.ms); }
+function ntDrop(id, now) {
+  var i = NT.list.map(function (x) { return x.id; }).indexOf(id); if (i < 0) return;
+  var n = NT.list.splice(i, 1)[0]; clearTimeout(n.tm);
+  if (now || !motionOk()) n.el.remove();
+  else { n.el.style.pointerEvents = 'none'; n.el.style.opacity = '0'; n.el.style.transform += ' translateY(-12px)'; setTimeout(function () { n.el.remove(); }, MOTION.fade[0] + 100); }
+  if (!NT.list.length) NT.open = false;
+  ntLayout();
+}
+function ntOpen(v) { if (NT.open === v) return; NT.open = v; if (!v) NT.list.forEach(ntTimer); ntLayout(); }
+function ntLayout() {
+  var y = 0, h0 = NT.list.length ? NT.list[0].el.offsetHeight : 0;
+  NT.el.classList.toggle('open', NT.open);
+  NT.list.forEach(function (n, i) {
+    var e = n.el, hide = !NT.open && i >= NOTE_PEEK;
+    // свёрнуто: карточки одной высоты с первой, каждая следующая ниже на 10px и меньше на 5%; раскрыто — списком
+    e.style.height = NT.open || i === 0 ? '' : h0 + 'px';
+    e.style.transform = NT.open ? 'translateY(' + y + 'px)' : 'translateY(' + (i * 10) + 'px) scale(' + (1 - i * 0.05) + ')';
+    e.style.opacity = hide ? '0' : '1';
+    e.style.zIndex = String(NOTE_MAX - i);
+    e.classList.toggle('back', !NT.open && i > 0);
+    y += e.offsetHeight + NOTE_GAP;
+  });
+  NT.el.style.height = (NT.open ? y : h0 + Math.min(NT.list.length - 1, NOTE_PEEK - 1) * 10) + 'px';
+}
 // Недели месяца ровно по 7 дней: 1–7, 8–14, 15–21, 22–28, 29–…
 function weeksOf(days) { var w = []; for (var a = 1; a <= days; a += 7) { var x = []; for (var d = a; d <= Math.min(days, a + 6); d++) x.push(d); w.push(x); } return w; }
 // ───── выручка и метрики ─────
@@ -1648,10 +1731,20 @@ function openRevDetail(k) {
     if (k !== 'pct' && k !== 'check') rows.push(kvRow('<b>Итого</b>', rub(tot)));
   }
   var cc = d.checkCfg || {}, how = k === 'check' ? '<div class="mut" style="font-size:12px;margin:8px 0 0">Средний чек = выручка ÷ (гости за столами + гости бара). ' + (cc.barTable ? 'Гости бара — гости за столом ' + esc(cc.barTable) + ' ÷ ' + String(cc.divisor || 2).replace('.', ',') + '.' : 'Гости бара — гости за столами ÷ ' + String(cc.divisor || 2).replace('.', ',') + ' (стол бара не задан).') + '</div>' : '';
+  if (k === 'fact' && isOwner()) how = '<div class="sec" style="margin-top:0">Что считать фактической выручкой</div><div class="chips" style="margin-bottom:6px">' +
+    [['disc', 'Со скидкой'], ['full', 'Без скидки']].map(function (o) { return '<button data-a="revsum_' + o[0] + '" class="' + ((d.revSum || 'disc') === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') +
+    '</div><div class="mut" style="font-size:12px;margin-bottom:12px">Со скидкой — сколько реально заплатили гости. Без скидки — по ценам меню, до скидок. После выбора месяц пересчитается из iiko (до минуты).</div>';
   if (k === 'check' && isOwner()) how += '<div style="text-align:right;margin-top:10px"><button type="button" class="lnk" data-a="checkcfg">настройки</button></div>';
-  openModal({ title: names[k] + ' · ' + MONTHS[st.month - 1].toLowerCase(), html: '<div style="margin-bottom:6px">' + (rows.length ? rows.join('') : '<div class="empty">Пока нет данных</div>') + how + '</div>', actions: [{ label: 'Закрыть', sec: true }] });
+  openModal({ title: names[k] + ' · ' + MONTHS[st.month - 1].toLowerCase(), html: '<div style="margin-bottom:6px">' + (k === 'fact' ? how : '') + (rows.length ? rows.join('') : '<div class="empty">Пока нет данных</div>') + (k === 'fact' ? '' : how) + '</div>', actions: [{ label: 'Закрыть', sec: true }] });
 }
 // Настройка среднего чека (только владелец): стол бара и на сколько делить его гостей.
+function setRevSum(sum) {
+  if (!st.data || (st.data.revSum || 'disc') === sum) return;
+  st.data.revSum = sum; st.m = null; render();
+  notify('Пересчитываю выручку', (sum === 'full' ? 'Без скидки' : 'Со скидкой') + '. Месяц подтягивается из iiko — до минуты.');
+  api('rev_cfg', { sum: sum }).then(function (r) { cache = {}; st.data = r; render(); if (r.updErr) notify('Не пересчиталось', 'Настройка сохранена, но iiko не ответила. Нажмите «Обновить из iiko» позже.', 'bad'); else notify('Готово', 'Факт пересчитан ' + (sum === 'full' ? 'без скидки' : 'со скидкой') + '.', 'ok'); })
+    .catch(function (e) { notify('Не сохранилось', e.message, 'bad'); load(true); });
+}
 function openCheckCfg() {
   var cc = (st.data && st.data.checkCfg) || {};
   if (!cc.allTables) { openModal({ title: 'Как считается средний чек', note: 'Загружаю список столов из iiko…', busy: true, actions: [{ label: 'Отмена', sec: true }] });
@@ -1670,9 +1763,9 @@ function viewRev(d) {
   if (d.missing && monthCanMake()) return monthAuto();
   if (d.missing) return '<div class="empty">Нет листа «Информация» за этот месяц.<br>Он появится сам, или нажмите «Весь месяц из iiko» в Настройках.</div>';
   var t = d.totals, ptd = planToDate(d);
-  var NOCLICK = ['fact', 'pct', 'bar']; // эти карточки — просто цифры, без окна
+  var NOCLICK = isOwner() ? ['pct', 'bar'] : ['fact', 'pct', 'bar']; // эти карточки — просто цифры, без окна; «Факт» владелец открывает — там настройка скидки
   var ck = function (k, l, v, s, c) { return NOCLICK.indexOf(k) >= 0 ? '<div>' + card(l, v, s, c) + '</div>' : '<div data-rd="' + k + '" style="cursor:pointer">' + card(l, v, s, c) + '</div>'; };
-  var h = '<div class="grid cards">' + ck('fact', 'Факт', rub(t.fact), t.plan ? pc(t.fact / t.plan) + ' от плана месяца' : '', '#5B6CFF') + ck('plan', 'План', rub(t.plan), '', '#12B5A6') + ck('pct', 'Выполнение на сегодня', ptd.plan ? pc(ptd.fact / ptd.plan) : '—', ptd.plan ? 'к плану прошедших дней · ' + rub(ptd.plan) : 'ещё нет выручки', ptd.plan && ptd.fact >= ptd.plan ? '#3BB273' : '#FF8A3D') +
+  var h = '<div class="grid cards">' + ck('fact', 'Факт' + (d.revSum === 'full' ? ' без скидки' : ''), rub(t.fact), t.plan ? pc(t.fact / t.plan) + ' от плана месяца' : '', '#5B6CFF') + ck('plan', 'План', rub(t.plan), '', '#12B5A6') + ck('pct', 'Выполнение на сегодня', ptd.plan ? pc(ptd.fact / ptd.plan) : '—', ptd.plan ? 'к плану прошедших дней · ' + rub(ptd.plan) : 'ещё нет выручки', ptd.plan && ptd.fact >= ptd.plan ? '#3BB273' : '#FF8A3D') +
     ck('check', 'Средний чек', rub(t.check), '', '#F5B83D') + ck('bar', 'Н/Ф Наличные', rub(t.bar), t.fact ? pc(t.bar / t.fact) + ' от выручки' : '', '#7A5BFF') + (d.fot !== undefined ? ck('fot', 'ФОТ', rub(d.fot), (d.fotTD && d.fotTD.rev ? pc(d.fotTD.fot / d.fotTD.rev) : t.fact ? pc(d.fot / t.fact) : '') + (t.fact ? ' от выручки' + (d.fotTD && d.fotTD.part ? ' ' + fotSub(d.fotTD) : '') : ''), '#E5484D') : '') + '</div>';
   var pc0 = d.pcal || {};
   h += '<div class="wkcols">' + weeksOf(d.days).map(function (days) {
@@ -2108,10 +2201,11 @@ function viewCfg(d) {
 function fireEmp(name, role) {
   openModal({ title: 'Уволить: ' + name, note: (role ? rn(role) + '. ' : '') + 'Укажите последний рабочий день.\n\nЧто будет: человек пропадёт из табеля, графика, зарплаты и списков, вход в приложение выключится. Отработанные смены и начисления останутся в тех месяцах, где он работал, а итог (период, смены, часы, ЗП) — в «Сотрудники → Архив». Вернуть можно там же.',
     fields: [{ id: 'd', label: 'Последний рабочий день', type: 'date', value: (st.me && st.me.today) || '' }],
-    actions: [{ label: 'Уволить', danger: true, run: function (v) { return api('emp_status', { name: name, status: 'уволен', date: v.d }).then(function (r) { cache = {}; st.m = null; load(); var f = r.fired && r.fired.stats; info('Уволен', name + (f ? '\nОтработал: ' + firedSum(f) : '')); return 'stay'; }); } }, { label: 'Отмена', sec: true }] });
+    closeAll: true, // после «Уволить» закрываются все окна (и карточка человека), итог — уведомлением сверху
+    actions: [{ label: 'Уволить', danger: true, run: function (v) { return api('emp_status', { name: name, status: 'уволен', date: v.d }).then(function (r) { cache = {}; st.m = null; load(); var f = r.fired && r.fired.stats; notify('Уволен: ' + name, f ? 'Отработал: ' + firedSum(f) : 'Итог — в «Сотрудники → Архив».', 'ok'); }); } }, { label: 'Отмена', sec: true }] });
 }
 function unfireEmp(name) {
-  confirmDo('Вернуть на работу?', name + ' снова появится в табеле и списках, его логин включится обратно.', 'Вернуть', function () { return api('emp_status', { name: name, status: 'работает' }).then(function () { cache = {}; st.m = null; load(); return 'stay'; }); });
+  confirmDo('Вернуть на работу?', name + ' снова появится в табеле и списках, его логин включится обратно.', 'Вернуть', function () { return api('emp_status', { name: name, status: 'работает' }).then(function () { cache = {}; st.m = null; load(); notify('Вернули на работу', name, 'ok'); }); });
 }
 function firedSum(f) { return (f.from ? ruDate(f.from) + ' – ' + ruDate(f.last || f.from) + ' · ' : '') + f.shifts + ' смен · ' + num(f.hours) + ' ч · ≈ ' + rub(f.pay); }
 function viewArch(d) {
@@ -2903,6 +2997,7 @@ function viewLook(d) {
   h += fold('Названия должностей', '<div class="sub2">Название и цвет должности в приложении. Таблица не меняется.</div>' + (d.roles.length ? '<div class="nmg">' + d.roles.map(function (r) {
     return '<div class="rnrow"><input type="color" data-rcl="' + esc(r) + '" value="' + (k.rc[r] || rcol(r)) + '"><div><label class="f" style="margin-top:0">' + esc(r) + '</label><input type="text" maxlength="30" data-rnm="' + esc(r) + '" value="' + esc(k.rn[r] || '') + '" placeholder="' + esc(rn(r)) + '"></div></div>'; }).join('') + '</div>' : '<div class="empty">Должностей пока нет</div>'));
   h += fold('Подсветка дней в табеле', '<div class="chips">' + WDORD.map(function (w) { return '<button data-lx="hl|' + w + '" class="' + (k.hl.indexOf(w) >= 0 ? 'on' : '') + '">' + WD[w] + '</button>'; }).join('') + '</div>');
+  h += fold('Время смен', '<div class="sub2">Ко скольки приходить на дневную и ночную смену. Видно в «Графике» (нажмите на число) и в сообщениях сотрудникам. Отдельному человеку на отдельный день — в «Графике» → ячейка → «Своё время».</div><div class="nedg stg"><span>Дневная смена с</span><input type="time" data-stime="d" value="' + esc(k.shiftTime.d || '') + '"><span>Ночная смена с</span><input type="time" data-stime="n" value="' + esc(k.shiftTime.n || '') + '"></div>');
   h += fold('Сколько людей нужно в смену', '<div class="sub2">В «Графике» под должностью появится строка «Не хватает днём / ночью». Выходные и праздники — красные дни календаря. Пусто или 0 — не проверять.</div>' + (d.roles.length ? d.roles.map(function (role) {
     var n = needNorm(k.needs[role]) || { wd: [0, 0], we: [0, 0] }, inp = function (blk, s) { return '<input type="number" min="0" max="99" inputmode="numeric" data-need="' + esc(role) + '|' + blk + '|' + s + '" value="' + (n[blk][s] || '') + '" placeholder="0">'; };
     return '<div class="card nedc" style="margin-bottom:10px;box-shadow:none;border:1px solid var(--line)"><b style="text-transform:capitalize">' + esc(rn(role)) + '</b>' +
@@ -2932,7 +3027,7 @@ function lookAct(a, x) {
   else if (a === 'save') {
     var labels = {}, rnm = {}; Object.keys(k.labels).forEach(function (z) { if (k.labels[z]) labels[z] = k.labels[z]; }); Object.keys(k.rn).forEach(function (z) { if (k.rn[z]) rnm[z] = k.rn[z]; });
     st.m = null; render();
-    api('ui_save', { ui: { hl: k.hl, needs: k.needs, roleOrder: k.roleOrder, roleHidden: k.roleHidden, roleHiddenS: k.roleHiddenS }, nav: Object.assign({}, nav0(), { order: k.navOrder, hidden: k.navHidden, labels: labels, rn: rnm, rc: k.rc, theme: k.theme }) }).then(function (r) { st.m = null; st.me.nav = r.nav; applyTheme(); st.data = r; render(); })
+    api('ui_save', { ui: { hl: k.hl, shiftTime: k.shiftTime, needs: k.needs, roleOrder: k.roleOrder, roleHidden: k.roleHidden, roleHiddenS: k.roleHiddenS }, nav: Object.assign({}, nav0(), { order: k.navOrder, hidden: k.navHidden, labels: labels, rn: rnm, rc: k.rc, theme: k.theme }) }).then(function (r) { st.m = null; st.me.nav = r.nav; applyTheme(); st.data = r; render(); })
       .catch(function (e) { st.m = null; info('Не сохранилось', 'Перезагрузите страницу и попробуйте ещё раз.'); }); return;
   }
   render();
@@ -2997,9 +3092,6 @@ function motionIn() {
     cx.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 150, easing: EASE.out });
     if (bg) bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: EASE.out });
   }
-  var ts = document.querySelector('.toast');
-  if (ts && st.toast !== st.toastShown) { st.toastShown = st.toast; ts.animate([{ opacity: 0, transform: 'translate(-50%,-100%)' }, { opacity: 1, transform: 'translate(-50%,0)' }], { duration: MOTION.pop[0], easing: EASE.ease }); }
-  if (!st.toast) st.toastShown = '';
 }
 function sidePill(fromTop, fromH) {
   var side = document.getElementById('side'), p = side && side.querySelector('.sdp'), on = side && side.querySelector('button[data-tab].on');
@@ -3027,7 +3119,7 @@ function render() {
   var tabsEl = document.getElementById('tabs'), tabsFolds = [];
   tabsEl.querySelectorAll('details.fd').forEach(function (d) { if (d.open) { var s = d.querySelector('summary'); if (s) tabsFolds.push(s.textContent); } });
   var shEl = tabsEl.querySelector('.sheet>div'), shTop = shEl ? shEl.scrollTop : 0, shTitle = st.mTitle0;
-  tabsEl.innerHTML = nav.tabs + modalHtml() + ctxHtml() + calHtml() + (st.toast ? '<div class="toast">' + esc(st.toast) + '</div>' : '') + svPill();
+  tabsEl.innerHTML = nav.tabs + modalHtml() + ctxHtml() + calHtml() + svPill();
   st.mTitle0 = st.m ? st.m.title : null;
   if (shTop && st.m && st.m.title === shTitle) { var sh2 = tabsEl.querySelector('.sheet>div'); if (sh2) sh2.scrollTop = shTop; }
   if (tabsFolds.length) tabsEl.querySelectorAll('details.fd').forEach(function (d) { var s = d.querySelector('summary'); if (s && tabsFolds.indexOf(s.textContent) >= 0) d.open = true; });
@@ -3039,7 +3131,7 @@ function render() {
   var body;
   if (v === 'menu') body = viewMenu();
   else if (v === 'more') body = viewMore();
-  else if (st.loading) body = '<div class="inl"><i></i><span>Загрузка…</span></div>'; // внутри приложения — без бармена (бармен только перед входом)
+  else if (st.loading) body = thinkLoader(); // внутри приложения — думающий Евгенич (просьба владельца 03.12)
   else if (st.err) body = '<div class="err">Не загрузилось. Перезагрузите страницу.<div class="tools" style="margin-top:10px"><button class="btn inline" data-a="reload">Перезагрузить</button></div></div>';
   else if (v === 'ptypes') body = viewPtypes();
   else if (!st.data) body = '';
@@ -3088,6 +3180,7 @@ document.addEventListener('change', function (e) {
   if (el.hasAttribute('data-rcl')) { st.lk.rc[el.getAttribute('data-rcl')] = el.value; return; }
   if (el.hasAttribute('data-rnm')) { st.lk.rn[el.getAttribute('data-rnm')] = el.value.trim(); return; }
   if (el.hasAttribute('data-th')) { var tk = el.getAttribute('data-th'); st.lk.theme[tk] = el.value; if (tk === 'ind' || tk === 'ind2') delete st.lk.theme.preset; applyTheme(st.lk.theme); return; }
+  if (el.hasAttribute('data-stime')) { st.lk.shiftTime[el.getAttribute('data-stime')] = /^\d{1,2}:\d{2}$/.test(el.value) ? el.value : ''; return; }
   if (el.hasAttribute('data-need')) { var nd = el.getAttribute('data-need').split('|'), o = st.lk.needs[nd[0]] = needNorm(st.lk.needs[nd[0]]) || { wd: [0, 0], we: [0, 0] }; o[nd[1]][Number(nd[2])] = Math.max(0, Math.min(99, Math.round(Number(el.value) || 0))); return; }
   if (el.id === 'f_venue' && st.m && st.m.onVenue) {
     var keep = values(); st.m.fields.forEach(function (x) { if (keep[x.id] !== undefined) x.value = keep[x.id]; });
@@ -3193,6 +3286,7 @@ document.addEventListener('click', function (e) {
   }
   else if (a === 'tour') startTour();
   else if (a === 'checkcfg') openCheckCfg();
+  else if (a.indexOf('revsum_') === 0) setRevSum(a.slice(7));
   else if (a === 'regok' || a === 'regno') { regDecide(Number(t.getAttribute('data-i')), a === 'regok'); return; }
   else if (a === 'mymode') { lsSet('gj_mode', t.getAttribute('data-m')); applyTheme(); render(); }
   else if (a === 'thmode') { lsSet('gj_mode', themeNext()); applyTheme(); render(); }
