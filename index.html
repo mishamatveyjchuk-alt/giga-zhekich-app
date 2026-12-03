@@ -27,7 +27,6 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--ind);outline-offset:2px;border-radius:8px}
 .btn:active,.row:active,.lgv button:active,.tabs button:active{transform:scale(.98)}
-.btn,.row,.lgv button,.tabs button{transition:transform .08s ease}
 html{color-scheme:light}
 body{margin:0;font:15px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg);padding-top:calc(env(safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
 button{font:inherit;cursor:pointer}
@@ -61,7 +60,7 @@ html.sidec .sdt i{transform:rotate(180deg)}
 html.sidec .side .lb{opacity:0;transform:translateX(-10px);transition-delay:0s}
 html.sidec .side button[data-tab]{padding-left:13px;padding-right:13px}
 html.sidec .side .sdp{left:12px;right:12px}
-@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important}}
+@media (prefers-reduced-motion:reduce){*{transition-property:opacity,color,background-color,border-color!important}.prs{scale:1}}
 /* фирменная тема «Евгенич» */
 html.gbrand body{background-attachment:fixed}
 html.gbrand .top h1,html.gbrand .side h2{color:#FFF1E2;text-shadow:0 0 6px rgba(255,190,140,.55),0 0 18px rgba(255,120,60,.35);letter-spacing:.01em}
@@ -272,7 +271,7 @@ details.cb>summary::before{content:none}
 .fhalf{display:inline-block;vertical-align:top;width:calc(50% - 6px)}.fhalf.r{margin-left:12px}@media(max-width:420px){.fhalf{width:100%}.fhalf.r{margin-left:0}}
 .sheet .mx{position:sticky;top:0;float:right;width:34px;height:34px;border-radius:50%;border:0;background:var(--pill,#F2F2F7);color:var(--fg);font-size:15px;cursor:pointer;z-index:2}
 .sheet .mback{display:inline-block;border:0;background:none;color:var(--ind);font:inherit;font-size:15px;font-weight:600;padding:2px 0 10px;cursor:pointer}
-.sheet>div{touch-action:pan-y}.sheet>div.drag{transition:none}.sheet>div.snap{transition:transform .2s ease-out}
+.sheet>div{touch-action:pan-y}.sheet>div.drag{transition:none}.sheet>div.snap{transition:transform 200ms cubic-bezier(0.23, 1, 0.32, 1)}
 .msub{font-size:13px;color:var(--ind);font-weight:600;margin:0 0 12px}
 .cpay{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;margin-top:10px;border-top:1px solid var(--line);font-size:15px}.cpay b{font-size:18px;font-variant-numeric:tabular-nums}
 .cpi{margin-top:10px}.cpd{box-shadow:none;border:1px solid var(--line);margin:4px 0 10px}
@@ -285,8 +284,8 @@ details.cb>summary::before{content:none}
 .okc path{stroke-dasharray:16;stroke-dashoffset:0}.an .okc path{animation:okDraw .3s .1s cubic-bezier(.23,1,.32,1) both}
 @keyframes okDraw{from{stroke-dashoffset:16}}
 .btn.ls-load{opacity:1!important}.btn.ls-ok{background:var(--ok,#3BB273)!important;color:#fff!important;opacity:1!important}
-.btn.ls-ok.an{animation:lsPop var(--d-pop,.45s) var(--e-pop,cubic-bezier(.23,1,.32,1)) both}
-@keyframes lsPop{from{transform:scale(.96)}to{transform:none}}
+.btn.ls-ok.an{animation:lsPop 160ms cubic-bezier(0.23, 1, 0.32, 1) both}
+@keyframes lsPop{from{transform:scale(.97)}to{transform:none}}
 .ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em;flex:none}
 .rico{display:inline-flex;align-items:center;justify-content:center;font-size:21px;color:var(--ind)}
 .cal .gr{touch-action:none}
@@ -297,13 +296,14 @@ details.cb>summary::before{content:none}
 .btn.hold .bl0{position:relative}.btn.hold .hl1{display:none}.btn.hold.holding .hl0{display:none}.btn.hold.holding .hl1{display:inline-flex;animation:lsIn .2s cubic-bezier(.23,1,.32,1) both}
 .btn.dng.ls-load,.btn.dng.ls-ok{background:var(--bad,#E5484D)!important;color:#fff!important}
 .svp{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:31;display:flex;align-items:center;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;background:var(--sheetbg,#fff);color:var(--fg);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);pointer-events:none}
-.svp.an{animation:svIn var(--d-pop,.45s) var(--e-pop,cubic-bezier(.23,1,.32,1)) both}
-@keyframes svIn{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+.svp.in{animation:svIn 400ms ease both}
+@keyframes svIn{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
 .svp.ls-ok{background:var(--ok,#3BB273);color:#fff;border-color:transparent}.svp.ls-err{background:var(--bad,#E5484D);color:#fff;border-color:transparent}
 @media(max-width:759px){.svp{bottom:calc(84px + env(safe-area-inset-bottom))}}
-@media(prefers-reduced-motion:reduce){.an .bl1,.an .bl2,.svp.an,.btn.ls-ok.an,.an .okc path{animation:none}}
+@media(prefers-reduced-motion:reduce){.an .bl1,.an .bl2,.svp.in{animation:fadeOnly 200ms ease both}.btn.ls-ok.an{animation:none}}
+@keyframes fadeOnly{from{opacity:0}}
 .dpend{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:29;background:var(--sheetbg,#fff);color:var(--fg);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;background:#1C1C1E;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.25);animation:tIn .2s ease-out}
+.toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;background:#1C1C1E;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.25);}
 @keyframes tIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
 .pmbt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:12px 0 14px}.pmbt .btn{font-size:14px;padding:11px 8px;margin:0}
 @media(max-width:520px){.pmbt{grid-template-columns:1fr 1fr}.pmbt .btn:first-child{grid-column:1/-1}}
@@ -582,7 +582,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-03m';
+var APP_VER = '2026-12-03n';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -629,18 +629,13 @@ function setVenue(id) { st.venue = id; load(); }
 // ───── оформление, названия ─────
 // Пружины. Значения — из примеров DesignBookmark (Command button, Sidebar collapse): жёсткость k, затухание c, масса m.
 // Движение пружины считаем один раз и отдаём в CSS как кривую linear() + длительность: --e-<имя>, --d-<имя>.
-var SPRINGS = { press: [520, 34, 0.6], open: [300, 28, 1], soft: [260, 24, 1], pill: [380, 28, 1], lbl: [300, 26, 1], arrow: [300, 22, 1], fade: [420, 32, 1], pop: [520, 16, 1] };
-function springCss(k, c, m) {
-  var x = 0, v = 0, dt = 1 / 600, t = 0, pts = [0], next = 1 / 60;
-  while (t < 2) { var a = (-k * (x - 1) - c * v) / m; v += a * dt; x += v * dt; t += dt; if (t >= next) { pts.push(Math.round(x * 1000) / 1000); next += 1 / 60; } if (t > 0.1 && Math.abs(1 - x) < 0.001 && Math.abs(v) < 0.01) break; }
-  pts.push(1);
-  return { e: 'linear(' + pts.join(',') + ')', d: Math.round(t * 1000) + 'ms' };
-}
+// Движение — по правилам Эмиля Ковальски: появление/уход — сильный ease-out, движение по экрану — ease-in-out,
+// UI быстрее 300 мс; окна и шторки — до 500 мс; тосты — 400 мс ease. Те же переменные --e-*/--d-*, что и раньше.
+var EASE = { out: 'cubic-bezier(0.23, 1, 0.32, 1)', inout: 'cubic-bezier(0.77, 0, 0.175, 1)', drawer: 'cubic-bezier(0.32, 0.72, 0, 1)', ease: 'ease' };
+var MOTION = { press: [160, 'out'], open: [250, 'out'], soft: [300, 'drawer'], pill: [220, 'inout'], lbl: [200, 'out'], arrow: [200, 'inout'], fade: [150, 'out'], pop: [400, 'ease'] };
 (function () {
-  var ok = false; try { ok = CSS.supports('transition-timing-function', 'linear(0, 1)'); } catch (e) {}
   var r = document.documentElement.style;
-  Object.keys(SPRINGS).forEach(function (n) { var s = SPRINGS[n], c = springCss(s[0], s[1], s[2]); r.setProperty('--e-' + n, ok ? c.e : 'cubic-bezier(.23,1,.32,1)'); r.setProperty('--d-' + n, ok ? c.d : '320ms'); });
-  try { if (localStorage.getItem('gj_sidec') === '1') document.documentElement.classList.add('sidec'); } catch (e) {}
+  Object.keys(MOTION).forEach(function (n) { r.setProperty('--e-' + n, EASE[MOTION[n][1]]); r.setProperty('--d-' + n, MOTION[n][0] + 'ms'); });
 })();
 // Нажатие: кнопка или карточка чуть «вжимается» на пружине (0.97), как в Command button.
 var PRESS_SEL = 'button:not([disabled]), .row, [data-rd], [data-plan], [data-pe], [data-arch], [data-acc]';
@@ -937,11 +932,11 @@ function svPill() {
   if (((st.svN || 0) + drPendN() > 0) !== (st.svS === 'load')) svSet(); // очередь табеля/графика опустела — показать «✓»
   var s = st.svS; if (!s) { st._svA = ''; return ''; }
   if (st.m && st.m.runI !== undefined && (st.m.busy || st.m.done)) return ''; // окно само показывает «Сохраняю…» на кнопке
-  var an = st._svA !== s; st._svA = s;
+  var an = st._svA !== s, enter = !st._svA; st._svA = s;
   var w = st.svWait || (st.drPend || []).some(function (x) { return x.wait; });
   var inner = s === 'load' ? '<span class="bl1"><i class="spn"></i>Сохраняю…' + (w ? ' таблица занята, жду' : '') + '</span>' : s === 'ok' ? '<span class="bl2">' + SVG_OK + 'Сохранено</span>' : '<span class="bl2">Не сохранилось</span>';
   setTimeout(svPlace, 0);
-  return '<div class="svp ls-' + s + (an ? ' an' : '') + '" role="status" aria-live="polite">' + inner + '</div>';
+  return '<div class="svp ls-' + s + (an ? ' an' : '') + (enter ? ' in' : '') + '" role="status" aria-live="polite">' + inner + '</div>';
 }
 function keepVals() { if (!st.m) return; var v = values(); st.m.fields.forEach(function (x) { if (v[x.id] !== undefined) x.value = v[x.id]; }); }
 function values() {
@@ -2945,32 +2940,31 @@ function navHtml() {
 // Плавность во всём приложении. Запускается только в момент появления (новый раздел/месяц, данные пришли, новое окно,
 // новое сообщение) — обычные перерисовки ничего не дёргают.
 function motionOk() { try { return !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !!document.body.animate; } catch (e) { return false; } }
-function sprOf(n) { var s = getComputedStyle(document.documentElement); return { easing: (s.getPropertyValue('--e-' + n) || 'ease-out').trim(), duration: parseInt(s.getPropertyValue('--d-' + n), 10) || 320 }; }
+function sprOf(n) { var m = MOTION[n] || MOTION.open; return { easing: EASE[m[1]], duration: m[0] }; }
 function motionIn() {
   if (!motionOk()) return;
   var key = curKey() + (st.loading ? '|L' : st.data ? '|D' : '|-'), app0 = document.getElementById('app');
   if (key !== st.motionKey) {
-    st.motionKey = key; var sp = sprOf('soft'), body = app0.children;
+    st.motionKey = key; var body = app0.children;
     // содержимое раздела — мягко снизу вверх, карточки — короткой волной
     // весь экран — одним ровным появлением (по частям выглядело так, будто справа грузится раньше, чем слева)
-    for (var i = 1; i < body.length; i++) body[i].animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: Math.max(sp.duration, 380), easing: sp.easing });
+    for (var i = 1; i < body.length; i++) body[i].animate([{ opacity: 0 }, { opacity: 1 }], { duration: MOTION.fade[0], easing: EASE.out }); // частое действие — почти незаметно
   }
   var sh = document.querySelector('#tabs .sheet');
   if (st.m && sh && !st.m._seen) {
-    st.m._seen = true; var so = sprOf('soft');
-    sh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
-    if (sh.firstElementChild) sh.firstElementChild.animate([{ opacity: 0, transform: 'translateY(28px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: so.duration, easing: so.easing });
+    st.m._seen = true; var mob = innerWidth < 760;
+    sh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: MOTION.open[0], easing: EASE.out });
+    if (sh.firstElementChild) sh.firstElementChild.animate(mob ? [{ transform: 'translateY(100%)' }, { transform: 'none' }] : [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], mob ? { duration: 400, easing: EASE.drawer } : { duration: MOTION.open[0], easing: EASE.out });
   }
   var cx = document.querySelector('.ctx');
-  if (st.ctx && cx && !st.ctx._seen) { // меню у ячейки — раскрывается от места нажатия, пункты по очереди
-    st.ctx._seen = true; var sc = sprOf('pill'), bg = document.querySelector('.ctxbg');
+  if (st.ctx && cx && !st.ctx._seen) { // меню у ячейки — раскрывается от места нажатия
+    st.ctx._seen = true; var bg = document.querySelector('.ctxbg');
     cx.style.transformOrigin = (st.ctx.x > innerWidth / 2 ? '100%' : '0%') + ' 0%';
-    cx.animate([{ opacity: 0, transform: 'scale(.92) translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: sc.duration, easing: sc.easing });
-    if (bg) bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
-    [].forEach.call(cx.children, function (b, k) { b.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: sc.duration, easing: sc.easing, delay: 30 + k * 28, fill: 'backwards' }); });
+    cx.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 150, easing: EASE.out });
+    if (bg) bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: EASE.out });
   }
   var ts = document.querySelector('.toast');
-  if (ts && st.toast !== st.toastShown) { st.toastShown = st.toast; var sp2 = sprOf('pill'); ts.animate([{ opacity: 0, transform: 'translate(-50%,-14px) scale(.96)' }, { opacity: 1, transform: 'translate(-50%,0)' }], { duration: sp2.duration, easing: sp2.easing }); }
+  if (ts && st.toast !== st.toastShown) { st.toastShown = st.toast; ts.animate([{ opacity: 0, transform: 'translate(-50%,-100%)' }, { opacity: 1, transform: 'translate(-50%,0)' }], { duration: MOTION.pop[0], easing: EASE.ease }); }
   if (!st.toast) st.toastShown = '';
 }
 function sidePill(fromTop, fromH) {
