@@ -673,7 +673,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-07t';
+var APP_VER = '2026-12-08a';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -2615,14 +2615,13 @@ function openEmpAdd() {
     openModal({ title: 'Новый сотрудник', note: 'Карточка, строка в табеле и вход в приложение создадутся сами. Логин: из фамилии и имени, пароль: 4 цифры; оба придут человеку на почту. Права даёт должность (Настройки → Доступ и права).',
       fields: [{ id: 'name', label: 'ФИО', type: 'text', value: '', placeholder: 'Иванов Иван Иванович' },
         { id: 'tg', label: 'Ник в Telegram', type: 'text', value: '', placeholder: '@ivan' },
-        { id: 'email', label: 'Почта', type: 'text', value: '', placeholder: 'ivan@mail.ru' },
         { id: 'venue', label: 'Заведение', type: 'select', value: v0, options: vOpts },
         { id: 'role', label: 'Должность', type: 'select', value: (roleOpts(v0)[0] || {}).v || '', options: roleOpts(v0) }],
       onVenue: function (vid) { var f = st.m.fields.filter(function (x) { return x.id === 'role'; })[0]; f.options = roleOpts(vid); f.value = (f.options[0] || {}).v || ''; },
       busyText: 'Создаю…',
       actions: [{ label: 'Создать', run: function (v) {
         if (!v.role) throw new Error('В этом заведении нет должностей. Добавьте их в «Офферы».');
-        return api('emp_new', { name: v.name, tg: v.tg, email: v.email, venue: v.venue, role: v.role }).then(function (res) {
+        return api('emp_new', { name: v.name, tg: v.tg, venue: v.venue, role: v.role }).then(function (res) {
           cache = {}; load();
           info('Готово: ' + res.name, (v.role === '__owner' ? 'Добавлен владелец: видит и меняет всё во всех заведениях.\n\n' : '') + 'Логин: ' + res.login + '\nПароль: ' + res.password + '\n\n' + (res.mailed ? 'Логин и пароль отправлены на почту.' : (res.mailErr ? 'Письмо не ушло: ' + res.mailErr + '. Передайте логин и пароль сами.' : 'Почта не указана: передайте логин и пароль сами.')) + '\nЕсли человек забудет пароль: на экране входа есть «Забыл пароль», новый придёт на почту.' + (res.notes && res.notes.length ? '\n\n' + res.notes.join('\n') : ''));
           return 'stay';
@@ -3235,7 +3234,7 @@ function viewLogins(d) {
   Object.keys(by).forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
   order.forEach(function (k) {
     h += '<div class="sec">' + esc(k === '*' ? (one ? 'Владельцы' : 'Владельцы · все заведения') : k === '_' ? 'Сотрудники' : accVName(d, k)) + ' · ' + by[k].length + '</div><div class="list">' + by[k].map(function (a) {
-      return '<button class="row" data-acc="' + esc(a.login) + '"><span><b>' + esc(a.employee || a.login) + '</b><br><span class="mut">логин ' + esc(a.login) + (a.mail ? ' · ' + esc(a.mail) : '') + '</span></span><span class="r">' + (a.tg ? '<span title="Входит через Telegram без пароля">' + ico('phone') + '</span> ' : '') + (a.active ? '' : '<span class="pill bad">выключен</span>') + '</span></button>';
+      return '<button class="row" data-acc="' + esc(a.login) + '"><span><b>' + esc(a.employee || a.login) + '</b><br><span class="mut">логин ' + esc(a.login) + '' + '</span></span><span class="r">' + (a.tg ? '<span title="Входит через Telegram без пароля">' + ico('phone') + '</span> ' : '') + (a.active ? '' : '<span class="pill bad">выключен</span>') + '</span></button>';
     }).join('') + '</div>';
   });
   h += viewRolePerms(d);
@@ -3248,13 +3247,12 @@ function openAcc(login, dd, emp) {
   openModal({ title: a ? 'Логин ' + a.login : 'Новый логин', sub: a && a.level === 'владелец' ? 'Владелец: видит все заведения' : '',
     fields: [{ id: 'login', label: 'Логин', type: 'text', value: a ? a.login : '' },
       { id: 'pw', label: a ? 'Новый пароль (пусто: оставить прежний)' : 'Пароль', type: 'text', value: '' },
-      { id: 'mail', label: 'Почта (пришлём туда логин и пароль)', type: 'text', value: a ? a.mail : '' },
       { id: 'venue', label: 'Заведение', type: 'select', options: vopts, value: a && a.venue !== '*' ? a.venue : (st.venue || (vopts[0] && vopts[0].v) || ''), showIf: function () { return !(a && a.level === 'владелец'); } },
       { id: 'emp', label: 'Сотрудник (ФИО как в табеле: для должности и личной зарплаты)', type: 'text', value: a ? a.employee : (emp || '') },
       { id: 'active', label: 'Вход разрешён', type: 'check', value: a ? a.active : true },
       { id: 'tgoff', label: 'Telegram привязан: входит без пароля. Отвязать (выйдет на всех устройствах)', type: 'check', value: false, showIf: function () { return !!(a && a.tg); } },
       { id: 'nohours', label: 'Запретить ставить часы в табеле (смотреть табель можно)', type: 'check', value: !!(a && a.noHours), showIf: function () { return !(a && a.level === 'владелец'); } }],
-    actions: [{ label: 'Сохранить', run: function (v) { return api('acc_save', { orig: a ? a.login : '', login: v.login, password: v.pw, level: a ? a.level : 'сотрудник', venue: v.venue, employee: v.emp, active: !!v.active, email: v.mail, noHours: !!v.nohours, tgUnbind: !!v.tgoff }).then(function (r) { if (r.newsess) sessSet(r.newsess, true); put(r); cache = {}; }); } }]
+    actions: [{ label: 'Сохранить', run: function (v) { return api('acc_save', { orig: a ? a.login : '', login: v.login, password: v.pw, level: a ? a.level : 'сотрудник', venue: v.venue, employee: v.emp, active: !!v.active, noHours: !!v.nohours, tgUnbind: !!v.tgoff }).then(function (r) { if (r.newsess) sessSet(r.newsess, true); put(r); cache = {}; }); } }]
       .concat(a ? [{ label: 'Удалить логин', danger: true, run: function () { confirmDo('Удалить логин «' + a.login + '»?', 'Человек больше не сможет войти под ним.', 'Удалить', function () { return api('acc_del', { login: a.login }).then(function (r) { put(r); cache = {}; }); }); return 'stay'; } }] : []) });
 }
 
