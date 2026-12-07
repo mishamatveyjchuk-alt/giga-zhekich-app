@@ -76,6 +76,7 @@ html.gbrand .tb th,html.gbrand .tb td.nm{background:rgba(40,25,17,.92)}
 .tb th.dred{cursor:pointer}.tb th.dred:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
 .salc{font-size:10px;color:var(--mut);font-weight:600}
 .seg2{display:inline-flex;gap:4px;background:var(--pill,#F2F2F7);border-radius:12px;padding:4px;margin:0 0 12px}.seg2 button{border:0;background:none;color:var(--fg);font:inherit;font-size:14px;font-weight:600;padding:7px 16px;border-radius:9px;cursor:pointer}.seg2 button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.top .thbtn+.thbtn{margin-left:-6px}
 .thbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;line-height:1;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;padding:0}
 .vsel{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600;color:var(--fg);max-width:60vw}
 .mut{color:var(--mut)}
@@ -672,7 +673,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-07s';
+var APP_VER = '2026-12-07t';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -741,6 +742,7 @@ var VPAL = ['#5B6CFF', '#12A594', '#FF7A45', '#E0457B', '#1E88E5', '#8E44AD', '#
 // Значки — тонкие линии, цвет текста (вместо смайликов).
 var ICO = {
   x: '<path d="M18 6L6 18"/><path d="M6 6l12 12"/>',
+  reload: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
   table: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18"/>',
   cal: '<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2.5v3M16 2.5v3M3 9.5h18M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01"/>',
   trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
@@ -3467,7 +3469,7 @@ function render() {
   st.mTitle0 = st.m ? st.m.title : null;
   if (shTop && st.m && st.m.title === shTitle) { var sh2 = tabsEl.querySelector('.sheet>div'); if (sh2) sh2.scrollTop = shTop; }
   if (tabsFolds.length) tabsEl.querySelectorAll('details.fd').forEach(function (d) { var s = d.querySelector('summary'); if (s && tabsFolds.indexOf(s.textContent) >= 0) d.open = true; });
-  var vsel = '<button class="thbtn" data-a="thmode" title="Тема: ' + THEME_NAME[themeMode()] + '. Нажмите: ' + THEME_NAME[themeNext()] + '">' + ico(THEME_ICON[themeNext()]) + '</button>';
+  var vsel = '<button class="thbtn" data-a="reload" title="Обновить страницу" aria-label="Обновить страницу">' + ico('reload') + '</button><button class="thbtn" data-a="thmode" title="Тема: ' + THEME_NAME[themeMode()] + '. Нажмите: ' + THEME_NAME[themeNext()] + '">' + ico(THEME_ICON[themeNext()]) + '</button>';
   var sub = (st.tab === 'set' && st.sub) ? '<button class="btn alt inline" data-a="up">← Настройки</button>' : '';
   var top = '<div class="top">' + sub + '<h1>' + esc(titleOf(v)) + '<div class="mut" style="font-weight:400">' + esc(whoLine()) + (st.refreshing && st.refreshKey === curKey() ? ' <span class="rfr">обновляю…</span>' : '') + '</div></h1>' + vsel + '</div>';
   var monthly = ['my', 'myt', 'myp', 'rev', 'wait', 'fot', 'tabel', 'sched', 'dash'].indexOf(v) >= 0;
@@ -3568,7 +3570,7 @@ document.addEventListener('click', function (e) {
   if (!t) return;
   var a = t.getAttribute('data-a');
   // уходим с табеля/графика с несохранённым — спросить
-  if (drAny() && !st.m && (t.hasAttribute('data-tab') || t.hasAttribute('data-more') || t.hasAttribute('data-venue') || t.hasAttribute('data-seg') || /^(prev|next|up|logout|paytab_|ptab_)/.test(a || ''))) {
+  if (drAny() && !st.m && (t.hasAttribute('data-tab') || t.hasAttribute('data-more') || t.hasAttribute('data-venue') || t.hasAttribute('data-seg') || /^(prev|next|up|logout|reload|paytab_|ptab_)/.test(a || ''))) {
     var cl = document.createElement('button'); [].forEach.call(t.attributes, function (x) { cl.setAttribute(x.name, x.value); }); cl.style.display = 'none';
     drAsk(function () { document.body.appendChild(cl); cl.click(); cl.remove(); }); return;
   }
@@ -3636,7 +3638,7 @@ document.addEventListener('click', function (e) {
   else if (a === 'mymode') { lsSet('gj_mode', t.getAttribute('data-m')); applyTheme(); render(); }
   else if (a === 'thmode') { lsSet('gj_mode', themeNext()); applyTheme(); render(); }
   else if (a === 'retry') { cache = {}; load(); }
-  else if (a === 'reload') { location.reload(); }
+  else if (a === 'reload') appReload();
   else if (a === 'prev') shiftMonth(-1);
   else if (a === 'next') shiftMonth(1);
   else if (a === 'up') { st.sub = ''; load(); }
@@ -3760,13 +3762,25 @@ function sbProbe() {
     .then(function (d) { return { ok: !!(d && d.ok), err: '' }; }, function (e) { return { ok: false, err: e && e.name === 'AbortError' ? 'нет ответа 10 с' : String((e && e.message) || e).slice(0, 80) }; })
     .then(function (res) { clearTimeout(tm); api('sb_probe', { ok: res.ok, ms: Date.now() - t0, err: res.err, tg: inTg() ? 1 : 0 }).catch(function () {}); });
 }
+// Кнопка «Обновить» в шапке: как «Перезагрузить» в меню Telegram, но остаёмся в том же разделе и месяце.
+function appReload() {
+  if ((st.svN || 0) + drPendN() > 0) { toast('Дождитесь сохранения'); return; }
+  try { sessionStorage.setItem('gj_back', JSON.stringify({ tab: st.tab, sub: st.sub || '', y: st.year, m: st.month })); } catch (e) {}
+  location.reload();
+}
+function bootBack() { var b = null; try { b = JSON.parse(sessionStorage.getItem('gj_back') || 'null'); sessionStorage.removeItem('gj_back'); } catch (e) {} return b && b.tab ? b : null; }
+function backApply(b) {
+  if (!b || navItems().indexOf(b.tab) < 0) return false;
+  st.tab = b.tab; st.sub = b.sub || ''; if (b.y && b.m) { st.year = b.y; st.month = b.m; }
+  return true;
+}
 function boot() {
-  st.login = null; st.err = '';
+  st.login = null; st.err = ''; var back = bootBack();
   var side = document.getElementById('side'); if (side) side.style.display = '';
   var sm = snapGet('me');
   if (sm && sm.me && !st.me) { // сразу показываем прошлый экран, пока сервер просыпается
     st.me = sm.me; st.venues = sm.venues || []; applyTheme(); st.year = sm.me.year; st.month = sm.me.month; st.venue = sm.me.venue || '';
-    st.tab = navItems()[0] || 'my'; st.sub = ''; st.fromSnap = true; load();
+    st.tab = navItems()[0] || 'my'; st.sub = ''; st.fromSnap = true; backApply(back); load();
   }
   var pre = lsGet('gj_pre') || 'tabel';
   api('me', { appUrl: location.href, apiUrl: API_URL, pre: pre }).then(function (me) {
@@ -3775,7 +3789,8 @@ function boot() {
     if (me.ver && me.ver > APP_VER) { var rk = 'gj_reload_' + me.ver, done = ''; try { done = sessionStorage.getItem(rk); sessionStorage.setItem(rk, '1'); } catch (eR) { done = '1'; } if (!done) { var u = new URL(location.href); u.searchParams.set('v', me.ver); location.replace(u.toString()); return; } }
     st.me = me; applyTheme(); st.year = me.year; st.month = me.month; st.venue = me.venue || ''; lsSet('gj_venue', st.venue);
     if (vs && vs.venues) st.venues = vs.venues;
-    var n = navItems(); st.tab = keepTab && n.indexOf(keepTab) >= 0 ? keepTab : (n[0] || 'my'); if (!keepTab) st.sub = ''; st.fromSnap = false;
+    var n = navItems(), sub0 = st.sub; st.tab = keepTab && n.indexOf(keepTab) >= 0 ? keepTab : (n[0] || 'my'); if (!keepTab) st.sub = ''; st.fromSnap = false;
+    if (back && backApply(back)) { st.sub = back.sub || sub0 || ''; }
     if (RNG[st.tab]) st.rng = defRng(st.tab);
     var first = n[0] || 'my', fv = first === 'pay' ? 'wait' : (first === 'people' ? 'cfg' : first), fa = ACTIONS[fv];
     if (fa) lsSet('gj_pre', fa);
