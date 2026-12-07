@@ -672,12 +672,12 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-07r';
+var APP_VER = '2026-12-07s';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function defRng(t) { var d = st.me.today; return t === 'units' ? { from: d, to: d } : { from: ymdAdd(d, -7), to: ymdAdd(d, -1) }; }
-var ACTIONS = { arch: 'fired_list', offers: 'offers_get', logins: 'acc_list', reps: 'paymsg_get', look: 'ui_get', ptypes: 'paycfg_get', dash: 'overview', my: 'my_month', myt: 'my_month', myp: 'my_month', sched: 'sched', staff: 'staff_get', tabel: 'tabel', fot: 'payroll', rev: 'info', wait: 'waiters', cfg: 'settings', acc: 'tg_users', ven: 'venues' };
+var ACTIONS = { arch: 'fired_list', offers: 'offers_get', logins: 'acc_list', reps: 'paymsg_get', look: 'ui_get', ptypes: 'paycfg_get', dash: 'overview', shifts: 'ui_get', my: 'my_month', myt: 'my_month', myp: 'my_month', sched: 'sched', staff: 'staff_get', tabel: 'tabel', fot: 'payroll', rev: 'info', wait: 'waiters', cfg: 'settings', acc: 'tg_users', ven: 'venues' };
 
 function load(fresh) {
   var a = ACTIONS[view()];
@@ -703,6 +703,9 @@ function initLocal() {
   if (!d) return;
   if (t === 'ptypes') st.pc = { revSum: d.revSum || 'disc', types: d.types.map(function (x) { return { name: x.name, cat: x.cat, prev: x.cat === 'Не считать' ? 'Безнал' : x.cat, seen: x.seen }; }), cats: d.cats, error: d.error, ok: '' };
   if (t === 'reps') { st.pm = JSON.parse(JSON.stringify(d.paymsg)); st.rmsg = ''; }
+  if (t === 'shifts') { var ac = d.attCfg || {}, t0 = Object.assign({ d: '', n: '', de: '', ne: '', df: '', nf: '' }, (d.ui || {}).shiftTime || {});
+    if (!t0.nf && ac.night != null) t0.nf = pad2(ac.night) + ':00'; // одна граница ночной смены: для графика и для явок
+    st.sh = { shiftTime: t0, round: ac.round !== false, late: ac.late != null ? ac.late : 15, early: ac.early != null ? ac.early : 45 }; }
   if (t === 'look') {
     var ord = d.roles.slice().sort(roleCmp(d.ui));
     var no = d.nav.order.filter(function (k) { return NAVBASE.indexOf(k) >= 0; }); NAVBASE.forEach(function (k) { if (no.indexOf(k) < 0) no.push(k); });
@@ -1902,28 +1905,6 @@ function attLoad() {
     .catch(function (e) { if (st.att && st.att.key === k) { st.att.loading = false; st.att.err = e.message; render(); } });
 }
 // Правила явок iiko (владелец): с какой даты брать часы, опоздание, ранний уход, когда смена ночная.
-// Настройки → «Правила явок» (владелец). Правила берутся из табеля текущего месяца (там они приходят вместе с данными).
-function openAttCfg() {
-  if (st.attCfg) return attCfgModal(st.attCfg);
-  openModal({ title: 'Правила явок iiko', note: 'Загружаю…', actions: [] });
-  api('tabel', { year: st.me.year, month: st.me.month }).then(function (d) { st.attCfg = (d && d.attCfg) || {}; if (st.m && st.m.title === 'Правила явок iiko') attCfgModal(st.attCfg); })
-    .catch(function () { if (st.m) { st.m.note = 'Не загрузилось. Закройте окно и попробуйте ещё раз.'; render(); } });
-}
-function attRoundOn(m) { var f = m.fields.filter(function (y) { return y.id === 'round'; })[0]; return !f || !!f.value; }
-function attCfgModal(c) {
-  var on = c.round !== false;
-  openModal({ title: 'Правила явок iiko', sub: 'Как часы из кассы попадают в табель', wide: false,
-    note: 'Часы из iiko ставятся только в пустые клетки табеля.\nПравило включено: опоздал больше чем на N минут — начало со следующего часа, закрыл смену раньше :MM — конец с начала часа. Выключено: часы точно, от открытия до закрытия смены.',
-    fields: [{ id: 'round', label: 'Правило опозданий и раннего ухода', type: 'check', rerender: true, value: on },
-      { id: 'night', label: 'Ночная смена, если открыта с, час', type: 'number', value: c.night != null ? c.night : 17, half: true }]
-      .concat([{ id: 'late', label: 'Опоздание больше, мин', type: 'number', value: c.late != null ? c.late : 15, half: true, showIf: attRoundOn },
-        { id: 'early', label: 'Закрыл раньше, минута часа', type: 'number', value: c.early != null ? c.early : 45, half: true, showIf: attRoundOn }]),
-    busyText: 'Сохраняю…',
-    actions: [{ label: 'Сохранить', run: function (v) {
-      var body = { round: !!v.round, night: v.night, late: v.late != null ? v.late : (c.late != null ? c.late : 15), early: v.early != null ? v.early : (c.early != null ? c.early : 45) };
-      return api('att_cfg_save', body).then(function (r) { st.attCfg = r; if (st.data && st.data.attCfg) st.data.attCfg = r; cache = {}; });
-    } }] });
-}
 function attTools(d) {
   var a = st.att && st.att.key === drKey() ? st.att : null;
   if (!(isOwner() || (d.can || {}).edit)) return '';
@@ -2386,7 +2367,7 @@ function openRating() {
 function viewMenu() {
   var groups = [
     ['Люди', [['cfg', 'users', 'Сотрудники', 'Карточки, логин человека, увольнение и архив'], ['offers', 'doc', 'Офферы', 'Должности, условия оплаты, права по должностям']]],
-    ['Подключения', [['ptypes', 'card', 'Типы оплат', 'Сумма выручки (со скидкой или без) и какие оплаты из iiko идут в выручку: наличные, безнал, бар'], ['look', 'palette', 'Отображение', 'Тема, названия, что показывать в табеле и графике, сколько людей нужно в смену']].concat(isOwner() ? [['attcfg', 'clock', 'Правила явок', 'Как часы из iiko попадают в табель: опоздания, ранний уход, ночная смена']] : [])]
+    ['Подключения', [['ptypes', 'card', 'Типы оплат', 'Сумма выручки (со скидкой или без) и какие оплаты из iiko идут в выручку: наличные, безнал, бар'], ['look', 'palette', 'Отображение', 'Тема, названия, что показывать в табеле и графике, сколько людей нужно в смену']].concat(isOwner() ? [['shifts', 'clock', 'Смены и явки', 'Время прихода и ухода для графика, когда смена ночная, как часы из iiko попадают в табель']] : [])]
   ];
   var verOk = st.me.ver === APP_VER;
   return '<div class="verb' + (verOk ? '' : ' bad') + '" title="Версия приложения ' + APP_VER + ' · сервера ' + esc(st.me.ver || 'старая') + '"><i></i>' + '' + '</div>' + ((isOwner() || can('update')) ? '<button class="updb" data-more="updfull" title="Заново выгрузить из iiko все дни открытого месяца. ' + esc(updSub()) + '"><span>' + ico('download') + '</span><b>Весь месяц из iiko</b><span class="mut">' + esc(MONTHS[st.month - 1].toLowerCase() + ' ' + st.year) + '</span></button>' : '') + groups.map(function (g) {
@@ -3306,6 +3287,31 @@ function repAct(a) {
     api('paymsg_test').then(function (res) { st.m = null; info('Отправлено в бот', res.text); }).catch(function (e) { st.m = null; info('Не получилось', 'Перезагрузите страницу и попробуйте ещё раз.'); });
   }
 }
+// Настройки → «Смены и явки» (владелец): время смен для «Графика» и правила, по которым часы из iiko попадают в табель — в одном месте.
+var STW = [['d', 'Дневная: приходить к'], ['de', 'Дневная: уходить в'], ['n', 'Ночная: приходить к'], ['ne', 'Ночная: уходить в'], ['df', 'Дневная, если начало с', SHIFT_DAY_FROM], ['nf', 'Ночная, если начало с', SHIFT_NIGHT_FROM]];
+function viewShifts(d) {
+  var k = st.sh; if (!k) return '';
+  var tw = function (w) { var v = k.shiftTime[w[0]] || w[2] || ''; return '<span>' + w[1] + '</span><button type="button" class="ddb stw" data-a="stw" data-k="' + w[0] + '"><span class="tmv">' + (v || '<span class="mut">не задано</span>') + '</span><u class="ddc">' + ico('clock') + '</u></button>'; };
+  var num = function (id, lbl, v) { return '<div><label class="f" for="sh_' + id + '">' + lbl + '</label><input id="sh_' + id + '" type="number" min="0" max="59" inputmode="numeric" value="' + esc(v) + '"></div>'; };
+  return '<div class="sec">Время смен</div><div class="sub2">Видно в каждой клетке «Графика» и в сообщениях сотрудникам.</div><div class="nedg stg">' + STW.slice(0, 4).map(tw).join('') + '</div>' +
+    '<div class="sec">Какая смена дневная, какая ночная</div><div class="sub2">По началу смены: «Своё время» в «Графике» и смены из iiko в табеле.</div><div class="nedg stg">' + STW.slice(4).map(tw).join('') + '</div>' +
+    '<div class="sec">Опоздания и ранний уход</div><div class="sub2">Как часы из iiko ставятся в пустые клетки табеля.</div>' +
+    '<div class="seg2 shr"><button type="button" data-a="shround_on" class="' + (k.round ? 'on' : '') + '">Округлять по правилу</button><button type="button" data-a="shround_off" class="' + (k.round ? '' : 'on') + '">Точно по кассе</button></div>' +
+    (k.round ? '<div class="g2">' + num('late', 'Опоздание больше, мин: начало со следующего часа', k.late) + num('early', 'Закрыл раньше :мин: конец с начала часа', k.early) + '</div><div class="mut" style="font-size:13px;margin-top:6px">Пример: 11:16–22:44 → с 12:00 до 22:00 = 10 ч.</div>'
+      : '<div class="mut" style="font-size:13px;margin-top:6px">Часы от открытия до закрытия смены: 11:16–22:44 = 11,5 ч.</div>') +
+    '<button type="button" class="btn" style="margin-top:18px" data-a="shsave">Сохранить</button>';
+}
+function shKeep() { ['late', 'early'].forEach(function (id) { var e = document.getElementById('sh_' + id); if (e && st.sh) st.sh[id] = e.value; }); }
+function shSave() {
+  var k = st.sh; shKeep();
+  var int = function (v, lo, hi, what) { var n = Number(String(v).replace(',', '.')); if (!(isFinite(n) && n >= lo && n <= hi && Math.round(n) === n)) throw new Error(what + ': целое число от ' + lo + ' до ' + hi + '.'); return n; };
+  var body;
+  try { body = { round: k.round, late: int(k.late, 0, 59, 'Опоздание'), early: int(k.early, 0, 59, 'Ранний уход'), night: Number(String(k.shiftTime.nf || SHIFT_NIGHT_FROM).slice(0, 2)) }; }
+  catch (e) { info('Проверьте', e.message); return; }
+  api('ui_save', { shiftTime: k.shiftTime }).then(function () { return api('att_cfg_save', body); })
+    .then(function () { cache = {}; toast('Сохранено'); })
+    .catch(function () { info('Не сохранилось', 'Перезагрузите страницу и попробуйте ещё раз.'); });
+}
 function viewLook(d) {
   var k = st.lk; if (!k) return '';
   var h = '';
@@ -3321,9 +3327,6 @@ function viewLook(d) {
   h += fold('Названия должностей', '<div class="sub2">Название и цвет должности в приложении. Таблица не меняется.</div>' + (d.roles.length ? '<div class="nmg">' + d.roles.map(function (r) {
     return '<div class="rnrow"><input type="color" data-rcl="' + esc(r) + '" value="' + (k.rc[r] || rcol(r)) + '"><div><label class="f" style="margin-top:0">' + esc(r) + '</label><input type="text" maxlength="30" data-rnm="' + esc(r) + '" value="' + esc(k.rn[r] || '') + '" placeholder="' + esc(rn(r)) + '"></div></div>'; }).join('') + '</div>' : '<div class="empty">Должностей пока нет</div>'));
   h += fold('Подсветка дней в табеле', '<div class="chips">' + WDORD.map(function (w) { return '<button data-lx="hl|' + w + '" class="' + (k.hl.indexOf(w) >= 0 ? 'on' : '') + '">' + WD[w] + '</button>'; }).join('') + '</div>');
-  var STW = [['d', 'Дневная: приходить к'], ['de', 'Дневная: уходить в'], ['n', 'Ночная: приходить к'], ['ne', 'Ночная: уходить в'], ['df', 'Дневная, если приход с', SHIFT_DAY_FROM], ['nf', 'Ночная, если приход с', SHIFT_NIGHT_FROM]];
-  h += fold('Время смен', '<div class="sub2">Ко скольки приходить и во сколько уходить с дневной и ночной смены: видно в каждой клетке «Графика» и в сообщениях сотрудникам. Ниже: с какого времени смена считается дневной или ночной: по этому «Своё время» в «Графике» само ставит День или Ночь.</div><div class="nedg stg">' +
-    STW.map(function (w) { var v = k.shiftTime[w[0]] || w[2] || ''; return '<span>' + w[1] + '</span><button type="button" class="ddb stw" data-a="stw" data-k="' + w[0] + '"><span class="tmv">' + (v || '<span class="mut">не задано</span>') + '</span><u class="ddc">' + ico('clock') + '</u></button>'; }).join('') + '</div>');
   h += fold('Сколько людей нужно в смену', '<div class="sub2">В «Графике» под должностью появится строка «Не хватает днём / ночью». Выходные и праздники: красные дни календаря. Пусто или 0: не проверять.</div>' + (d.roles.length ? d.roles.map(function (role) {
     var n = needNorm(k.needs[role]) || { wd: [0, 0], we: [0, 0] }, inp = function (blk, s) { return '<input type="number" min="0" max="99" inputmode="numeric" data-need="' + esc(role) + '|' + blk + '|' + s + '" value="' + (n[blk][s] || '') + '" placeholder="0">'; };
     return '<div class="card nedc" style="margin-bottom:10px;box-shadow:none;border:1px solid var(--line)"><b style="text-transform:capitalize">' + esc(rn(role)) + '</b>' +
@@ -3442,7 +3445,7 @@ function sidePill(instant) {
   p.style.transform = tf;
 }
 function titleOf(v) { var m = { wait: 'pay', tabel: 'tabel', sched: 'sched', rev: 'rev', dash: 'dash', my: 'my', myt: 'myt', myp: 'myp' }; return m[v] ? lab(m[v]) : (TITLES[v] || ''); }
-var TITLES = { dash: 'Сводка', my: 'Мои смены', sched: 'График смен', staff: 'Сотрудники', tabel: 'Табель', rev: 'План', wait: 'Зарплата', fot: 'Зарплата', logins: 'Сотрудники', arch: 'Сотрудники', offers: 'Офферы', more: 'Ещё', menu: 'Настройки', cfg: 'Сотрудники', acc: 'Доступ и права', ven: 'Подключение iiko', ptypes: 'Типы оплат', reps: 'Зарплата в личку', look: 'Отображение' };
+var TITLES = { shifts: 'Смены и явки', dash: 'Сводка', my: 'Мои смены', sched: 'График смен', staff: 'Сотрудники', tabel: 'Табель', rev: 'План', wait: 'Зарплата', fot: 'Зарплата', logins: 'Сотрудники', arch: 'Сотрудники', offers: 'Офферы', more: 'Ещё', menu: 'Настройки', cfg: 'Сотрудники', acc: 'Доступ и права', ven: 'Подключение iiko', ptypes: 'Типы оплат', reps: 'Зарплата в личку', look: 'Отображение' };
 
 function render() {
   if (HOLD) { st.holdRender = true; return; } // держат кнопку удаления — перерисуем, когда отпустят
@@ -3479,7 +3482,7 @@ function render() {
     body = ACTIONS[v] ? thinkLoader() : '';
     if (ACTIONS[v] && !st.autoLoadT) st.autoLoadT = setTimeout(function () { st.autoLoadT = 0; if (!st.data && !st.loading && !st.err && ACTIONS[view()]) load(); }, 0);
   }
-  else try { body = ({ arch: viewArch, dash: viewDash, my: viewMy, myt: viewMyTabel, myp: viewMyPay, tabel: viewTabel, sched: viewSched, staff: viewStaff, fot: viewFot, rev: viewRev, wait: viewWait, logins: viewLogins, offers: viewOffers, reps: viewReps, look: viewLook, cfg: viewCfg, acc: viewAcc, ven: viewVen })[v](st.data); } catch (eV) { body = '<div class="err">Не получилось показать экран: ' + esc(eV.message || eV) + '</div>'; }
+  else try { body = ({ arch: viewArch, dash: viewDash, my: viewMy, myt: viewMyTabel, myp: viewMyPay, shifts: viewShifts, tabel: viewTabel, sched: viewSched, staff: viewStaff, fot: viewFot, rev: viewRev, wait: viewWait, logins: viewLogins, offers: viewOffers, reps: viewReps, look: viewLook, cfg: viewCfg, acc: viewAcc, ven: viewVen })[v](st.data); } catch (eV) { body = '<div class="err">Не получилось показать экран: ' + esc(eV.message || eV) + '</div>'; }
   var scroll = null;
   var tw = app.querySelector('.tw'); if (tw) scroll = [tw.scrollLeft, tw.scrollTop];
   var foldsOpen = [];
@@ -3607,7 +3610,6 @@ document.addEventListener('click', function (e) {
   }
   if (a === 'close') { if (e.target === t) closeModal(); return; }
   if (a === 'mclose') { if (st.m) closeModal(); return; }
-  if (a === 'attcfg') { openAttCfg(); return; }
   if (a === 'mback') { if (st.m && !st.m.busy) modalBack(); return; }
   if (t.hasAttribute('data-rx')) { var rx = t.getAttribute('data-rx'), i = rx.indexOf('|'); repAct(rx.substr(0, i), rx.substr(i + 1)); return; }
   if (t.hasAttribute('data-lx')) { var lx = t.getAttribute('data-lx'), j = lx.indexOf('|'); lookAct(lx.substr(0, j), lx.substr(j + 1)); return; }
@@ -3626,7 +3628,7 @@ document.addEventListener('click', function (e) {
   else if (t.hasAttribute('data-venue')) { st.venue = t.getAttribute('data-venue'); st.tab = 'rev'; st.sub = ''; load(); }
   else if (t.hasAttribute('data-more')) {
     var k = t.getAttribute('data-more');
-    if (k === 'attcfg') openAttCfg(); else if (k === 'tour') startTour(); else if (k === 'upd') confirmUpdate(); else if (k === 'updfull') confirmUpdate(true); else if (k === 'newm') confirmNewMonth(); else if (k === 'clr') openClear(); else if (k === 'tidy') confirmDo('Навести порядок в таблице?', 'Что сделаю во всех заведениях:\n• заведу ЕВ_РУБ, ЕВ_ЦВЕТ, ЕВ_ЧХВ с адресами iiko (может занять пару минут);\n• листы получат единые имена «Адрес · Что Месяц» («Настройки ЕВ_НЕВ» → «ЕВ_НЕВ · Настройки», «Ноябрь 26» → «Табель Ноябрь 26», «Данные 26 ЕВ_НЕВ» → «ЕВ_НЕВ · Данные 26»);\n• уберу мусор из шапок и исправлю месяц в заголовке «ЗП»;\n• должность в карточках выровняю по «Штату»;\n• удалю лишние пустые строки и колонки (с запасом);\n• расставлю вкладки по адресам.\nДанные и формулы не трогаются. На всякий случай перед этим сделайте копию файла (Файл → Создать копию).', 'Навести порядок', function () { return api('tidy').then(function (r) { cache = {}; info('Готово', (r.report || []).join('\n')); load(); return 'stay'; }); }); else if (k === 'my') { st.tab = 'my'; st.sub = ''; load(); } else { st.sub = k; if (RNG[k]) st.rng = defRng(k); load(); }
+    if (k === 'tour') startTour(); else if (k === 'upd') confirmUpdate(); else if (k === 'updfull') confirmUpdate(true); else if (k === 'newm') confirmNewMonth(); else if (k === 'clr') openClear(); else if (k === 'tidy') confirmDo('Навести порядок в таблице?', 'Что сделаю во всех заведениях:\n• заведу ЕВ_РУБ, ЕВ_ЦВЕТ, ЕВ_ЧХВ с адресами iiko (может занять пару минут);\n• листы получат единые имена «Адрес · Что Месяц» («Настройки ЕВ_НЕВ» → «ЕВ_НЕВ · Настройки», «Ноябрь 26» → «Табель Ноябрь 26», «Данные 26 ЕВ_НЕВ» → «ЕВ_НЕВ · Данные 26»);\n• уберу мусор из шапок и исправлю месяц в заголовке «ЗП»;\n• должность в карточках выровняю по «Штату»;\n• удалю лишние пустые строки и колонки (с запасом);\n• расставлю вкладки по адресам.\nДанные и формулы не трогаются. На всякий случай перед этим сделайте копию файла (Файл → Создать копию).', 'Навести порядок', function () { return api('tidy').then(function (r) { cache = {}; info('Готово', (r.report || []).join('\n')); load(); return 'stay'; }); }); else if (k === 'my') { st.tab = 'my'; st.sub = ''; load(); } else { st.sub = k; if (RNG[k]) st.rng = defRng(k); load(); }
   }
   else if (a === 'tour') startTour();
   else if (a === 'checkcfg') openCheckCfg();
@@ -3644,10 +3646,12 @@ document.addEventListener('click', function (e) {
   else if (a === 'tsel_clear') tselErase();
   else if (a === 'tsel_off') tselClear();
   else if (a && a.indexOf('ssel_') === 0) sselApply(a.slice(5));
-  else if (a === 'stw' && st.lk) { var sk = t.getAttribute('data-k'), lbl = { d: 'Дневная: приходить к', n: 'Ночная: приходить к', de: 'Дневная: уходить в', ne: 'Ночная: уходить в', df: 'Дневная, если приход с', nf: 'Ночная, если приход с' }[sk];
-    var acts = [{ label: 'Готово', run: function (v) { st.lk.shiftTime[sk] = whNorm(v.t); } }];
-    if (sk === 'd' || sk === 'n' || sk === 'de' || sk === 'ne') acts.push({ label: 'Не указывать', sec: true, run: function () { st.lk.shiftTime[sk] = ''; } });
-    openModal({ title: lbl, note: 'После «Готово» нажмите «Сохранить» внизу «Отображения».', fields: [{ id: 't', label: '', type: 'time', value: st.lk.shiftTime[sk] || (sk === 'df' ? SHIFT_DAY_FROM : sk === 'nf' ? SHIFT_NIGHT_FROM : sk === 'n' ? '20:00' : '12:00') }], actions: acts }); }
+  else if (a === 'stw' && st.sh) { shKeep(); var sk = t.getAttribute('data-k'), stv = st.sh.shiftTime, lbl = (STW.filter(function (w) { return w[0] === sk; })[0] || [])[1] || '';
+    var acts = [{ label: 'Готово', run: function (v) { stv[sk] = whNorm(v.t); } }];
+    if (sk === 'd' || sk === 'n' || sk === 'de' || sk === 'ne') acts.push({ label: 'Не указывать', sec: true, run: function () { stv[sk] = ''; } });
+    openModal({ title: lbl, note: sk === 'nf' ? 'Целый час: по нему же смена из iiko считается ночной. После «Готово» нажмите «Сохранить».' : 'После «Готово» нажмите «Сохранить» внизу.', fields: [{ id: 't', label: '', type: 'time', value: stv[sk] || (sk === 'df' ? SHIFT_DAY_FROM : sk === 'nf' ? SHIFT_NIGHT_FROM : sk === 'n' ? '20:00' : '12:00') }], actions: acts }); }
+  else if ((a === 'shround_on' || a === 'shround_off') && st.sh) { shKeep(); st.sh.round = a === 'shround_on'; render(); }
+  else if (a === 'shsave' && st.sh) shSave();
   else if (a === 'ptrev_disc' || a === 'ptrev_full') { if (st.pc) { st.pc.revWant = a.slice(6); render(); } }
   else if (a === 'planm') openPlanMonth();
   else if (a === 'audset') openAudits();
