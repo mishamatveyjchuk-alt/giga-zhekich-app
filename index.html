@@ -555,6 +555,27 @@ html.prem .skg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media (prefers-reduced-motion:reduce){.err.shk{animation:none}}
 @keyframes skw{from{background-position:100% 0}to{background-position:-100% 0}}
 @media (prefers-reduced-motion:reduce){html.prem .skr{animation:none}}
+/* shadcn/ui (new-york-v4): кнопка h-9 px-4 text-sm medium, поле h-9 px-3 + кольцо фокуса 3px, вкладки — сегмент с подложкой,
+   меню — p-1, пункт px-2 py-1.5 text-sm; tremor: карточка p-6, подпись text-sm серым, число text-3xl semibold */
+html.prem .btn{min-height:36px;padding:8px 16px;font-size:14px;font-weight:500;border-radius:8px;transition:background-color .15s,border-color .15s,color .15s,opacity .15s}
+html.prem .btn.sm{min-height:32px;padding:6px 12px;font-size:13px}
+html.prem .btn:not(.alt):not(.sec):hover{background:color-mix(in srgb,var(--ind) 90%,#000)}
+html.prem .btn.alt:hover,html.prem .btn.sec:hover{background:var(--pill)}
+html.prem .btn:disabled{opacity:.5}
+html.prem input[type=text],html.prem input[type=number],html.prem input[type=password],html.prem input[type=date],html.prem input[type=tel],html.prem input[type=search],html.prem textarea{min-height:36px;padding:6px 12px;font-size:15px;border-radius:8px;transition:border-color .15s,box-shadow .15s}
+html.prem input:focus-visible,html.prem textarea:focus-visible,html.prem .btn:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ind) 35%,transparent)!important}
+html.prem .ftabs,html.prem .seg{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--pill);border:0}
+html.prem .ftabs button,html.prem .seg button{border:1px solid transparent!important;background:transparent!important;color:color-mix(in srgb,var(--fg) 60%,transparent);border-radius:7px;padding:5px 12px;font-size:14px;font-weight:500;min-height:30px}
+html.prem .ftabs button.on,html.prem .seg button.on{background:var(--card)!important;color:var(--fg);border-color:var(--line)!important}
+html.prem .ctx{padding:4px;min-width:8rem}
+html.prem .ctx button{border-radius:6px;padding:6px 8px;font-size:14px}
+html.prem .ctx button:hover{background:var(--pill)}
+html.prem .card.k{padding:20px 24px}
+html.prem .card.k .l{font-size:14px}
+html.prem .card.k .v{font-size:28px;font-weight:600;letter-spacing:-.02em;margin-top:6px}
+html.prem .card.k .s{font-size:13px;line-height:20px;min-height:20px;color:var(--mut)}
+html.prem .card.k .v{line-height:34px}
+html.prem .sheet>div{padding:24px}
 html.prem h1,html.prem h2,html.prem h3{letter-spacing:-.02em;font-weight:650}
 html.prem input[type=text],html.prem input[type=number],html.prem input[type=password],html.prem input[type=date],html.prem input[type=tel],html.prem input[type=search],html.prem textarea{background:var(--bg)!important;border:1px solid var(--line)!important;color:var(--fg)}
 html.prem input:focus,html.prem textarea:focus{border-color:var(--ind)!important;outline:none}
@@ -688,7 +709,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-07h';
+var APP_VER = '2026-12-07i';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -738,6 +759,7 @@ function setVenue(id) { st.venue = id; load(); }
 // Движение — по правилам Эмиля Ковальски: появление/уход — сильный ease-out, движение по экрану — ease-in-out,
 // UI быстрее 300 мс; окна и шторки — до 500 мс; тосты — 400 мс ease. Те же переменные --e-*/--d-*, что и раньше.
 var EASE = { out: 'cubic-bezier(0.23, 1, 0.32, 1)', inout: 'cubic-bezier(0.77, 0, 0.175, 1)', drawer: 'cubic-bezier(0.32, 0.72, 0, 1)', ease: 'ease' };
+var EASE_TD = 'cubic-bezier(0.22, 1, 0.36, 1)', DROP_MS = 250; // transitions.dev: меню и выпадающие списки
 var MOTION = { press: [160, 'out'], open: [250, 'out'], soft: [300, 'drawer'], pill: [220, 'inout'], lbl: [200, 'out'], arrow: [200, 'inout'], fade: [150, 'out'], pop: [400, 'ease'] };
 (function () {
   var r = document.documentElement.style;
@@ -976,7 +998,8 @@ function ddFocus(id) { var b = document.querySelector('#tabs .sheet [data-ddt="'
 function ddOpenMotion(id) { // открытый список — 150 мс от кнопки вниз (scale .96 → 1), без движения при «Уменьшить движение»
   var f = st.m && st.m.fields.filter(function (x) { return x.id === id; })[0], el = f && f.open && document.querySelector('#tabs .sheet [data-ddt="' + id + '"] + .ddl');
   if (!el || !el.animate) return;
-  el.animate(motionOk() ? [{ opacity: 0, transform: 'scale(.96) translateY(-4px)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }], { duration: MOTION.fade[0], easing: EASE.out });
+  el.style.transformOrigin = 'top left';
+  el.animate(motionOk() ? [{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }], { duration: DROP_MS, easing: EASE_TD });
   if (el.scrollIntoView) try { el.scrollIntoView({ block: 'nearest', behavior: motionOk() ? 'smooth' : 'auto' }); } catch (e) {}
 }
 function selOpts(x) { return (x.options || []).map(function (o) { return o && o.v !== undefined ? { v: String(o.v), l: o.l !== undefined ? o.l : o.v } : { v: String(o), l: o }; }); }
@@ -3305,8 +3328,8 @@ function motionIn() {
   if (st.ctx && cx && !st.ctx._seen) { // меню у ячейки — раскрывается от места нажатия
     st.ctx._seen = true; var bg = document.querySelector('.ctxbg');
     cx.style.transformOrigin = (st.ctx.x > innerWidth / 2 ? '100%' : '0%') + ' 0%';
-    cx.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 150, easing: EASE.out });
-    if (bg) bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: EASE.out });
+    cx.animate(motionOk() ? [{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }], { duration: DROP_MS, easing: EASE_TD });
+    if (bg) bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DROP_MS, easing: EASE_TD });
   }
 }
 // Подсветка выбранного пункта меню: классы ставятся на месте (меню не перерисовывается), «пилюля» едет transform'ом —
