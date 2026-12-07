@@ -524,6 +524,10 @@ body{font-feature-settings:"tnum" 1}
 @keyframes shk{0%{transform:translateX(0)}20%{transform:translateX(-6px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}100%{transform:translateX(0)}}
 .err.shk{animation:shk 280ms cubic-bezier(.22,1,.36,1)}
 @media (prefers-reduced-motion:reduce){.err.shk{animation:none}}
+.pmr .ckv{display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.25}.pmr .ckv small{font-size:11px;color:var(--mut);font-weight:400}
+.tb tr.nd td.okc,.tb tr.nd.full td{background:#E9F7EF;color:#1E8A54}
+html.gdark .tb tr.nd td.okc,html.gdark .tb tr.nd.full td{background:color-mix(in srgb,var(--ok) 18%,#262422);color:var(--ok)}
+html.gbrand .tb tr.nd td.okc,html.gbrand .tb tr.nd.full td{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
 </style></head><body>
 <div class="shell"><aside class="side" id="side"></aside><main class="main"><div class="wrap" id="app"></div></main></div>
 <div id="tabs"></div>
@@ -650,7 +654,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-07j';
+var APP_VER = '2026-12-07k';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -684,7 +688,7 @@ function initLocal() {
   if (t === 'look') {
     var ord = d.roles.slice().sort(roleCmp(d.ui));
     var no = d.nav.order.filter(function (k) { return NAVBASE.indexOf(k) >= 0; }); NAVBASE.forEach(function (k) { if (no.indexOf(k) < 0) no.push(k); });
-    var nv = d.nav || {}; st.lk = { labels: Object.assign({}, nv.labels || {}), rn: Object.assign({}, nv.rn || {}), rc: Object.assign({}, nv.rc || {}), theme: Object.assign({}, nv.theme || {}), hl: d.ui.hl.slice(), shiftTime: Object.assign({ d: '', n: '', df: '', nf: '' }, d.ui.shiftTime || {}), needs: (function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { var v = needNorm(o[k]); if (v) r[k] = v; }); return r; })(JSON.parse(JSON.stringify(d.ui.needs))), roleOrder: ord, roleHidden: d.ui.roleHidden.slice(), roleHiddenS: (d.ui.roleHiddenS || []).slice(), navOrder: no, navHidden: d.nav.hidden.slice(), msg: '' };
+    var nv = d.nav || {}; st.lk = { labels: Object.assign({}, nv.labels || {}), rn: Object.assign({}, nv.rn || {}), rc: Object.assign({}, nv.rc || {}), theme: Object.assign({}, nv.theme || {}), hl: d.ui.hl.slice(), shiftTime: Object.assign({ d: '', n: '', de: '', ne: '', df: '', nf: '' }, d.ui.shiftTime || {}), needs: (function (o) { var r = {}; Object.keys(o || {}).forEach(function (k) { var v = needNorm(o[k]); if (v) r[k] = v; }); return r; })(JSON.parse(JSON.stringify(d.ui.needs))), roleOrder: ord, roleHidden: d.ui.roleHidden.slice(), roleHiddenS: (d.ui.roleHiddenS || []).slice(), navOrder: no, navHidden: d.nav.hidden.slice(), msg: '' };
   }
 }
 function shiftMonth(delta) {
@@ -1381,7 +1385,7 @@ function viewSched(d) {
       body += '<tr><td class="nm" data-ctx="semp|' + ri + '" title="' + esc(r.name + ' · ' + rn(r.role)) + '"><b>' + esc(tnm(r.name)) + '</b></td>' + r.cells.map(function (c0, di) {
         var c = sCell(r, di);
         if (isWork(c)) cnt[di][c === 'Ночь' ? 1 : 0]++;
-        var tm = isWork(c) ? sTime(r, di) : '', inner = c ? SHL[c] + (tm ? '<span class="stm">' + esc(tm) + '</span>' : '') : '';
+        var tm = isWork(c) ? shiftAt(c, sTime(r, di), ui) : '', te = tm ? shiftEnd(c, ui) : '', inner = c ? SHL[c] + (tm ? '<span class="stm">' + esc(tm) + (te ? '<br>–' + esc(te) : '') + '</span>' : '') : '';
         return '<td class="' + (c ? (SHIFTCLS[c] || '') : 'nomark') + (sDirty(r, di) ? ' drf' : '') + '"' + (cn.edit ? ' data-ctx="sc|' + ri + '|' + (di + 1) + '"' : '') + '>' + (cn.edit ? '<button data-sc="' + ri + '|' + (di + 1) + '">' + inner + '</button>' : '<div style="padding:2px">' + inner + '</div>') + '</td>';
       }).join('') + '</tr>';
     });
@@ -1390,11 +1394,13 @@ function viewSched(d) {
       if (!need) return;
       [[0, 'днём'], [1, 'ночью']].forEach(function (sh) {
         if (!need.wd[sh[0]] && !need.we[sh[0]]) return;
-        body += '<tr class="nd"><td class="nm">Не хватает ' + sh[1] + ': ' + esc(rn(role).toLowerCase()) + '</td>' + cnt.map(function (c, di) {
+        var anyLack = false, cells = cnt.map(function (c, di) { // полный состав — зелёная клетка с галочкой (как договаривались)
           var wday = new Date(d.year, d.month - 1, di + 1).getDay(), red = d.pcal && d.pcal.red ? d.pcal.red[di] : ui.hl.indexOf(wday) >= 0;
           var k = (red ? need.we : need.wd)[sh[0]] || 0, lack = k - c[sh[0]];
-          return '<td>' + (k && lack > 0 ? '−' + lack : '') + '</td>';
-        }).join('') + '</tr>';
+          if (k && lack > 0) anyLack = true;
+          return !k ? '<td></td>' : lack > 0 ? '<td>−' + lack + '</td>' : '<td class="okc" title="Все на месте">✓</td>';
+        }).join('');
+        body += '<tr class="nd' + (anyLack ? '' : ' full') + '"><td class="nm">' + (anyLack ? 'Не хватает ' : 'Все на месте ') + sh[1] + ': ' + esc(rn(role).toLowerCase()) + '</td>' + cells + '</tr>';
       });
     });
     shown++;
@@ -1673,6 +1679,7 @@ function sCell(r, di) { var op = drOp('sched', r.name, di + 1); return op ? op.s
 // Своё время прихода в ячейке графика ('' — общее время смены из «Отображения»).
 function sTime(r, di) { var op = drOp('sched', r.name, di + 1); return op ? (op.time || '') : ((r.times && r.times[di]) || ''); }
 // Во сколько приходить: своё время, иначе общее (день / ночь).
+function shiftEnd(c, ui) { var t = (ui && ui.shiftTime) || {}; return (c === 'Ночь' ? t.ne : c === 'День' ? t.de : '') || ''; }
 function shiftAt(c, own, ui) { var t = (ui && ui.shiftTime) || {}; return own || (c === 'Ночь' ? t.n : c === 'День' ? t.d : '') || ''; }
 function sDirty(r, di) { return !!(st.dr && st.dr.sched && st.dr.sched.key === drKey() && st.dr.sched.ops[r.name + '|' + (di + 1)]); }
 function drBar(kind) {
@@ -1806,7 +1813,7 @@ function offParams() {
   if (A.d) out += '<details class="fd" style="margin-top:12px"><summary>Права по должностям и логины</summary><div class="fdb">' + viewRolePerms(A.d) + '<div class="tools" style="margin-top:10px"><button class="btn alt inline" data-more="logins">Все логины</button></div></div></details>';
   if (P.err) out += '<div class="msg" style="margin-top:8px">Общие параметры не загрузились: ' + esc(P.err) + '</div>';
   else if (P.items) {
-    var rows = P.items.map(function (it, i) { return it.type === 'param' && typeof it.row === 'number' ? '<div class="kv" data-opar="' + i + '" style="cursor:pointer"><span>' + esc(it.a) + '</span><b>' + esc(it.b) + ' ›</b></div>' : ''; }).join('');
+    var rows = P.items.map(function (it, i) { return it.type === 'param' && typeof it.row === 'number' && !/^(Явки iiko|Штраф):/i.test(String(it.a || '')) ? '<div class="kv" data-opar="' + i + '" style="cursor:pointer"><span>' + esc(it.a) + '</span><b>' + esc(it.b) + ' ›</b></div>' : ''; }).join('');
     if (rows) out += '<details class="fd" style="margin-top:12px"><summary>Общие параметры</summary><div class="fdb">' + rows + '</div></details>';
   }
   return out;
@@ -1894,9 +1901,24 @@ function openRevDetail(k) {
     }
     if (k !== 'pct' && k !== 'check') rows.push(kvRow('<b>Итого</b>', rub(tot)));
   }
+  if (k === 'check') return openCheckWeeks(d);
   var cc = d.checkCfg || {}, how = k === 'check' ? '<div class="mut" style="font-size:12px;margin:8px 0 0">Средний чек = выручка ÷ (гости за столами + гости бара). ' + (cc.barTable ? 'Гости бара: гости за столом ' + esc(cc.barTable) + ' ÷ ' + String(cc.divisor || 2).replace('.', ',') + '.' : 'Гости бара: гости за столами ÷ ' + String(cc.divisor || 2).replace('.', ',') + ' (стол бара не задан).') + '</div>' : '';
   if (k === 'check' && isOwner()) how += '<div style="text-align:right;margin-top:10px"><button type="button" class="lnk" data-a="checkcfg">настройки</button></div>';
   openModal({ title: names[k] + ' · ' + MONTHS[st.month - 1].toLowerCase(), html: '<div style="margin-bottom:6px">' + (rows.length ? rows.join('') : '<div class="empty">Пока нет данных</div>') + how + '</div>', actions: [{ label: 'Закрыть', sec: true }] });
+}
+// Средний чек — как окно плана: недели колонками, в дне чек и гости (только смотреть).
+function openCheckWeeks(d) {
+  var cc = d.checkCfg || {}, g = d.guests || [], gb = d.guestsBar || [];
+  var html = '<div class="pmwk">' + weeksOf(d.days).map(function (days) {
+    return '<div class="pmwb"><div class="pmwh">' + days[0] + (days.length > 1 ? '–' + days[days.length - 1] : '') + ' ' + MGEN[d.month - 1] + '</div>' + days.map(function (dd) {
+      var v = (d.check || [])[dd - 1] || 0, red = !!((d.pcal || {}).red || [])[dd - 1];
+      return '<div class="pmr' + (red ? ' red' : '') + '"><span class="pmdl"><b>' + dd + '</b> ' + DOW[new Date(d.year, d.month - 1, dd).getDay()] + '</span>' +
+        '<span class="ckv"><b>' + (v ? rub(v) : '—') + '</b>' + (v ? '<small>гостей ' + num(g[dd - 1] || 0) + ' + бар ' + num(gb[dd - 1] || 0) + '</small>' : '') + '</span></div>';
+    }).join('') + '</div>';
+  }).join('') + '</div>';
+  html += '<div class="pmbot"><div class="mut" style="font-size:12px;line-height:1.5;flex:1">Средний чек = выручка ÷ (гости за столами + гости бара). ' + (cc.barTable ? 'Гости бара: гости за столом ' + esc(cc.barTable) + ' ÷ ' + String(cc.divisor || 2).replace('.', ',') + '.' : 'Гости бара: гости за столами ÷ ' + String(cc.divisor || 2).replace('.', ',') + '.') + '</div>' +
+    '<div class="pmfoot">За месяц: <b>' + rub((d.totals || {}).check || 0) + '</b>' + (isOwner() ? ' <button type="button" class="lnk" data-a="checkcfg">настройки</button>' : '') + '</div></div>';
+  openModal({ title: 'Средний чек на ' + MONTHS[d.month - 1].toLowerCase() + ' ' + d.year, wide: true, x: true, html: html, actions: [] });
 }
 // Настройка среднего чека (только владелец): стол бара и на сколько делить его гостей.
 function openCheckCfg() {
@@ -2544,11 +2566,11 @@ function buildStaff(name) {
     fields.push({ id: 'name', label: 'ФИО', type: 'text', value: '', placeholder: 'Иванов Иван' }, { id: 'role', label: 'Должность', type: 'dd', options: roleOpts, value: r.roles[0] || '__new' },
       { id: 'role2', label: 'Название должности', type: 'text', value: '', placeholder: 'Например, управляющий', showIf: function (m) { var f = m.fields.filter(function (y) { return y.id === 'role'; })[0]; return f && f.value === '__new'; } },
       { id: 'tg', label: 'Telegram (ник)', type: 'text', value: '', placeholder: '@ivan', showIf: function () { return isOwner(); } }); // ник в Telegram даёт вход — меняет только владелец
-    fields = fields.concat((r.canRights ? [{ id: 'probation', label: 'На испытательном сроке (оклад вместо ставки и премий)', type: 'check', rerender: true, value: false }, { id: 'probSalary', label: 'Оклад на испытательном, ₽ в месяц (пусто: как в оффере)', type: 'number', value: '', showIf: function (m) { var f = m.fields.filter(function (y) { return y.id === 'probation'; })[0]; return !!(f && f.value); } }] : []));
+    fields = fields.concat((r.canRights ? [{ id: 'probation', label: 'На испытательном сроке (ставка за смену из оффера, пока не сдал меню)', type: 'check', rerender: true, value: false }, { id: 'probSalary', label: 'Оклад на испытательном, ₽ в месяц (пусто: как в оффере)', type: 'number', value: '', showIf: function (m) { var f = m.fields.filter(function (y) { return y.id === 'probation'; })[0]; return !!(f && f.value); } }, { id: 'menuDate', label: 'Сдал меню (с какого дня по офферу)', type: 'date', value: '', showIf: function (m) { var f = m.fields.filter(function (y) { return y.id === 'probation'; })[0]; return !!(f && f.value); } }] : []));
   } else {
     // Карточка: редактируем только контакты; должность — в «Ставках и условиях», доступ — в отдельном окне.
     fields.push({ id: 'tg', label: 'Telegram (ник)', type: 'text', value: p.tg, placeholder: '@ivan', showIf: function () { return isOwner(); } });
-    fields = fields.concat((r.canRights ? [{ id: 'probation', label: 'На испытательном сроке (оклад вместо ставки и премий)', type: 'check', rerender: true, value: !!p.probation }, { id: 'probSalary', label: 'Оклад на испытательном, ₽ в месяц (пусто: как в оффере)', type: 'number', value: p.probSalary || '', showIf: function (m) { var f = m.fields.filter(function (y) { return y.id === 'probation'; })[0]; return !!(f && f.value); } }] : []));
+    fields = fields.concat((r.canRights ? [{ id: 'probation', label: 'На испытательном сроке (ставка за смену из оффера, пока не сдал меню)', type: 'check', rerender: true, value: !!p.probation }, { id: 'probSalary', label: 'Оклад на испытательном, ₽ в месяц (пусто: как в оффере)', type: 'number', value: p.probSalary || '', showIf: function (m) { var f = m.fields.filter(function (y) { return y.id === 'probation'; })[0]; return !!(f && f.value); } }, { id: 'menuDate', label: 'Сдал меню (после этого дня по офферу)', type: 'date', value: p.menuDate || '', showIf: function (m) { var f = m.fields.filter(function (y) { return y.id === 'probation'; })[0]; return !!(f && f.value); } }] : []));
   }
   var noteBits = [];
   if (p) {
@@ -2560,7 +2582,7 @@ function buildStaff(name) {
       if (!nr) throw new Error('Впишите название должности.');
       var hit = r.roles.filter(function (z) { return z.toLowerCase() === nr.toLowerCase(); })[0]; if (hit) nr = hit;
       var o = { name: v.name, role: nr, outside: !hit, tg: v.tg };
-      if (r.canRights) { o.probation = !!v.probation; o.probSalary = v.probation ? v.probSalary : ''; }
+      if (r.canRights) { o.probation = !!v.probation; o.probSalary = v.probation ? v.probSalary : ''; o.menuDate = v.probation ? v.menuDate || '' : ''; }
       return api('staff_save', o).then(function (res) {
         staffDone(res);
         setTimeout(function () { st.sr = res; buildStaff(o.name); if (st.m) st.m.note = 'Сохранено.' + (res.notes && res.notes.length ? '\n' + res.notes.join('\n') : ''); render(); }, 0);
@@ -2568,7 +2590,7 @@ function buildStaff(name) {
       });
     }
     var o2 = { name: p.name, role: p.role, tg: v.tg };
-    if (r.canRights) { o2.probation = !!v.probation; o2.probSalary = v.probation ? v.probSalary : ''; }
+    if (r.canRights) { o2.probation = !!v.probation; o2.probSalary = v.probation ? v.probSalary : ''; o2.menuDate = v.probation ? v.menuDate || '' : ''; }
     return api('staff_save', o2).then(function (res) { staffDone(res); });
   } }];
   if (p && r.canRights) acts.push({ label: 'Удалить сотрудника отовсюду', danger: true, sec: true, run: function () { confirmDo('Удалить «' + p.name + '» отовсюду?', 'Уберу карточку, строки в табеле, ЗП и графике с текущего месяца, логин и привязку Telegram. Прошлые месяцы останутся как история. Отменить нельзя.', 'Удалить', function () { return api('emp_delete', { name: p.name }).then(function (res) { cache = {}; st.m = null; load(); info('Удалено', p.name + ': очищено мест: ' + res.removed.length); return 'stay'; }); }); return 'stay'; } });
@@ -2693,6 +2715,7 @@ var OFS = {
   capProp: [/пропорц/, 'Потолок пропорционально часам', 'да', 'да: смена меньше 12 ч, потолок меньше'],
   svcIn: [/сервис внутри/, 'Сервис внутри потолка', 'да', 'да: сервисный сбор входит в потолок'],
   salary: [/оклад в месяц/, 'Оклад в месяц (руб)', 'руб', 'Делится поровну на дни месяца'],
+  probS: [/испытательн.*за смену|за смену.*испытательн/, 'Ставка на испытательном за смену (руб)', 'руб', 'Платится за каждую смену, пока в карточке стоит «испытательный срок» и до дня «Сдал меню» включительно. Со следующей смены: по офферу.', /оклад/],
   prob: [/оклад.*испытательн/, 'Оклад на испытательном (руб/мес)', 'руб', 'Пока в карточке сотрудника стоит «испытательный срок»', /смен для/],
   probN: [/смен для оклада/, 'Смен для оклада на испытательном', 'шт', 'На сколько смен делится оклад испытательного'],
   planHi: [/план выполнен/, 'План ВЫПОЛНЕН (%)', '%', '% от личных продаж, если план дня выполнен'],
@@ -2706,8 +2729,8 @@ var OFS = {
   th1: [/порог.*нал.*1|порог наличных 1/, 'Порог наличных 1 (%)', '%', 'Порог для большей премии за нал'],
   th2: [/порог.*нал.*2|порог наличных 2/, 'Порог наличных 2 (%)', '%', 'Порог для меньшей премии за нал'],
   bar: [/склада бар/, '% от ТО склада Бар в день на бригаду', '%', 'ТО склада Бар за день × %: делится между барменами смены по часам', /\(руб/],
-  day: [/дневн.*личн|личн.*дневн/, '% от личных продаж в дневные смены 12–18 без склада Бар', '%', 'Личные продажи с 12 до 18, кроме склада Бар', /\(руб/],
-  kit: [/кухн/, '% от личных продаж склада Кухня 12–18', '%', 'Личные продажи склада Кухня с 12 до 18: сверху потолка', /\(руб|дневн/],
+  day: [/дневн.*личн|личн.*дневн/, '% от личных продаж в дневные смены 12–18 без склада Бар', '%', 'Личные продажи с 12 до 18, кроме склада Бар: входят в минималку', /\(руб/],
+  kit: [/кухн/, '% от личных продаж склада Кухня 12–18', '%', 'Личные продажи склада Кухня с 12 до 18: сверху минималки и потолка. Пример: наработал 3 000, минималка 4 000: доплата 1 000 до 4 000, и сверху ещё % кухни.', /\(руб|дневн/],
   svc: [/сервисный сбор/, 'Сервисный сбор (доля)', '%', 'Доля сервисного сбора смены на людей этой должности'],
   r49: [/рейтинг выше 4[,.]9/, 'Премия рейтинг выше 4,9 (руб)', 'руб', 'Раз в месяц'],
   r47: [/рейтинг от 4[,.]7/, 'Премия рейтинг от 4,7 до 4,9 (руб)', 'руб', 'Раз в месяц'],
@@ -2718,7 +2741,7 @@ var OFS = {
 var OFF_SCH = {
   bar: ['Бармен: % от бара + минимум', [
     ['Каждая смена:'], ['{bar} от бара за день: делится между барменами по часам'], ['+ премия за нал {c30} (нал больше 30% его продаж) или {c20} (больше 20%)'],
-    ['+ {day} от его продаж 12–18 без бара'], ['Не меньше {min} за 12 ч{minH}'], ['Не больше {max} за 12 ч'], ['Сверху: {kit} от его продаж кухни 12–18']]],
+    ['+ {day} от его продаж 12–18 без бара'], ['Не меньше {min} за 12 ч{minH}'], ['Сверху минималки: {kit} от его продаж кухни 12–18'], ['Не больше {max} за 12 ч (кухня не входит)'], ['Испытательный: {probS} за смену, пока не сдал меню']]],
   waiter: ['Официант: часы + % продаж', [
     ['{rate} в час'], ['+ {planHi} от его продаж, если план дня выполнен, иначе {planLo}'], ['+ премия за нал {c30} (нал больше {th1}) или {c20} (больше {th2})'],
     ['+ {svc} сервисного сбора смены'], ['Не больше {cap} за 12 ч · по часам: {capProp} · сервис внутри: {svcIn}']]],
@@ -2728,7 +2751,7 @@ var OFF_SCH = {
   shift: ['Ставка за смену', [
     ['{shift} за смену 12 ч (меньше: по часам)'], ['+ {toWd} от выручки в будни, {toWe} в пт и сб'], ['+ за план дня: {p90} при 90%, {p100} при 100%'],
     ['+ премия за нал {c30} или {c20}'], ['+ {svc} сервисного сбора смены'], ['Не меньше {min}, не больше {max} за 12 ч'],
-    ['Раз в месяц за рейтинг на геосервисах: {r49} выше 4,9, {r47} от 4,7 до 4,9'], ['Испытательный: оклад {prob} на {probN} смен']]],
+    ['Раз в месяц за рейтинг на геосервисах: {r49} выше 4,9, {r47} от 4,7 до 4,9'], ['Испытательный: {probS} за смену, пока не сдал меню'], ['Или испытательный оклад {prob} на {probN} смен']]],
   fix: ['Фикс за смену', [['{dayS} за дневную смену, {nightS} за ночную: сколько бы часов ни было']]],
   salary: ['Оклад', [['Оклад {salary} в месяц: поровну на дни месяца'], ['Испытательный: {prob} в месяц']]]
 };
@@ -2967,7 +2990,7 @@ setInterval(function () { if (st.data && st.data.payStale && PAY_VIEWS.indexOf(v
 function curKey() { var t = view(), rg = RNG[t] ? st.rng : null; return st.venue + '|' + st.year + '|' + st.month + '|' + t + (rg ? '|' + rg.from + rg.to : ''); }
 function whoLine() { var a = st.me.name || st.me.login || '', b = st.me.role || st.me.rights || ''; return a && b && a.toLowerCase() !== b.toLowerCase() ? a + ' · ' + b : (a || b); }
 function sessGet() { var s = lsGet('gj_sess'); if (s) return s; try { return sessionStorage.getItem('gj_sess') || ''; } catch (e) { return st.sessMem || ''; } }
-function sessSet(tok, remember) { if (inTg()) { lsSet('gj_sess', ''); st.sessMem = tok; st.sess = tok; return; } lsSet('gj_sess', remember ? tok : ''); try { if (remember) sessionStorage.removeItem('gj_sess'); else sessionStorage.setItem('gj_sess', tok); } catch (e) {} st.sessMem = tok; st.sess = tok; }
+function sessSet(tok, remember) { lsSet('gj_sess', remember ? tok : ''); try { if (remember) sessionStorage.removeItem('gj_sess'); else sessionStorage.setItem('gj_sess', tok); } catch (e) {} st.sessMem = tok; st.sess = tok; }
 function sessClear() { snapDrop(true); lsSet('gj_sess', ''); try { sessionStorage.removeItem('gj_sess'); } catch (e) {} st.sessMem = ''; st.sess = ''; }
 function showLogin(msg) {
   st.me = null; st.data = null; cache = {}; st.m = null; st.ctx = null;
@@ -3153,8 +3176,8 @@ function viewLook(d) {
   h += fold('Названия должностей', '<div class="sub2">Название и цвет должности в приложении. Таблица не меняется.</div>' + (d.roles.length ? '<div class="nmg">' + d.roles.map(function (r) {
     return '<div class="rnrow"><input type="color" data-rcl="' + esc(r) + '" value="' + (k.rc[r] || rcol(r)) + '"><div><label class="f" style="margin-top:0">' + esc(r) + '</label><input type="text" maxlength="30" data-rnm="' + esc(r) + '" value="' + esc(k.rn[r] || '') + '" placeholder="' + esc(rn(r)) + '"></div></div>'; }).join('') + '</div>' : '<div class="empty">Должностей пока нет</div>'));
   h += fold('Подсветка дней в табеле', '<div class="chips">' + WDORD.map(function (w) { return '<button data-lx="hl|' + w + '" class="' + (k.hl.indexOf(w) >= 0 ? 'on' : '') + '">' + WD[w] + '</button>'; }).join('') + '</div>');
-  var STW = [['d', 'Дневная: приходить к'], ['n', 'Ночная: приходить к'], ['df', 'Дневная, если приход с', SHIFT_DAY_FROM], ['nf', 'Ночная, если приход с', SHIFT_NIGHT_FROM]];
-  h += fold('Время смен', '<div class="sub2">Ко скольки приходить на дневную и ночную смену: видно в «Графике» и в сообщениях сотрудникам. Ниже: с какого времени смена считается дневной или ночной: по этому «Своё время» в «Графике» само ставит День или Ночь.</div><div class="nedg stg">' +
+  var STW = [['d', 'Дневная: приходить к'], ['de', 'Дневная: уходить в'], ['n', 'Ночная: приходить к'], ['ne', 'Ночная: уходить в'], ['df', 'Дневная, если приход с', SHIFT_DAY_FROM], ['nf', 'Ночная, если приход с', SHIFT_NIGHT_FROM]];
+  h += fold('Время смен', '<div class="sub2">Ко скольки приходить и во сколько уходить с дневной и ночной смены: видно в каждой клетке «Графика» и в сообщениях сотрудникам. Ниже: с какого времени смена считается дневной или ночной: по этому «Своё время» в «Графике» само ставит День или Ночь.</div><div class="nedg stg">' +
     STW.map(function (w) { var v = k.shiftTime[w[0]] || w[2] || ''; return '<span>' + w[1] + '</span><button type="button" class="ddb stw" data-a="stw" data-k="' + w[0] + '"><span class="tmv">' + (v || '<span class="mut">не задано</span>') + '</span><u class="ddc">' + ico('clock') + '</u></button>'; }).join('') + '</div>');
   h += fold('Сколько людей нужно в смену', '<div class="sub2">В «Графике» под должностью появится строка «Не хватает днём / ночью». Выходные и праздники: красные дни календаря. Пусто или 0: не проверять.</div>' + (d.roles.length ? d.roles.map(function (role) {
     var n = needNorm(k.needs[role]) || { wd: [0, 0], we: [0, 0] }, inp = function (blk, s) { return '<input type="number" min="0" max="99" inputmode="numeric" data-need="' + esc(role) + '|' + blk + '|' + s + '" value="' + (n[blk][s] || '') + '" placeholder="0">'; };
@@ -3469,9 +3492,9 @@ document.addEventListener('click', function (e) {
   else if (a === 'up') { st.sub = ''; load(); }
   else if (a === 'upd') confirmUpdate();
   else if (a === 'ptsave') savePtypes();
-  else if (a === 'stw' && st.lk) { var sk = t.getAttribute('data-k'), lbl = { d: 'Дневная: приходить к', n: 'Ночная: приходить к', df: 'Дневная, если приход с', nf: 'Ночная, если приход с' }[sk];
+  else if (a === 'stw' && st.lk) { var sk = t.getAttribute('data-k'), lbl = { d: 'Дневная: приходить к', n: 'Ночная: приходить к', de: 'Дневная: уходить в', ne: 'Ночная: уходить в', df: 'Дневная, если приход с', nf: 'Ночная, если приход с' }[sk];
     var acts = [{ label: 'Готово', run: function (v) { st.lk.shiftTime[sk] = whNorm(v.t); } }];
-    if (sk === 'd' || sk === 'n') acts.push({ label: 'Не указывать', sec: true, run: function () { st.lk.shiftTime[sk] = ''; } });
+    if (sk === 'd' || sk === 'n' || sk === 'de' || sk === 'ne') acts.push({ label: 'Не указывать', sec: true, run: function () { st.lk.shiftTime[sk] = ''; } });
     openModal({ title: lbl, note: 'После «Готово» нажмите «Сохранить» внизу «Отображения».', fields: [{ id: 't', label: '', type: 'time', value: st.lk.shiftTime[sk] || (sk === 'df' ? SHIFT_DAY_FROM : sk === 'nf' ? SHIFT_NIGHT_FROM : sk === 'n' ? '20:00' : '12:00') }], actions: acts }); }
   else if (a === 'ptrev_disc' || a === 'ptrev_full') { if (st.pc) { st.pc.revWant = a.slice(6); render(); } }
   else if (a === 'planm') openPlanMonth();
@@ -3602,7 +3625,6 @@ function boot() {
     if (fa) lsSet('gj_pre', fa);
     if (pd && pd.data && pd.action === fa && pd.year === st.year && pd.month === st.month) { var fk = st.venue + '|' + st.year + '|' + st.month + '|' + fv; cachePut(fk, pd.data); snapPut(fk, pd.data); }
     snapPut('me', { me: me, venues: st.venues });
-    if (inTg() && lsGet('gj_sess')) { lsSet('gj_sess', ''); st.sess = ''; st.sessMem = ''; } // в Telegram вход по Telegram — старый ключ с устройства убираем
     load(); if (!lsGet(tourKey()) && !noTour()) setTimeout(startTour, 600);
     setTimeout(sbProbe, SB_PROBE_DELAY_MS);
   }).catch(function (e) { if (!st.login) { if (st.me && st.data) toast('Перезагрузите страницу'); else { st.err = e.message; render(); } } });
