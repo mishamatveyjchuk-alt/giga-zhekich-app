@@ -531,7 +531,7 @@ body{font-feature-settings:"tnum" 1}
 .tb tr.nd td.okc,.tb tr.nd.full td{background:#E9F7EF;color:#1E8A54}
 html.gdark .tb tr.nd td.okc,html.gdark .tb tr.nd.full td{background:color-mix(in srgb,var(--ok) 18%,#262422);color:var(--ok)}
 html.gbrand .tb tr.nd td.okc,html.gbrand .tb tr.nd.full td{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
-.tb td.tsel>button{outline:2px solid var(--ind);outline-offset:-2px;background:color-mix(in srgb,var(--ind) 14%,transparent)}
+.tb td.tsel>button,.tb td.tsel>div{outline:2px solid var(--ind);outline-offset:-2px;background:color-mix(in srgb,var(--ind) 14%,transparent)}
 .tb td>button{user-select:none;-webkit-user-select:none}
 .tselbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:31;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:14px;max-width:calc(100% - 24px);flex-wrap:wrap}
 .tselbar .tselx{border:0;background:transparent;width:32px;height:32px;border-radius:10px;color:var(--mut);display:grid;place-items:center}.tselbar .tselx:hover{background:var(--pill)}
@@ -670,7 +670,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-07n';
+var APP_VER = '2026-12-07o';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -1482,10 +1482,11 @@ function ctxFor(t, x, y) {
     items.push({ l: 'Поставить или изменить смену', fn: function () { openCell(+p[1], day); } });
     if (c && c[0]) items.push({ l: 'Убрать смену', danger: true, fn: function () { drPut('tabel', row.name, day, { hours: 0, shift: '' }); } });
     if (tDirty(row, day - 1)) items.push({ l: 'Вернуть как было', fn: function () { delete dr('tabel').ops[row.name + '|' + day]; render(); } });
-    items.push({ l: 'Выделить несколько', fn: function () { var k0 = p[1] + '|' + day, o = {}; o[k0] = 1; st.tsel = { keys: o, a: [+p[1], day], mode: true }; tselPaint(); } });
+    items.push({ l: 'Выделить несколько', fn: function () { var k0 = p[1] + '|' + day, o = {}; o[k0] = 1; st.tsel = { keys: o, a: [+p[1], day], mode: true, kind: 'tabel' }; tselPaint(); } });
   } else if (p[0] === 'sc' && d && d.can && d.can.edit) {
     var sr = +p[1], sd = +p[2];
     items = items.concat(schedItems(sr, sd));
+    items.push({ l: 'Выделить несколько', fn: function () { var o = {}; o[sr + '|' + sd] = 1; st.tsel = { keys: o, a: [sr, sd], mode: true, kind: 'sched' }; tselPaint(); } });
   } else if (p[0] === 'semp' && d && d.can && d.can.edit) {
     var se = d.rows[+p[1]];
     items.push({ l: 'Очистить график на месяц', danger: true, fn: function () { se.cells.forEach(function (c, di) { if (sCell(se, di)) drPut('sched', se.name, di + 1, { shift: '' }); }); } });
@@ -1723,22 +1724,26 @@ function tCell(r, di) {
 // Выделение клеток табеля, как в таблицах: протянуть мышкой, Shift+щелчок — прямоугольник, Ctrl/Cmd+щелчок — по одной;
 // на телефоне — пункт «Выделить несколько» в меню клетки, дальше нажатия отмечают клетки. Действия — в плашке снизу (в черновик).
 var TSEL_MIN_DRAG = 1;
+function tselKind() { var v = view(); return v === 'tabel' || v === 'sched' ? v : ''; }
+function tselAttr() { return tselKind() === 'sched' ? 'data-sc' : 'data-cell'; }
 function tselKeys() { return st.tsel ? Object.keys(st.tsel.keys) : []; }
 function tselOn() { return !!(st.tsel && (st.tsel.mode || tselKeys().length >= 2)); }
 function tselClear() { st.tsel = null; tselPaint(); }
 function tselRect(a, b) {
   var o = {}, r1 = Math.min(a[0], b[0]), r2 = Math.max(a[0], b[0]), d1 = Math.min(a[1], b[1]), d2 = Math.max(a[1], b[1]);
-  var vis = {}; [].forEach.call(document.querySelectorAll('#app [data-cell]'), function (x) { vis[x.getAttribute('data-cell')] = 1; }); // только видимые строки (скрытые и окладные не трогаем)
+  var vis = {}, at = tselAttr(); [].forEach.call(document.querySelectorAll('#app [' + at + ']'), function (x) { vis[x.getAttribute(at)] = 1; }); // только видимые строки (скрытые и окладные не трогаем)
   for (var r = r1; r <= r2; r++) for (var d = d1; d <= d2; d++) if (vis[r + '|' + d]) o[r + '|' + d] = 1;
   return o;
 }
 function tselPaint() {
-  var on = st.data && view() === 'tabel' && st.tsel ? st.tsel.keys : {};
-  [].forEach.call(document.querySelectorAll('#app [data-cell]'), function (x) { var td = x.parentNode; if (td) td.classList.toggle('tsel', !!on[x.getAttribute('data-cell')]); });
-  var bar = document.getElementById('tselbar'), n = Object.keys(on).length, show = view() === 'tabel' && tselOn();
+  var kd = tselKind(), at = tselAttr(), on = st.data && kd && st.tsel && st.tsel.kind === kd ? st.tsel.keys : {};
+  if (kd) [].forEach.call(document.querySelectorAll('#app [' + at + ']'), function (x) { var td = x.parentNode; if (td) td.classList.toggle('tsel', !!on[x.getAttribute(at)]); });
+  var bar = document.getElementById('tselbar'), n = Object.keys(on).length, show = !!kd && st.tsel && st.tsel.kind === kd && tselOn();
   if (!show) { if (bar) bar.remove(); return; }
   if (!bar) { bar = document.createElement('div'); bar.id = 'tselbar'; bar.className = 'tselbar'; document.body.appendChild(bar); }
-  bar.innerHTML = '<b>Выбрано: ' + n + '</b>' + (n ? '<button type="button" class="btn inline sm" data-a="tsel_set">Поставить смену</button><button type="button" class="btn inline sm alt" data-a="tsel_clear">Стереть</button>' : '<span class="mut">нажимайте клетки</span>') + '<button type="button" class="tselx" data-a="tsel_off" aria-label="Снять выделение">' + ico('x') + '</button>';
+  var btns = kd === 'sched' ? '<button type="button" class="btn inline sm" data-a="ssel_День">День</button><button type="button" class="btn inline sm" data-a="ssel_Ночь">Ночь</button><button type="button" class="btn inline sm alt" data-a="ssel_Выходной">Выходной</button><button type="button" class="btn inline sm alt" data-a="ssel_">Стереть</button>'
+    : '<button type="button" class="btn inline sm" data-a="tsel_set">Поставить смену</button><button type="button" class="btn inline sm alt" data-a="tsel_clear">Стереть</button>';
+  bar.innerHTML = '<b>Выбрано: ' + n + '</b>' + (n ? btns : '<span class="mut">нажимайте клетки</span>') + '<button type="button" class="tselx" data-a="tsel_off" aria-label="Снять выделение">' + ico('x') + '</button>';
 }
 function tselApply(patchOf) {
   var d = st.data, o = dr('tabel').ops;
@@ -1759,22 +1764,34 @@ function tselSet() {
       tselApply(function () { return { hours: hrs, shift: v.shift }; });
     } }] });
 }
+function sselApply(sh) {
+  var d = st.data, o = dr('sched').ops;
+  tselKeys().forEach(function (k) {
+    var p = k.split('|'), row = d.rows[+p[0]], day = +p[1]; if (!row) return;
+    var key = row.name + '|' + day, cur = row.cells[day - 1] || '', curT = (row.times && row.times[day - 1]) || '';
+    if (sh === cur && !curT) { delete o[key]; return; }
+    if (!sh && !cur) { delete o[key]; return; }
+    o[key] = { name: row.name, day: day, shift: sh, time: '' };
+  });
+  tselClear(); render();
+}
 function tselErase() { tselApply(function (row, day) { var c = tCell(row, day - 1); return c && c[0] ? { hours: 0, shift: '' } : null; }); }
 (function () {
   var drag = null;
-  var cellOf = function (e) { var b = e.target.closest && e.target.closest('#app [data-cell]'); return b && view() === 'tabel' && st.data && (st.data.can || {}).edit ? b : null; };
-  var pos = function (b) { var p = b.getAttribute('data-cell').split('|'); return [+p[0], +p[1]]; };
+  var cellOf = function (e) { var kd = tselKind(); if (!kd || !st.data || !(st.data.can || {}).edit) return null; var b = e.target.closest && e.target.closest('#app [' + tselAttr() + ']'); return b || null; };
+  var pos = function (b) { var p = b.getAttribute(tselAttr()).split('|'); return [+p[0], +p[1]]; };
+  var fresh = function (at) { if (!st.tsel || st.tsel.kind !== tselKind()) st.tsel = { keys: {}, a: at, kind: tselKind() }; };
   document.addEventListener('pointerdown', function (e) {
     var b = cellOf(e); if (!b || e.pointerType !== 'mouse' || e.button !== 0) return;
     var at = pos(b);
-    if (e.shiftKey && st.tsel && st.tsel.a) { st.tsel.keys = tselRect(st.tsel.a, at); st.tselSkip = true; tselPaint(); e.preventDefault(); return; }
-    if (e.metaKey || e.ctrlKey) { if (!st.tsel) st.tsel = { keys: {}, a: at }; var k = at.join('|'); if (st.tsel.keys[k]) delete st.tsel.keys[k]; else st.tsel.keys[k] = 1; st.tsel.a = at; st.tselSkip = true; tselPaint(); e.preventDefault(); return; }
+    if (e.shiftKey && st.tsel && st.tsel.a && st.tsel.kind === tselKind()) { st.tsel.keys = tselRect(st.tsel.a, at); st.tselSkip = true; tselPaint(); e.preventDefault(); return; }
+    if (e.metaKey || e.ctrlKey) { fresh(at); var k = at.join('|'); if (st.tsel.keys[k]) delete st.tsel.keys[k]; else st.tsel.keys[k] = 1; st.tsel.a = at; st.tselSkip = true; tselPaint(); e.preventDefault(); return; }
     drag = { a: at, moved: false };
   });
   document.addEventListener('pointerover', function (e) {
     if (!drag) return; var b = cellOf(e); if (!b) return; var at = pos(b);
     if (!drag.moved && at[0] === drag.a[0] && at[1] === drag.a[1]) return;
-    drag.moved = true; st.tsel = { keys: tselRect(drag.a, at), a: drag.a }; tselPaint();
+    drag.moved = true; st.tsel = { keys: tselRect(drag.a, at), a: drag.a, kind: tselKind() }; tselPaint();
   });
   document.addEventListener('pointerup', function () { if (drag && drag.moved) st.tselSkip = true; drag = null; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.tsel && !st.m) { tselClear(); e.stopImmediatePropagation(); } }, true);
@@ -1782,7 +1799,7 @@ function tselErase() { tselApply(function (row, day) { var c = tCell(row, day - 
     var b = cellOf(e);
     if (st.tselSkip) { st.tselSkip = false; if (b) { e.preventDefault(); e.stopImmediatePropagation(); } return; }
     if (!b) return;
-    if (st.tsel && st.tsel.mode) { var k = pos(b).join('|'); if (st.tsel.keys[k]) delete st.tsel.keys[k]; else st.tsel.keys[k] = 1; tselPaint(); e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (st.tsel && st.tsel.mode && st.tsel.kind === tselKind()) { var k = pos(b).join('|'); if (st.tsel.keys[k]) delete st.tsel.keys[k]; else st.tsel.keys[k] = 1; tselPaint(); e.preventDefault(); e.stopImmediatePropagation(); return; }
     if (st.tsel) tselClear();
   }, true);
 })();
@@ -2842,7 +2859,7 @@ var OFS = {
   th1: [/порог.*нал.*1|порог наличных 1/, 'Порог наличных 1 (%)', '%', 'Порог для большей премии за нал'],
   th2: [/порог.*нал.*2|порог наличных 2/, 'Порог наличных 2 (%)', '%', 'Порог для меньшей премии за нал'],
   bar: [/склада бар/, '% от ТО склада Бар в день на бригаду', '%', 'ТО склада Бар за день × %: делится между барменами смены по часам', /\(руб/],
-  day: [/дневн.*личн|личн.*дневн/, '% от личных продаж в дневные смены 12–18 без склада Бар', '%', 'Личные продажи с 12 до 18, кроме склада Бар: входят в минималку', /\(руб/],
+  day: [/дневн.*личн|личн.*дневн/, '% от личных продаж в дневные смены 12–18 без склада Бар', '%', 'Личные продажи с 12 до 18, кроме склада Бар: сверху минималки', /\(руб/],
   kit: [/кухн/, '% от личных продаж склада Кухня 12–18', '%', 'Личные продажи склада Кухня с 12 до 18: сверху минималки и потолка. Пример: наработал 3 000, минималка 4 000: доплата 1 000 до 4 000, и сверху ещё % кухни.', /\(руб|дневн/],
   svc: [/сервисный сбор/, 'Сервисный сбор (доля)', '%', 'Доля сервисного сбора смены на людей этой должности'],
   r49: [/рейтинг выше 4[,.]9/, 'Премия рейтинг выше 4,9 (руб)', 'руб', 'Раз в месяц'],
@@ -2854,7 +2871,7 @@ var OFS = {
 var OFF_SCH = {
   bar: ['Бармен: % от бара + минимум', [
     ['Каждая смена:'], ['{bar} от бара за день: делится между барменами по часам'], ['+ премия за нал {c30} (нал больше 30% его продаж) или {c20} (больше 20%)'],
-    ['+ {day} от его продаж 12–18 без бара'], ['Не меньше {min} за 12 ч{minH}'], ['Сверху минималки: {kit} от его продаж кухни 12–18'], ['Не больше {max} за 12 ч (кухня не входит)'], ['Испытательный: {probS} за смену, пока не сдал меню']]],
+    ['Не меньше {min} за 12 ч{minH}'], ['Сверху минималки: {day} от его продаж 12–18 без бара'], ['Сверху минималки: {kit} от его продаж кухни 12–18'], ['Не больше {max} за 12 ч (кухня не входит)'], ['Испытательный: {probS} за смену, пока не сдал меню']]],
   waiter: ['Официант: часы + % продаж', [
     ['{rate} в час'], ['+ {planHi} от его продаж, если план дня выполнен, иначе {planLo}'], ['+ премия за нал {c30} (нал больше {th1}) или {c20} (больше {th2})'],
     ['+ {svc} сервисного сбора смены'], ['Не больше {cap} за 12 ч · по часам: {capProp} · сервис внутри: {svcIn}']]],
@@ -2895,7 +2912,7 @@ function offSchemeHtml(ro, i) {
     return '<div class="ofl' + (any || !/\{/.test(t) ? '' : ' off') + '">' + h + '</div>';
   };
   var h = '<div class="ofs">' + OFF_SCH[sc][1].map(function (l) { return line(l[0]); }).join('') + '</div>';
-  if (sc === 'bar') { var jm = offSlotRow(ro, 'min'), mv = jm >= 0 ? Number(ro.rows[jm][1]) || 0 : 0; if (mv) h += '<div class="mut ofx">Пример: смена 9 ч: если % от бара и премии вместе меньше ' + rub(mv * 9 / 12) + ', доплата до ' + rub(mv * 9 / 12) + '; смена 12 ч: до ' + rub(mv) + '.</div>'; }
+  if (sc === 'bar') { var jm = offSlotRow(ro, 'min'), mv = jm >= 0 ? Number(ro.rows[jm][1]) || 0 : 0; if (mv) h += '<div class="mut ofx">Пример: смена 9 ч: если % от бара и премия за нал вместе меньше ' + rub(mv * 9 / 12) + ', доплата до ' + rub(mv * 9 / 12) + '; смена 12 ч: до ' + rub(mv) + '.</div>'; }
   return { html: h, used: used };
 }
 function openOffScheme(i) {
@@ -3611,6 +3628,7 @@ document.addEventListener('click', function (e) {
   else if (a === 'tsel_set') tselSet();
   else if (a === 'tsel_clear') tselErase();
   else if (a === 'tsel_off') tselClear();
+  else if (a && a.indexOf('ssel_') === 0) sselApply(a.slice(5));
   else if (a === 'stw' && st.lk) { var sk = t.getAttribute('data-k'), lbl = { d: 'Дневная: приходить к', n: 'Ночная: приходить к', de: 'Дневная: уходить в', ne: 'Ночная: уходить в', df: 'Дневная, если приход с', nf: 'Ночная, если приход с' }[sk];
     var acts = [{ label: 'Готово', run: function (v) { st.lk.shiftTime[sk] = whNorm(v.t); } }];
     if (sk === 'd' || sk === 'n' || sk === 'de' || sk === 'ne') acts.push({ label: 'Не указывать', sec: true, run: function () { st.lk.shiftTime[sk] = ''; } });
