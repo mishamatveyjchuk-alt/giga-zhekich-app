@@ -517,6 +517,43 @@ html.tourOn .tourhl{outline:none!important;animation:none!important}
  .tb td.tt{min-width:58px}
  .offh .btn{padding:7px 11px;font-size:14px}
  .cards>:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* ── «Тёплый премиум» (07.12): ровный тёплый фон, сплошные поверхности, линии 1px вместо теней и размытия,
+   один акцент (бирюза), шрифт Onest, цифры ровными колонками, скругления 8/6. Тема «Евгенич» — своя, не трогаем. */
+@font-face{font-family:Onest;font-style:normal;font-weight:400 700;font-display:swap;src:url(pwa/fonts/onest-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-style:normal;font-weight:400 700;font-display:swap;src:url(pwa/fonts/onest-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+html.prem body{font-family:Onest,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-feature-settings:"tnum" 1,"cv11" 1;letter-spacing:-.005em;background:var(--bg);-webkit-font-smoothing:antialiased}
+html.prem *,html.prem *::before,html.prem *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important}
+html.prem .card,html.prem .fd,html.prem .chart,html.prem .tw2,html.prem .tdw,html.prem .rcard,html.prem .dbtn,html.prem .ddb,html.prem .msg,html.prem .vc,html.prem .card.k{background:var(--card)!important;border:1px solid var(--line);border-radius:8px}
+html.prem .side{margin:0;height:100vh;border-radius:0;background:var(--bg);border-right:1px solid var(--line)}
+html.prem .side button{border-radius:6px}
+html.prem .side button.on,html.prem .side button:hover{background:var(--pill)}
+html.prem .tabs{background:var(--bg);border-top:1px solid var(--line)}
+html.prem .sheet{background:rgba(28,27,25,.32)}
+html.prem .sheet>div{background:var(--card);border:1px solid var(--line);border-radius:12px 12px 0 0}
+@media (min-width:700px){html.prem .sheet>div{border-radius:12px;border-bottom:1px solid var(--line)}}
+html.prem .ctx,html.prem .cal,html.prem .ddl,html.prem .nst>*{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px -12px rgba(28,27,25,.22)!important}
+html.prem .btn,html.prem input[type=text],html.prem input[type=number],html.prem input[type=password],html.prem input[type=date],html.prem input[type=tel],html.prem input[type=search],html.prem textarea,html.prem select{border-radius:6px}
+html.prem .btn{font-weight:600;letter-spacing:0}
+html.prem .btn:not(.alt):not(.sec){background:var(--ind);color:#fff;border:1px solid var(--ind)}
+html.prem .btn.alt,html.prem .btn.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+html.prem .btn.alt:hover,html.prem .btn.sec:hover{border-color:color-mix(in srgb,var(--fg) 30%,var(--line))}
+html.prem .chips button,html.prem .ftabs button,html.prem .seg,html.prem .seg button{border-radius:6px}
+html.prem .ftabs button:not(.on),html.prem .chips button:not(.on){background:transparent;border:1px solid var(--line)}
+html.prem .ftabs button.on,html.prem .chips button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+html.prem .card.k .l:before{display:none}
+html.prem .card.k .l{text-transform:none;letter-spacing:0;font-weight:500;color:var(--mut)}
+html.prem .card.k b,html.prem .card.k .v{font-weight:600;letter-spacing:-.02em}
+html.prem .tb thead th,html.prem .tb th.nm,html.prem .tb td.nm,html.prem .tbl th{background:var(--bg)!important;color:var(--mut)}
+html.prem .tb td.tt,html.prem .tb tr.ft td,html.prem .tb tr.ft td.nm{background:var(--bg);color:var(--mut)}
+html.prem .chk label,html.prem .chk1,html.prem .hrs button,html.prem .ord button,html.prem .cal .ft button,html.prem .cal .ym,html.prem .sw2{background:transparent;border:1px solid var(--line);border-radius:6px}
+html.prem h1,html.prem h2,html.prem h3{letter-spacing:-.02em;font-weight:650}
+html.prem input[type=text],html.prem input[type=number],html.prem input[type=password],html.prem input[type=date],html.prem input[type=tel],html.prem input[type=search],html.prem textarea{background:var(--bg)!important;border:1px solid var(--line)!important;color:var(--fg)}
+html.prem input:focus,html.prem textarea:focus{border-color:var(--ind)!important;outline:none}
+/* план дня: вместо полоски слева — точка в углу (выполнен — зелёная, не выполнен — красная) */
+html.prem .row.wkd{position:relative}
+html.prem .row.wkd.done::after,html.prem .row.wkd.miss::after{content:'';position:absolute;top:11px;right:11px;width:6px;height:6px;border-radius:50%;background:var(--ok)}
+html.prem .row.wkd.miss::after{background:var(--bad)}
 </style></head><body>
 <div class="shell"><aside class="side" id="side"></aside><main class="main"><div class="wrap" id="app"></div></main></div>
 <div id="tabs"></div>
@@ -643,7 +680,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-07f';
+var APP_VER = '2026-12-07g';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -739,7 +776,7 @@ function applyTheme(t) {
   var p = THEMES.glass, r = document.documentElement.style, ind = t.ind || p.ind, ind2 = t.ind2 || p.ind2;
   r.setProperty('--ind', ind); r.setProperty('--g1', ind); r.setProperty('--g2', ind2); r.setProperty('--indbg', 'color-mix(in srgb,' + ind + ' 12%,#fff)');
   r.setProperty('--ok', t.ok || '#34C759'); r.setProperty('--bad', t.bad || '#FF3B30'); r.setProperty('--crev', t.cRev || ''); r.setProperty('--cgst', t.cGuests || ''); r.setProperty('--cpay', t.cPay || '');
-  r.setProperty('--day', t.day || '#FBE6A2'); r.setProperty('--night', t.night || '#C9BDEE');
+  r.setProperty('--day', t.day || '#E8DCC2'); r.setProperty('--night', t.night || '#C5CED8');
   var md = themeMode(t), br = md === 'brand', gl = true, dk = md === 'dark' || br, de = document.documentElement;
   de.classList.toggle('glass', gl); de.classList.toggle('gdark', dk); de.classList.toggle('gbrand', br);
   if (gl) {
@@ -753,6 +790,16 @@ function applyTheme(t) {
     r.setProperty('--line', dk ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.7)');
     r.setProperty('--indbg', dk ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.7)');
     r.setProperty('--sheetbg', dk ? 'rgba(42,40,37,.94)' : 'rgba(248,246,242,.94)');
+    de.classList.toggle('prem', !br);
+    if (!br) { // «Тёплый премиум»: ровный фон без градиентов, сплошные поверхности, линии 1px
+      r.setProperty('--bg', dk ? '#141311' : '#F5F3EE'); r.setProperty('--card', dk ? '#1C1A18' : '#FBFAF7');
+      r.setProperty('--pill', dk ? '#26231F' : '#EDE9E1'); r.setProperty('--hl', 'transparent');
+      r.setProperty('--fg', dk ? '#EDE8DF' : '#1C1B19'); r.setProperty('--mut', dk ? '#9C958A' : '#6F6A62');
+      r.setProperty('--line', dk ? '#2A2723' : '#E4E0D8'); r.setProperty('--sheetbg', dk ? '#1C1A18' : '#FBFAF7');
+      if (!t.ind) { var pi = dk ? '#3CC2AC' : '#17806F'; r.setProperty('--ind', pi); r.setProperty('--g1', pi); r.setProperty('--g2', pi); }
+      r.setProperty('--indbg', 'color-mix(in srgb,var(--ind) 10%,var(--card))');
+      if (!t.ok) r.setProperty('--ok', dk ? '#4CC38A' : '#2E8B57'); if (!t.bad) r.setProperty('--bad', dk ? '#F0715A' : '#C2412D');
+    }
     if (br) { // фирменная «Евгенич»: тёмный кирпич, дерево, бирюза стойки, тёплый свет
       r.setProperty('--bg', "radial-gradient(1200px 800px at 15% 0%,rgba(255,150,80,.16),transparent 60%),radial-gradient(900px 700px at 90% 100%,rgba(67,224,200,.10),transparent 60%),linear-gradient(rgba(24,14,9,.86),rgba(18,11,7,.92)),url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='40'%3E%3Crect width='96' height='40' fill='%235a2a19'/%3E%3Cpath d='M0 20h96M0 40h96M48 0v20M24 20v20M72 20v20' stroke='%23200f08' stroke-width='3'/%3E%3C/svg%3E\")");
       r.setProperty('--card', 'rgba(52,32,22,.62)'); r.setProperty('--pill', 'rgba(67,224,200,.16)'); r.setProperty('--hl', 'rgba(255,220,180,.10)');
@@ -761,7 +808,7 @@ function applyTheme(t) {
       if (!t.ind) { r.setProperty('--ind', '#2FB3A0'); r.setProperty('--g1', '#2FB3A0'); r.setProperty('--g2', '#43E0C8'); }
       if (!t.ok) r.setProperty('--ok', '#5BE38A'); if (!t.bad) r.setProperty('--bad', '#FF6B4A');
     }
-    try { var hc = br ? '#1B110B' : dk ? '#1E1D1B' : '#EAE6E0'; tg && tg.setHeaderColor && tg.setHeaderColor(hc); tg && tg.setBackgroundColor && tg.setBackgroundColor(hc); } catch (e) {}
+    try { var hc = br ? '#1B110B' : dk ? '#141311' : '#F5F3EE'; tg && tg.setHeaderColor && tg.setHeaderColor(hc); tg && tg.setBackgroundColor && tg.setBackgroundColor(hc); } catch (e) {}
   } else {
     if (t.bg) r.setProperty('--bg', t.bg); else r.removeProperty('--bg');
     r.setProperty('--card', '#fff'); r.setProperty('--fg', '#1C1C1E'); r.setProperty('--mut', '#6D6D72'); r.setProperty('--line', '#E5E5EA');
@@ -1574,7 +1621,7 @@ function openCell(ri, day) {
     if (canPay) fields.push({ id: 'pay', label: 'Своя сумма за смену, ₽', type: 'text', value: op0.pay !== undefined ? op0.pay : '', placeholder: 'автоматически', half: true });
     fields.push({ id: 'note', label: 'Комментарий', type: 'text', value: tNote(row, day - 1), placeholder: 'Подработка, замена…', half: canPay });
     if (canPay) { var f0 = op0.fine || {}; fields.push({ id: 'fineAmt', label: 'Штраф, ₽', type: 'number', value: f0.amount || '', placeholder: 'нет', half: true }, { id: 'fineTxt', label: 'За что', type: 'text', value: f0.text || '', placeholder: 'Комментарий', half: true }); }
-    acts.push({ label: '✓ Готово', run: function (v) {
+    acts.push({ label: 'Готово', run: function (v) {
       var hrs = Number(String(v.hours).replace(',', '.'));
       if (!(hrs >= 0 && hrs <= 24)) throw new Error('Часы — от 0 до 24.');
       var orig = row.cells[day - 1], origNote = (row.notes && row.notes[day - 1]) || '', x = { name: row.name, day: day };
@@ -2170,7 +2217,7 @@ function openFotPdf() {
 }
 function fotPdf(from, to) {
   openModal({ title: 'Готовлю PDF…', busy: true });
-  return api('pay_pdf', { from: from, to: to }).then(function (r) { info('Готово ✓', 'PDF отправлен вам в личные сообщения бота @kiber_evgenich_bot.' + (r && r.n ? '\nСотрудников: ' + r.n + ' · начислено ' + rub(r.sum) : '')); return 'stay'; }).catch(function (e) { info('Не получилось', e.message); return 'stay'; });
+  return api('pay_pdf', { from: from, to: to }).then(function (r) { info('Готово', 'PDF отправлен вам в личные сообщения бота @kiber_evgenich_bot.' + (r && r.n ? '\nСотрудников: ' + r.n + ' · начислено ' + rub(r.sum) : '')); return 'stay'; }).catch(function (e) { info('Не получилось', e.message); return 'stay'; });
 }
 function openEmpMonth(i) { showEmp(st.data.rows[i].name); }
 
