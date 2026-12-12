@@ -84,6 +84,8 @@ html.gbrand .tb th,html.gbrand .tb td.nm{background:rgba(40,25,17,.92)}
 .bar{display:flex;align-items:center;gap:8px;margin:8px 0 16px}
 .bar b{font-size:17px;min-width:150px;text-align:center}
 .bar button{width:40px;height:40px;border:0;border-radius:12px;background:var(--card);box-shadow:var(--sh);font-size:18px;color:var(--fg)}
+.mnl{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 7px 1px 5px;border-radius:999px;font-size:11px;font-weight:600;color:var(--ind);background:color-mix(in srgb,var(--ind) 12%,transparent);vertical-align:1px}.mnl .ic{width:12px;height:12px}
+input.mni{border:1.5px dashed color-mix(in srgb,var(--ind) 55%,transparent)!important}input.mni:focus{border-style:solid!important}
 .bar button.off{opacity:.35;cursor:default}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border-top:.5px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom));z-index:3}
 .tabs button{flex:1;border:0;background:none;color:var(--mut);padding:6px 2px;font-size:10px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:500}
@@ -681,7 +683,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-08e';
+var APP_VER = '2026-12-12a';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -758,6 +760,7 @@ var ICO = {
   trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   chev: '<path d="M6 9l6 6 6-6"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
   wallet: '<path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>',
   chart: '<path d="M3 3v18h18"/><path d="M8 16v-5M13 16V8M18 16v-9"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -1312,8 +1315,10 @@ setInterval(function () { var el = document.querySelector('.thkt'); if (el) el.t
 setInterval(function () { var el = document.querySelector('.bsl .blt'); if (el) el.textContent = BL_TXT[Math.floor(Date.now() / 2600) % BL_TXT.length]; }, 2600);
 function iikoBtn(at, err) {
   if (!(isOwner() || can('update'))) return '';
-  var w = '';
-  if (err) w = 'ошибка';
+  var w = '', au = (st.data && st.data.iikoAuto) || (st.me && st.me.iikoAuto);
+  // время последней АВТОМАТИЧЕСКОЙ выгрузки из iiko (раз в 10 мин), а не ручного нажатия
+  if (au && au.at) { var t0 = new Date(Date.parse(au.at) + 3 * 3600000); w = pad2(t0.getUTCDate()) + '.' + pad2(t0.getUTCMonth() + 1) + ' ' + pad2(t0.getUTCHours()) + ':' + pad2(t0.getUTCMinutes()) + (au.ok ? '' : ' — не удалось'); err = au.ok ? '' : err; }
+  else if (err) w = 'ошибка';
   else if (at) { var t = at instanceof Date ? at : null; w = t ? ('0' + t.getDate()).slice(-2) + '.' + ('0' + (t.getMonth() + 1)).slice(-2) + ' ' + ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2) : String(at); }
   else { var u = (st.me && st.me.autoUpd) || {}; if (u.at) w = u.ok ? u.at : 'не удалось ' + u.at; }
   return '<button class="iikobtn' + (err ? ' bad' : '') + '" data-a="upd" title="' + (err ? esc('iiko: ' + err) : 'Обновить данные из iiko') + '">' + SVG_REF + 'Обновить из iiko' + (w ? ' <span class="w">· ' + esc(w) + '</span>' : '') + '</button>';
@@ -1357,7 +1362,7 @@ function attSpan(a) { return a ? a.s + (a.e ? '–' + a.e : ' – ещё на с
 function nextShiftText(d, x) {
   var key = d.year + '-' + pad2(d.month) + '-' + pad2(x.day), tk = calToday();
   var w = key === tk ? 'Сегодня' : key === ymdAdd(tk, 1) ? 'Завтра' : key === ymdAdd(tk, 2) ? 'Послезавтра' : x.day + ' ' + MONTHS_G[d.month - 1] + ', ' + dow(d.year, d.month, x.day);
-  return { w: w, s: x.shift.toLowerCase() + (x.time ? ' с ' + x.time : '') };
+  return { w: w, s: x.shift.toLowerCase() + (x.time ? ' ' + tWord(x.time) : '') };
 }
 function viewMyMonth(d) {
   var byDay = {}, plan = {}, att = {}, worked = d.days.filter(function (x) { return x.hours || x.pay; }), pay = !d.hidePay;
@@ -1378,7 +1383,7 @@ function viewMyMonth(d) {
     var cls = w || ao ? 'w' : pl ? 'f' + (SHIFTCLS[pl.shift] === 'n' ? ' n' : '') + (key < tk ? ' miss' : '') : '', in1 = '';
     if (ao && !w) in1 = '<small>на смене<br>с ' + att[dd].s + '</small>';
     else if (w) in1 = (x.hours ? '<b>' + String(x.hours).replace('.', ',') + '</b>' : '') + (pay && x.pay ? '<em>' + kShort(x.pay) + '</em>' : '') + '<small>' + esc((x.shift || '').toLowerCase()) + '</small>';
-    else if (pl) in1 = '<small>' + esc(pl.shift.toLowerCase()) + (pl.time ? '<br>' + esc(pl.time) : '') + '</small>';
+    else if (pl) in1 = '<small>' + esc(pl.shift.toLowerCase()) + (pl.time ? '<br>' + esc(pl.time.replace('–', '–\u200b')) : '') + '</small>';
     h += '<button type="button" class="mcd ' + cls + (today ? ' now' : '') + '"' + (w || pl || ao ? ' data-myd="' + dd + '"' : att[dd] ? ' data-myd="' + dd + '"' : ' disabled') + '><i>' + dd + '</i>' + in1 + '</button>';
   }
   return h + '</div><div class="mut mycl"><span class="mcd sw" style="background:var(--done,#34C759)"></span>отработано <span class="mcd sw" style="background:var(--day)"></span>день по графику <span class="mcd sw" style="background:var(--night)"></span>ночь по графику</div>';
@@ -1400,7 +1405,7 @@ function openMyDay(day) {
     rows.push(['Часы', x.hours ? String(x.hours).replace('.', ',') + ' ч' + (x.shift ? ', ' + x.shift.toLowerCase() : '') : 'без часов']);
     if (!d.hidePay) rows.push(['Начислено', x.pay ? rub(x.pay) : '—']);
   }
-  if (pl) rows.push(['По графику', pl.shift.toLowerCase() + (pl.time ? ' с ' + pl.time : '')]);
+  if (pl) rows.push(['По графику', pl.shift.toLowerCase() + (pl.time ? ' ' + tWord(pl.time) : '')]);
   var h = '<div class="list">' + rows.map(function (r) { return '<div class="row"><span>' + esc(r[0]) + '</span><span class="r"><b>' + esc(r[1]) + '</b></span></div>'; }).join('') + '</div>';
   if (x && x.note && !d.hidePay) h += '<div class="sec">Из чего сложилось</div><div class="note">' + esc(x.note) + '</div>';
   openModal({ title: day + ' ' + MONTHS_G[d.month - 1] + ', ' + dow(d.year, d.month, day), html: h });
@@ -1417,7 +1422,7 @@ function viewMyPay(d) {
 }
 function viewMy(d) {
   var h = '<div class="grid cards">' + (d.hidePay ? '' : card('Заработано', rub(d.total), '', '#3BB273')) + card('Смен', d.days.length, d.hours + ' ч', '#5B6CFF') + (d.hidePay ? '' : card('Ставка в среднем', d.hours ? rub(d.total / d.hours) + '/ч' : '—', '', '#FF8A3D')) + '</div>';
-  var ph = (d.plan && d.plan.length) ? '<div class="sec">Мой график на месяц</div><div class="chips">' + d.plan.map(function (x) { return '<button style="cursor:default" class="' + (SHIFTCLS[x.shift] === 'n' ? '' : '') + '">' + x.day + ' ' + dow(d.year, d.month, x.day) + ' · ' + esc(x.shift.toLowerCase() + (x.time ? ' с ' + x.time : '')) + '</button>'; }).join('') + '</div>' : '';
+  var ph = (d.plan && d.plan.length) ? '<div class="sec">Мой график на месяц</div><div class="chips">' + d.plan.map(function (x) { return '<button style="cursor:default" class="' + (SHIFTCLS[x.shift] === 'n' ? '' : '') + '">' + x.day + ' ' + dow(d.year, d.month, x.day) + ' · ' + esc(x.shift.toLowerCase() + (x.time ? ' ' + tWord(x.time) : '')) + '</button>'; }).join('') + '</div>' : '';
   if (!d.days.length) return h + ph + '<div class="empty">В этом месяце смен пока нет</div>';
   return h + ph + '<div class="sec">Смены</div><div class="list">' + d.days.map(function (x) {
     return '<button class="row" data-note="' + x.day + '" style="align-items:flex-start"><span class="dot ' + (SHIFTCLS[x.shift] || '') + '"></span><span style="flex:1"><b>' + x.day + ' ' + dow(d.year, d.month, x.day) + '</b><br><span class="mut">' +
@@ -1490,7 +1495,7 @@ function viewSched(d) {
       body += '<tr><td class="nm" data-ctx="semp|' + ri + '" title="' + esc(r.name + ' · ' + rn(r.role)) + '"><b>' + esc(tnm(r.name)) + '</b></td>' + r.cells.map(function (c0, di) {
         var c = sCell(r, di);
         if (isWork(c)) cnt[di][c === 'Ночь' ? 1 : 0]++;
-        var tm = isWork(c) ? shiftAt(c, sTime(r, di), ui) : '', te = tm ? shiftEnd(c, ui) : '', inner = c ? SHL[c] + (tm ? '<span class="stm">' + esc(tm) + (te ? '<br>–' + esc(te) : '') + '</span>' : '') : '';
+        var tm = isWork(c) ? shiftAt(c, sTime(r, di), ui) : '', te = tm ? (tTo(sTime(r, di)) || shiftEnd(c, ui)) : '', inner = c ? SHL[c] + (tm ? '<span class="stm">' + esc(tm) + (te ? '<br>–' + esc(te) : '') + '</span>' : '') : '';
         return '<td class="' + (c ? (SHIFTCLS[c] || '') : 'nomark') + (sDirty(r, di) ? ' drf' : '') + '"' + (cn.edit ? ' data-ctx="sc|' + ri + '|' + (di + 1) + '"' : '') + '>' + (cn.edit ? '<button data-sc="' + ri + '|' + (di + 1) + '">' + inner + '</button>' : '<div style="padding:2px">' + inner + '</div>') + '</td>';
       }).join('') + '</tr>';
     });
@@ -1529,10 +1534,12 @@ function schedItems(ri, day) {
 function openSchedTime(ri, day) {
   var row = st.data.rows[ri], cur = sCell(row, day - 1), d = st.data, b = shiftBounds(d.ui);
   var hint = function (t) { var sh = shiftOfTime(t, d.ui); return (sh === 'День' ? 'Дневная смена' : 'Ночная смена') + ' · приход в ' + t; };
-  openModal({ title: 'Выберите время', sub: row.name + ' · ' + day + ' ' + MONTHS_GEN[d.month - 1],
-    note: 'Смена определится сама: приход с ' + b.df + ' до ' + b.nf + ' считается дневной, с ' + b.nf + ' ночной. Границы задаются в «Настройки → Отображение → Время смен».',
-    fields: [{ id: 't', label: '', type: 'time', hint: hint, value: sTime(row, day - 1) || shiftAt(cur === 'Ночь' ? 'Ночь' : 'День', '', d.ui) || b.df }],
-    actions: [{ label: 'Поставить', run: function (v) { var t = whNorm(v.t); if (!t) throw new Error('Выберите время.'); schedSet(ri, day, shiftOfTime(t, d.ui), t); } }] });
+  var own = sTime(row, day - 1), sh0 = cur === 'Ночь' ? 'Ночь' : 'День', s0 = tFrom(own) || shiftAt(sh0, '', d.ui) || b.df;
+  var e0 = tTo(own) || shiftEnd(sh0, d.ui) || whPad2((+s0.split(':')[0] + 12) % 24) + ':' + s0.split(':')[1];
+  openModal({ title: 'Своё время', sub: row.name + ' · ' + day + ' ' + MONTHS_GEN[d.month - 1],
+    note: 'Со скольки и до скольки работает. Смена определится сама по приходу: с ' + b.df + ' до ' + b.nf + ' — дневная, с ' + b.nf + ' — ночная.',
+    fields: [{ id: 't', label: 'С', type: 'time', hint: hint, value: s0, half: true }, { id: 'te', label: 'До', type: 'time', value: e0, half: true }],
+    actions: [{ label: 'Поставить', run: function (v) { var t = whNorm(v.t), te = whNorm(v.te); if (!t || !te) throw new Error('Выберите время.'); if (t === te) throw new Error('Приход и уход совпадают.'); schedSet(ri, day, shiftOfTime(t, d.ui), t + '–' + te); } }] });
 }
 function ctxFor(t, x, y) {
   var p = t.getAttribute('data-ctx').split('|'), items = [], d = st.data;
@@ -1582,7 +1589,8 @@ function showEmp(name, onlyDay) {
     var x = d.extra || {}, mk = onlyDay ? null : x.mk, au = onlyDay ? null : x.audit, bar = x.bar, ed = x.edit, kp = onlyDay ? null : x.kpi, rt = onlyDay ? null : x.rating; // KPI, аудит, рейтинг — только в сводной за месяц
     var days = onlyDay ? d.days.filter(function (y) { return y.day === onlyDay; }) : d.days;
     var v = function (y) { return y === undefined || y === null ? '' : String(y).replace('.', ','); };
-    var inp = function (id, label, val, ph) { return '<label class="f">' + esc(label) + '</label><input id="' + id + '" type="text" inputmode="decimal" value="' + esc(v(val)) + '" placeholder="' + esc(ph || '') + '" autocomplete="off"' + (ed ? '' : ' disabled') + '>'; };
+    // поля, которые iiko не даёт, — вписывают руками: значок ✎ «вручную» и выделенная рамка
+    var inp = function (id, label, val, ph) { return '<label class="f">' + esc(label) + (ed ? ' <span class="mnl" title="iiko это не даёт — впишите сами">' + ico('pen') + 'вручную</span>' : '') + '</label><input id="' + id + '" class="' + (ed ? 'mni' : '') + '" type="text" inputmode="decimal" value="' + esc(v(val)) + '" placeholder="' + esc(ph || '') + '" autocomplete="off"' + (ed ? '' : ' disabled') + '>'; };
     var chk = function (id, label, on) { return '<label class="chk1"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + (ed ? '' : ' disabled') + '>' + esc(label) + '</label>'; };
     var money = function (a) { return '<b style="color:' + (a > 0 ? 'var(--ok)' : a < 0 ? 'var(--bad)' : 'var(--mut)') + '">' + (a < 0 ? '−' : a > 0 ? '+' : '') + rub(Math.abs(a)) + '</b>'; };
     st.m.note = '';
@@ -1697,7 +1705,8 @@ function openCell(ri, day) {
   var d0 = st.data, row = d0.rows[ri], c = tCell(row, day - 1), cn = d0.can || {}, date = st.year + '-' + pad2(st.month) + '-' + pad2(day);
   var canPay = isOwner() || can('pay'), ld = d0.lastDay == null ? 99 : d0.lastDay, op0 = (dr('tabel').ops[row.name + '|' + day]) || {};
   var pi = { loading: canPay, pay: c && c[2] || 0 }, cfg = d0.attCfg || { fineOpen: 1000 };
-  var att = attOf(), ia = att && att.people ? att.people[row.name] : null, ih = ia && ia.h[day - 1] ? ia.h[day - 1] : 0;
+  var iaOf = function () { var a = attAny(), x = a && a.people ? a.people[row.name] : null; return { ia: x, ih: x && x.h[day - 1] ? x.h[day - 1] : 0 }; };
+  var ia0 = iaOf(), ia = ia0.ia, ih = ia0.ih; attQuiet(); // приход/уход из iiko — сами, без кнопки «Явки iiko»
   var plS = row.plan && (row.plan[day - 1] === 'День' || row.plan[day - 1] === 'Ночь') ? row.plan[day - 1] : '';
   var acts = [], fields = [];
   if (cn.edit) {
@@ -1727,7 +1736,8 @@ function openCell(ri, day) {
     title: row.name + ', ' + day + ' ' + MGEN[st.month - 1], sub: rn(row.role) + ' · ' + dept(row.role), x: true, cellDate: date, fields: fields, actions: acts,
     html: function () {
       var h = plS ? '<div class="mut" style="margin:0 0 8px">По графику: <b style="color:var(--ind)">' + plS.toLowerCase() + '</b></div>' : '';
-      h += iaSpan(ia, day);
+      var iq = iaOf(); ia = iq.ia; ih = iq.ih; if (st.m) st.m.attH = ih;
+      h += iaSpan(ia, day) || (st.attQ && st.attQ.loading && !attOf() ? '<div class="mut" style="margin:0 0 8px">Приход и уход из iiko — загружаю…</div>' : '');
       h += ih ? '<div class="pday cpi"><div class="pdt"><span>По iiko: <b>' + String(ih).replace('.', ',') + ' ч</b></span>' + (cn.edit ? '<button type="button" class="btn alt inline" data-a="atttake" style="padding:6px 10px">Взять</button>' : '') + '</div></div>' : '';
       if (!canPay) return h + (c && c[2] && day <= ld && cn.money ? '<div class="cpay"><span>Заработано за смену</span><b>' + rub(c[2]) + '</b></div>' : '');
       h += '<div class="cpay"><span>Заработано за смену' + (pi.manual ? ': вписано вручную' : '') + '</span><b>' + (pi.pay ? rub(pi.pay) : (pi.loading ? '…' : '—')) + '</b></div>';
@@ -1871,7 +1881,11 @@ function sCell(r, di) { var op = drOp('sched', r.name, di + 1); return op ? op.s
 function sTime(r, di) { var op = drOp('sched', r.name, di + 1); return op ? (op.time || '') : ((r.times && r.times[di]) || ''); }
 // Во сколько приходить: своё время, иначе общее (день / ночь).
 function shiftEnd(c, ui) { var t = (ui && ui.shiftTime) || {}; return (c === 'Ночь' ? t.ne : c === 'День' ? t.de : '') || ''; }
-function shiftAt(c, own, ui) { var t = (ui && ui.shiftTime) || {}; return own || (c === 'Ночь' ? t.n : c === 'День' ? t.d : '') || ''; }
+// Своё время в графике: «14:30» (приход) или «14:30–23:00» (с–до).
+function tFrom(t) { return String(t || '').split('–')[0]; }
+function tTo(t) { return String(t || '').split('–')[1] || ''; }
+function tWord(t) { return t ? 'с ' + tFrom(t) + (tTo(t) ? ' до ' + tTo(t) : '') : ''; }
+function shiftAt(c, own, ui) { var t = (ui && ui.shiftTime) || {}; return tFrom(own) || (c === 'Ночь' ? t.n : c === 'День' ? t.d : '') || ''; }
 function sDirty(r, di) { return !!(st.dr && st.dr.sched && st.dr.sched.key === drKey() && st.dr.sched.ops[r.name + '|' + (di + 1)]); }
 function drBar(kind) {
   var n = drN(kind); if (!n) return '';
@@ -1942,7 +1956,7 @@ function openSchedDay(day) {
   var h = '', all = 0;
   deptGroups(d.rows, ui).forEach(function (g) {
     var rows = [];
-    g.idx.forEach(function (ri) { var r = d.rows[ri], c = sCell(r, day - 1); if (isWork(c)) { var at = shiftAt(c, sTime(r, day - 1), ui); rows.push(kvRow('<b>' + esc(r.name) + '</b><br><span class="mut" style="font-size:12px">' + esc(rn(r.role)) + '</span>', esc(String(c).toLowerCase() + (at ? ' с ' + at : '')))); } });
+    g.idx.forEach(function (ri) { var r = d.rows[ri], c = sCell(r, day - 1); if (isWork(c)) { var at = shiftAt(c, sTime(r, day - 1), ui), ato = tTo(sTime(r, day - 1)); rows.push(kvRow('<b>' + esc(r.name) + '</b><br><span class="mut" style="font-size:12px">' + esc(rn(r.role)) + '</span>', esc(String(c).toLowerCase() + (at ? ' с ' + at : '') + (ato ? ' до ' + ato : '')))); } });
     if (!rows.length) return; all += rows.length;
     h += '<div class="sec" style="margin-top:12px">' + esc(g.name) + ' · ' + rows.length + ' чел.</div>' + rows.join('');
   });
@@ -1951,6 +1965,14 @@ function openSchedDay(day) {
   if (isOwner() && d.pcal) acts.push({ label: red ? 'Снять отметку «выходной»' : 'Отметить день как выходной', run: function () { dayRed(day); } });
   acts.push({ label: 'Закрыть', sec: true });
   openModal({ title: day + ' ' + MONTHS_GEN[d.month - 1] + ', ' + DOW[w] + (holi ? ' · ' + holi : red ? ' · выходной' : ''), note: isOwner() && d.pcal ? 'Выходные (пятница, суббота, праздники): в плане выручки такие дни больше в ' + String((d.pcal.k || 2)).replace('.', ',') + ' раза.' : '', html: '<div style="margin-bottom:6px">' + h + '</div>', actions: acts });
+}
+// Явки для окна клетки: включённые кнопкой «Явки iiko» или тихо подгруженные при открытии клетки (серые часы в табеле не включает).
+function attAny() { var q = st.attQ; return attOf() || (q && q.key === drKey() ? q.data : null); }
+function attQuiet() {
+  var k = drKey(); if (attAny() || (st.attQ && st.attQ.key === k)) return;
+  st.attQ = { key: k, loading: true };
+  api('iiko_att').then(function (r) { if (st.attQ && st.attQ.key === k) { st.attQ.loading = false; st.attQ.data = r; render(); } })
+    .catch(function () { if (st.attQ && st.attQ.key === k) st.attQ.loading = false; render(); });
 }
 function attOf() { var a = st.att; return a && a.key === drKey() && a.on ? a.data : null; }
 function attLoad() {
@@ -2728,6 +2750,15 @@ function viewStaff(d) {
     return '<button class="row' + (x.status === 'уволен' ? ' fire' : '') + '" data-sf="' + i + '"><span><b>' + esc(x.name) + '</b><br><span class="mut"><i class="rdot" style="background:' + rcol(x.role) + '"></i>' + esc(rn(x.role)) + (x.phone ? ' · ' + esc(x.phone) : '') + (x.tg ? ' · ' + esc(x.tg) : '') + '</span></span><span class="r">' + pills + '</span></button>';
   }).join('') + '</div>';
 }
+// Повышение / перевод: должность из «Офферов». Условия новой должности считаются за весь текущий месяц, прошлые месяцы не меняются.
+function openRoleChange(p, r) {
+  var opts = r.roles.filter(function (x) { return x !== p.role; }).map(function (x) { return { v: x, l: rn(x), c: rcol(x) }; });
+  if (!opts.length) { info('Других должностей нет', 'Сначала добавьте должность в «Офферах».'); return; }
+  openModal({ title: 'Сменить должность', closeAll: true, sub: p.name + ' · сейчас ' + rn(p.role),
+    note: 'Новые условия оплаты считаются за весь ' + MONTHS[st.month - 1].toLowerCase() + '. Прошлые месяцы не меняются. Строка в табеле и графике переедет в блок новой должности.',
+    fields: [{ id: 'role', label: 'Новая должность', type: 'select', options: opts, value: opts[0].v }],
+    actions: [{ label: 'Сменить', run: function (v) { return api('emp_role', { name: p.name, role: v.role }).then(function () { cache = {}; snapDrop(); st.ppl = null; st.sr = null; payFreshSoon(true); notify('Должность изменена', p.name + ': ' + rn(v.role), 'ok'); load(true); }); } }] });
+}
 function staffDone(r) {
   st.sr = r;
   if (view() === 'staff') st.data = r; else if (view() === 'cfg' || view() === 'tabel' || view() === 'sched') { cache = {}; load(); }
@@ -2772,6 +2803,7 @@ function buildStaff(name) {
     if (r.canRights) { o2.probation = !!v.probation; o2.probSalary = v.probation ? v.probSalary : ''; o2.menuDate = v.probation ? v.menuDate || '' : ''; }
     return api('staff_save', o2).then(function (res) { staffDone(res); });
   } }];
+  if (p && r.canRights && p.status !== 'уволен') acts.push({ label: 'Сменить должность', sec: true, run: function () { openRoleChange(p, r); return 'stay'; } });
   if (p && r.canRights) acts.push({ label: 'Удалить сотрудника отовсюду', danger: true, sec: true, run: function () { confirmDo('Удалить «' + p.name + '» отовсюду?', 'Уберу карточку, строки в табеле, ЗП и графике с текущего месяца, логин и привязку Telegram. Прошлые месяцы останутся как история. Отменить нельзя.', 'Удалить', function () { return api('emp_delete', { name: p.name }).then(function (res) { cache = {}; st.m = null; load(); info('Удалено', p.name + ': очищено мест: ' + res.removed.length); return 'stay'; }); }); return 'stay'; } });
   acts.push({ label: 'Закрыть', sec: true });
   var m = {
