@@ -168,6 +168,8 @@ input.mni{border:1.5px dashed color-mix(in srgb,var(--ind) 55%,transparent)!impo
 .lgd .lgr{color:rgba(246,231,211,.85)}.lgd .lgr input{accent-color:#2fb3a0}
 .lgd .btn{background:linear-gradient(180deg,#3fc9b4,#27a08f);color:#0f2b27;box-shadow:0 8px 20px rgba(47,179,160,.25)}
 .lgd .lgb{color:#43E0C8}
+.lgd .btn.sec{background:transparent;color:#43E0C8;border:1px solid rgba(67,224,200,.55);box-shadow:none}
+.lgor{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-size:13px;color:var(--mut)}.lgor::before,.lgor::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
 .lgd .msg{background:rgba(255,255,255,.08);color:#F6E7D3}.lgd .err{color:#ff8a7a}
 .note{white-space:pre-line;font-size:13px;color:var(--mut);margin-top:6px}
 .bar2{height:7px;border-radius:4px;background:var(--line);margin-top:7px;overflow:hidden}.bar2 i{display:block;height:100%;border-radius:4px;background:var(--ok)}.bar2 i.low{background:var(--bad)}
@@ -563,7 +565,7 @@ var API_URL_PROD = API_URL;
 try { if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { var q = new URLSearchParams(location.search).get('api'); if (q) API_URL = q; } } catch (e) {}
 // Сервер в Supabase (переезд): разделы из SB_READS сначала просим у него — он отвечает из базы за доли секунды.
 // Нет связи / раздел не перенесён / ошибка — как раньше, через Google. В тестах — только если задан ?sbapi=.
-var SB_API_URL = 'https://vuqxqjkfpwpljwidflju.supabase.co/functions/v1/api', SB_READS = ['me', 'att_people', 'check_tables', 'reg_info', 'reg_list', 'login_info', 'iiko_att', 'acc_list', 'sched', 'fired_list', 'tabel', 'payroll', 'info', 'waiters', 'settings', 'staff_get', 'my_month', 'employee_month', 'overview', 'day_detail', 'rating_get', 'paycfg_get', 'paymsg_get', 'tg_users', 'ui_get', 'kpi_get', 'offers_get', 'roles_by_venue', 'cell_pay', 'pay_cells', 'pay_fresh', 'sb_probe', 'month_plan', 'iiko_diag'], SB_WRITES = ['login', 'clear_month', 'att_add', 'offer_paytypes', 'check_cfg', 'run_update', 'paymsg_save', 'paymsg_test', 'login_reset', 'reg_request', 'reg_decide', 'paycfg_save', 'emp_delete', 'fired_del', 'emp_clear', 'fired_calc', 'rating_set', 'ui_save', 'emp_new', 'logout', 'acc_save', 'acc_del', 'sched_set', 'sched_batch', 'tabel_batch', 'fine_set', 'offers_save', 'kpi_save', 'role_add', 'emp_role', 'emp_add', 'settings_set', 'emp_status', 'staff_save', 'staff_del', 'att_cfg_save', 'pay_pdf', 'plan_set', 'plan_weekdays', 'plan_month', 'day_red', 'month_create', 'month_make'], SB_API_TIMEOUT_MS = 6000, SB_API_WRITE_MS = 20000, SB_API_ON = API_URL === API_URL_PROD;
+var SB_API_URL = 'https://vuqxqjkfpwpljwidflju.supabase.co/functions/v1/api', SB_READS = ['me', 'att_people', 'check_tables', 'reg_info', 'reg_list', 'login_info', 'iiko_att', 'acc_list', 'sched', 'fired_list', 'tabel', 'payroll', 'info', 'waiters', 'settings', 'staff_get', 'my_month', 'employee_month', 'overview', 'day_detail', 'rating_get', 'paycfg_get', 'paymsg_get', 'tg_users', 'ui_get', 'kpi_get', 'offers_get', 'roles_by_venue', 'cell_pay', 'pay_cells', 'pay_fresh', 'sb_probe', 'month_plan', 'iiko_diag'], SB_WRITES = ['login', 'web_login_start', 'web_login_poll', 'clear_month', 'att_add', 'offer_paytypes', 'check_cfg', 'run_update', 'paymsg_save', 'paymsg_test', 'login_reset', 'reg_request', 'reg_decide', 'paycfg_save', 'emp_delete', 'fired_del', 'emp_clear', 'fired_calc', 'rating_set', 'ui_save', 'emp_new', 'logout', 'acc_save', 'acc_del', 'sched_set', 'sched_batch', 'tabel_batch', 'fine_set', 'offers_save', 'kpi_save', 'role_add', 'emp_role', 'emp_add', 'settings_set', 'emp_status', 'staff_save', 'staff_del', 'att_cfg_save', 'pay_pdf', 'plan_set', 'plan_weekdays', 'plan_month', 'day_red', 'month_create', 'month_make'], SB_API_TIMEOUT_MS = 6000, SB_API_WRITE_MS = 20000, SB_API_ON = API_URL === API_URL_PROD;
 try { if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { var qs = new URLSearchParams(location.search).get('sbapi'); if (qs) { SB_API_URL = qs; SB_API_ON = true; } } } catch (e) {}
 // Выключатель Google: true — всё только через базу (без запасного пути через Google, без копии табеля в листы).
 // Включать вместе с флагом базы _flags/google_off (база тогда отвечает «войдите заново» вместо «спросите Google»).
@@ -683,7 +685,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-12a';
+var APP_VER = '2026-12-12b';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -1117,7 +1119,7 @@ function holdStop() {
   document.addEventListener('contextmenu', function (e) { if (hb(e)) e.preventDefault(); });
 })();
 // Плашка сохранения справа внизу — одна на всё приложение: видна в любом разделе, пока что-то сохраняется.
-var SV_SKIP = ['sb_probe', 'login', 'login_setup', 'login_reset', 'logout', 'reg_request', 'pay_pdf', 'me'], SV_OK_MS = 1500, SV_ERR_MS = 3500;
+var SV_SKIP = ['sb_probe', 'login', 'web_login_start', 'web_login_poll', 'login_setup', 'login_reset', 'logout', 'reg_request', 'pay_pdf', 'me'], SV_OK_MS = 1500, SV_ERR_MS = 3500;
 function svBegin(action) { if (SV_SKIP.indexOf(action) >= 0) return false; st.svN = (st.svN || 0) + 1; st.svCount = (st.svCount || 0) + 1; svSet(); return true; }
 function svEnd(ok) { st.svN = Math.max(0, (st.svN || 0) - 1); if (!ok) st.svErr = Date.now(); svSet(); setTimeout(render, 0); }
 function svSet() {
@@ -3234,9 +3236,10 @@ function renderLogin() {
       '<button class="btn" data-lg="setup" style="margin-top:14px"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'Создаю…' : 'Создать и войти') + '</button>';
   } else {
     h += '<div class="lgs">Заходи, налью</div>' + (L.info.hasAccounts ? '' : '<div class="msg" style="margin-bottom:10px">Входы ещё не настроены. Владелец должен открыть приложение первым и создать свой вход.</div>') +
+      (inTg() || !L.info.hasAccounts ? '' : wlHtml(L)) +
       '<label class="f">Погоняло</label><input id="lg_login" autocomplete="username" autocapitalize="none" value="' + esc(L.login || '') + '"><label class="f">Пароль</label><div class="pww"><input id="lg_pass" type="password" autocomplete="current-password"><button type="button" class="pweye" aria-label="Показать пароль, пока держите" title="Зажмите: покажу пароль">' + ico('eye') + '</button></div>' +
       '<label class="lgr"><input type="checkbox" id="lg_rem"' + (L.remember ? ' checked' : '') + '> Запомнить меня</label>' + err + okm +
-      '<button class="btn" data-lg="go" style="margin-top:14px"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'Вхожу…' : 'Войти') + '</button>' +
+      '<button class="btn' + (inTg() ? '' : ' sec') + '" data-lg="go" style="margin-top:14px"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'Вхожу…' : 'Войти') + '</button>' +
       '<button class="lgb" data-lg="reset">Забыли пароль?</button>' +
       (inTg() ? '' : '<div class="lgqr"><a href="' + BOT_URL + '" target="_blank" rel="noopener" class="lgqri" aria-label="Открыть бота в Telegram">' + BOT_QR + '</a><div><b>Новенький? Подай заявку</b><span>Наведи камеру на код или <a href="' + BOT_URL + '" target="_blank" rel="noopener">открой бота</a> → «Старт» → «Подать заявку».</span></div></div>');
   }
@@ -3244,6 +3247,39 @@ function renderLogin() {
   app.innerHTML = h + '</div></div>';
   if (L.busy && L.pw) { var pf = document.getElementById('lg_pass'); if (pf) pf.value = L.pw; } // пока «Вхожу…» — поле с точками, не пустое
   var f = document.getElementById('lg_login'); if (f && !f.value) f.focus(); else { var pw = document.getElementById('lg_pass'); if (pw) pw.focus(); }
+}
+// Вход на сайт через Telegram (вне Telegram): код → бот спрашивает «Это вы?» → сайт сам получает ключ входа (опрос WL_POLL_MS).
+var WL_POLL_MS = 2000;
+function wlHtml(L) {
+  var w = L.wl;
+  if (!w) return '<button class="btn" data-lg="tgweb"' + (L.busy ? ' disabled' : '') + '>Войти через Telegram</button><div class="lgor">или по погонялу (управляющий)</div>';
+  return '<div class="msg" style="margin-bottom:10px">Откройте бота и нажмите «Да, это я». Сайт войдёт сам.</div>' +
+    '<a class="btn" href="' + esc(w.link) + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Открыть Telegram</a>' +
+    '<button class="lgb" data-lg="tgwebx">Отмена</button><div class="lgor">или по погонялу (управляющий)</div>';
+}
+function wlStop(L) { if (L.wl && L.wl.timer) clearTimeout(L.wl.timer); L.wl = null; }
+function wlStart(L) {
+  var rm = document.getElementById('lg_rem'); if (rm) L.remember = rm.checked;
+  var win = null; try { win = window.open('', '_blank'); } catch (e) { win = null; } // окно — сразу по нажатию, иначе браузер его заблокирует
+  L.busy = true; L.err = ''; L.ok = ''; render();
+  api('web_login_start', { remember: L.remember }).then(function (r) {
+    L.busy = false; L.wl = { code: r.code, secret: r.secret, link: r.link, until: Date.now() + Number(r.ttl || 300000) };
+    if (win) { try { win.location.href = r.link; } catch (e) {} }
+    render(); wlPoll(L);
+  }).catch(function (e) { if (win) try { win.close(); } catch (x) {} L.busy = false; L.err = e.message; render(); });
+}
+function wlPoll(L) {
+  var w = L.wl; if (!w || st.login !== L) return;
+  if (Date.now() > w.until) { wlStop(L); L.err = 'Время вышло. Нажмите «Войти через Telegram» ещё раз.'; render(); return; }
+  w.timer = setTimeout(function () {
+    if (L.wl !== w) return;
+    api('web_login_poll', { code: w.code, secret: w.secret }).then(function (r) {
+      if (L.wl !== w) return;
+      if (!r || r.wait) { wlPoll(L); return; }
+      wlStop(L); sessSet(r.sess, L.remember); lsSet('gj_login', L.remember ? r.login : ''); lsSet('gj_venue', r.venue);
+      st.venue = r.venue; st.year = 0; st.month = 0; boot();
+    }).catch(function (e) { if (L.wl !== w) return; wlStop(L); L.err = e.message; render(); });
+  }, WL_POLL_MS);
 }
 // Заявка на регистрацию (только из Telegram): фамилия и имя, должность, ник Telegram — сам.
 var BOT_URL = 'https://t.me/kiber_evgenich_bot';
@@ -3278,6 +3314,8 @@ function lgVal(id) { var e = document.getElementById(id); return e ? e.value : '
 function lgAct(k) {
   var L = st.login; if (!L || L.busy) return;
   if (k === 'pwd') { L.mode = 'pwd'; L.err = ''; render(); return; }
+  if (k === 'tgweb') { wlStart(L); return; }
+  if (k === 'tgwebx') { wlStop(L); render(); return; }
   if (k === 'regcheck') { st.tgAuto = false; boot(); return; }
   if (k === 'regsend') {
     L.regName = lgVal('rg_name').trim(); L.regRole = lgVal('rg_role'); var ve = document.getElementById('rg_venue'); if (ve) L.regVenue = ve.value;
