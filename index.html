@@ -565,7 +565,9 @@ var API_URL_PROD = API_URL;
 try { if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { var q = new URLSearchParams(location.search).get('api'); if (q) API_URL = q; } } catch (e) {}
 // Сервер в Supabase (переезд): разделы из SB_READS сначала просим у него — он отвечает из базы за доли секунды.
 // Нет связи / раздел не перенесён / ошибка — как раньше, через Google. В тестах — только если задан ?sbapi=.
-var SB_API_URL = 'https://vuqxqjkfpwpljwidflju.supabase.co/functions/v1/api', SB_READS = ['me', 'att_people', 'check_tables', 'reg_info', 'reg_list', 'login_info', 'iiko_att', 'acc_list', 'sched', 'fired_list', 'tabel', 'payroll', 'info', 'waiters', 'settings', 'staff_get', 'my_month', 'employee_month', 'overview', 'day_detail', 'rating_get', 'paycfg_get', 'paymsg_get', 'tg_users', 'ui_get', 'kpi_get', 'offers_get', 'roles_by_venue', 'cell_pay', 'pay_cells', 'pay_fresh', 'sb_probe', 'month_plan', 'iiko_diag'], SB_WRITES = ['login', 'web_login_start', 'web_login_poll', 'clear_month', 'att_add', 'offer_paytypes', 'check_cfg', 'run_update', 'paymsg_save', 'paymsg_test', 'login_reset', 'reg_request', 'reg_decide', 'paycfg_save', 'emp_delete', 'fired_del', 'emp_clear', 'fired_calc', 'rating_set', 'ui_save', 'emp_new', 'logout', 'acc_save', 'acc_del', 'sched_set', 'sched_batch', 'tabel_batch', 'fine_set', 'offers_save', 'kpi_save', 'role_add', 'emp_role', 'emp_add', 'settings_set', 'emp_status', 'staff_save', 'staff_del', 'att_cfg_save', 'pay_pdf', 'plan_set', 'plan_weekdays', 'plan_month', 'day_red', 'month_create', 'month_make'], SB_API_TIMEOUT_MS = 6000, SB_API_WRITE_MS = 20000, SB_API_ON = API_URL === API_URL_PROD;
+// Настройки владельца (адрес Supabase, имя бота) — одна строка, её переписывает tools/move/move.sh из deploy.conf
+var SB_URL = 'https://vuqxqjkfpwpljwidflju.supabase.co', BOT_NAME = 'kiber_evgenich_bot';
+var SB_API_URL = SB_URL + '/functions/v1/api', SB_READS = ['me', 'att_people', 'check_tables', 'reg_info', 'reg_list', 'login_info', 'iiko_att', 'acc_list', 'sched', 'fired_list', 'tabel', 'payroll', 'info', 'waiters', 'settings', 'staff_get', 'my_month', 'employee_month', 'overview', 'day_detail', 'rating_get', 'paycfg_get', 'paymsg_get', 'tg_users', 'ui_get', 'kpi_get', 'offers_get', 'roles_by_venue', 'cell_pay', 'pay_cells', 'pay_fresh', 'sb_probe', 'month_plan', 'iiko_diag'], SB_WRITES = ['login', 'web_login_start', 'web_login_poll', 'clear_month', 'att_add', 'offer_paytypes', 'check_cfg', 'run_update', 'paymsg_save', 'paymsg_test', 'login_reset', 'reg_request', 'reg_decide', 'paycfg_save', 'emp_delete', 'fired_del', 'emp_clear', 'fired_calc', 'rating_set', 'ui_save', 'emp_new', 'logout', 'acc_save', 'acc_del', 'sched_set', 'sched_batch', 'tabel_batch', 'fine_set', 'offers_save', 'kpi_save', 'role_add', 'emp_role', 'emp_add', 'settings_set', 'emp_status', 'staff_save', 'staff_del', 'att_cfg_save', 'pay_pdf', 'plan_set', 'plan_weekdays', 'plan_month', 'day_red', 'month_create', 'month_make'], SB_API_TIMEOUT_MS = 6000, SB_API_WRITE_MS = 20000, SB_API_ON = API_URL === API_URL_PROD;
 try { if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { var qs = new URLSearchParams(location.search).get('sbapi'); if (qs) { SB_API_URL = qs; SB_API_ON = true; } } } catch (e) {}
 // Выключатель Google: true — всё только через базу (без запасного пути через Google, без копии табеля в листы).
 // Включать вместе с флагом базы _flags/google_off (база тогда отвечает «войдите заново» вместо «спросите Google»).
@@ -685,7 +687,7 @@ function can(k) { return !!(st.me && st.me.perms && st.me.perms.indexOf(k) >= 0)
 function isOwner() { return st.me && st.me.rights === 'владелец'; }
 function venueName() { for (var i = 0; i < st.venues.length; i++) if (st.venues[i].id === st.venue) return vname(st.venues[i]); return ''; }
 
-var APP_VER = '2026-12-12b';
+var APP_VER = '2026-12-14a';
 function view() { return st.tab === 'set' ? (st.sub || 'menu') : (st.tab === 'pay' ? (st.sub === 'fot' ? 'fot' : 'wait') : (st.tab === 'people' ? 'cfg' : st.tab)); }
 var RNG = {};
 function ymdAdd(s, n) { var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -2414,7 +2416,7 @@ function openFotPdf() {
 }
 function fotPdf(from, to) {
   openModal({ title: 'Готовлю PDF…', busy: true });
-  return api('pay_pdf', { from: from, to: to }).then(function (r) { info('Готово', 'PDF отправлен вам в личные сообщения бота @kiber_evgenich_bot.' + (r && r.n ? '\nСотрудников: ' + r.n + ' · начислено ' + rub(r.sum) : '')); return 'stay'; }).catch(function (e) { info('Не получилось', e.message); return 'stay'; });
+  return api('pay_pdf', { from: from, to: to }).then(function (r) { info('Готово', 'PDF отправлен вам в личные сообщения бота @' + BOT_NAME + '.' + (r && r.n ? '\nСотрудников: ' + r.n + ' · начислено ' + rub(r.sum) : '')); return 'stay'; }).catch(function (e) { info('Не получилось', e.message); return 'stay'; });
 }
 function openEmpMonth(i) { showEmp(st.data.rows[i].name); }
 
@@ -3282,7 +3284,7 @@ function wlPoll(L) {
   }, WL_POLL_MS);
 }
 // Заявка на регистрацию (только из Telegram): фамилия и имя, должность, ник Telegram — сам.
-var BOT_URL = 'https://t.me/kiber_evgenich_bot';
+var BOT_URL = 'https://t.me/' + BOT_NAME;
 var BOT_QR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#F6E7D3" d="M0 0h31v31H0z"/><path stroke="#120b07" d="M1 1.5h7m4 0h2m1 0h1m3 0h2m2 0h7M1 2.5h1m5 0h1m1 0h3m2 0h1m3 0h4m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m3 0h1m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h4m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h1m4 0h3m1 0h2m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 8.5h2m1 0h1m2 0h1m1 0h1m2 0h1M1 9.5h1m1 0h1m1 0h1m1 0h1m9 0h2m6 0h1m2 0h1M2 10.5h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m3 0h4m1 0h1m2 0h1M1 11.5h1m4 0h3m3 0h1m2 0h3m1 0h1m2 0h1m1 0h2m1 0h3M5 12.5h2m5 0h1m1 0h2m1 0h5m1 0h1m4 0h1M3 13.5h1m1 0h1m1 0h2m1 0h3m2 0h2m1 0h1m2 0h3m2 0h1m1 0h2M1 14.5h2m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h3m2 0h1m2 0h1M1 15.5h1m1 0h2m2 0h1m1 0h2m2 0h2m3 0h2m4 0h3m1 0h2M2 16.5h1m2 0h2m1 0h3m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1M1 17.5h1m2 0h2m1 0h2m3 0h2m3 0h2m1 0h1m1 0h2m2 0h1m1 0h2M2 18.5h2m1 0h1m2 0h3m2 0h2m1 0h2m2 0h4m2 0h2m1 0h1M1 19.5h1m1 0h1m2 0h2m2 0h2m3 0h3m1 0h1m1 0h1m6 0h2M2 20.5h2m1 0h2m2 0h1m4 0h2m1 0h2m6 0h2m1 0h1M1 21.5h1m1 0h3m1 0h2m2 0h1m1 0h1m1 0h3m3 0h5M9 22.5h2m1 0h2m1 0h2m2 0h1m1 0h1m3 0h1m1 0h3M1 23.5h7m3 0h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h2m1 0h2M1 24.5h1m5 0h1m2 0h2m1 0h1m2 0h4m1 0h1m3 0h2m2 0h1M1 25.5h1m1 0h3m1 0h1m1 0h1m1 0h3m4 0h1m2 0h5m2 0h1M1 26.5h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h2m5 0h2m1 0h1M1 27.5h1m1 0h3m1 0h1m1 0h4m1 0h2m2 0h4m3 0h2m2 0h1M1 28.5h1m5 0h1m2 0h2m5 0h2m1 0h3m1 0h1m3 0h1M1 29.5h7m1 0h2m2 0h2m1 0h3m1 0h2m2 0h3m1 0h2"/></svg>'; // QR на бота (сгенерирован заранее, без внешних библиотек)
 function regCard(L) {
   if (!L.reg && !L.regLoading) { L.regLoading = true; api('reg_info').then(function (r) { L.reg = r; L.regLoading = false; if (r.bound) { st.tgAuto = true; boot(); return; } if (st.login === L) render(); }).catch(function (e) { L.regLoading = false; L.err = e.message; L.mode = 'pwd'; if (st.login === L) render(); }); }
@@ -3329,7 +3331,7 @@ function lgAct(k) {
     var rl = lgVal('lg_login').trim();
     if (!rl) { L.err = 'Сначала впишите погоняло: новый пароль пришлём в Telegram.'; L.ok = ''; render(); return; }
     L.busy = true; L.err = ''; L.ok = ''; render();
-    api('login_reset', { login: rl }).then(function () { if (st.login) { L.busy = false; L.ok = 'Новый пароль отправлен в Telegram (бот @kiber_evgenich_bot) для логина «' + rl + '». Он действует 1 час; старый пароль тоже работает.'; render(); } })
+    api('login_reset', { login: rl }).then(function () { if (st.login) { L.busy = false; L.ok = 'Новый пароль отправлен в Telegram (бот @' + BOT_NAME + ') для логина «' + rl + '». Он действует 1 час; старый пароль тоже работает.'; render(); } })
       .catch(function (e) { if (st.login) { L.busy = false; L.err = e.message; render(); } });
     return;
   }
@@ -3877,7 +3879,7 @@ document.addEventListener('click', function (e) {
 });
 // Переезд на Supabase, этап 0 (docs/MIGRATION.md): раз в день на устройстве — открывается ли Supabase отсюда.
 // Итог (да/нет, мс) уходит на сервер в скрытый лист «Supabase». На работу приложения не влияет, ошибки не показываются.
-var SB_PING_URL = 'https://vuqxqjkfpwpljwidflju.supabase.co/functions/v1/ping', SB_PROBE_DELAY_MS = 4000, SB_PROBE_TIMEOUT_MS = 10000;
+var SB_PING_URL = SB_URL + '/functions/v1/ping', SB_PROBE_DELAY_MS = 4000, SB_PROBE_TIMEOUT_MS = 10000;
 function sbProbe() {
   if (API_URL !== API_URL_PROD || !window.fetch) return; // локальные тесты — без проверки
   var day = new Date().toISOString().slice(0, 10); if (lsGet('gj_sbp') === day) return; lsSet('gj_sbp', day);
